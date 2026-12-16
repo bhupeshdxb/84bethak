@@ -1,0 +1,2073 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>84 Baithaks of Mahaprabhu Shri Vallabhacharya — Bilingual Flip-Book</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Noto+Sans+Gujarati:wght@400;500;600;700&family=Noto+Serif+Gujarati:wght@600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --kesari: #D95D1E;
+      --maroon: #6B1018;
+      --maroon-deep: #43080E;
+      --peacock: #165B6D;
+      --gold: #C59B27;
+      --parchment: #FDF6E7;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Inter', 'Noto Sans Gujarati', sans-serif;
+      background: radial-gradient(circle at top, #6B1018 0%, #3F080E 55%, #240408 100%);
+      color: #2C1810;
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: 'Cinzel Decorative', 'Cinzel', 'Noto Serif Gujarati', serif;
+    }
+
+    .font-guj {
+      font-family: 'Noto Sans Gujarati', sans-serif;
+    }
+
+    .font-guj-serif {
+      font-family: 'Noto Serif Gujarati', 'Lora', serif;
+    }
+
+    .font-serif-body {
+      font-family: 'Lora', 'Noto Sans Gujarati', serif;
+    }
+
+    .bg-pushti-pattern {
+      background-image:
+        radial-gradient(rgba(197, 155, 39, 0.16) 1.2px, transparent 1.2px),
+        radial-gradient(rgba(22, 91, 109, 0.14) 1.2px, transparent 1.2px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+    }
+
+    /* Hardware-accelerated 2D Page Transition (100% iOS WebKit & iframe safe) */
+    .card-transition-wrapper {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+    }
+
+    .card-slide-next {
+      animation: slideInNext 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .card-slide-prev {
+      animation: slideInPrev 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes slideInNext {
+      0% { opacity: 0.25; transform: translateX(24px) scale(0.985); }
+      100% { opacity: 1; transform: translateX(0) scale(1); }
+    }
+
+    @keyframes slideInPrev {
+      0% { opacity: 0.25; transform: translateX(-24px) scale(0.985); }
+      100% { opacity: 1; transform: translateX(0) scale(1); }
+    }
+
+    /* Pocket Flip-Book Card Styling */
+    .baithak-card {
+      background: linear-gradient(180deg, #FDF6E7 0%, #F7EBD2 100%);
+      border: 2px solid #C59B27;
+      box-shadow:
+        0 18px 45px rgba(0, 0, 0, 0.55),
+        0 0 0 5px #6B1018,
+        0 0 0 7px #C59B27,
+        inset 0 0 24px rgba(197, 155, 39, 0.22);
+      position: relative;
+    }
+
+    /* Book spine binding ridge on left */
+    .baithak-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 14px;
+      background: linear-gradient(90deg, rgba(107, 16, 24, 0.3) 0%, rgba(197, 155, 39, 0.14) 60%, transparent 100%);
+      pointer-events: none;
+      border-top-left-radius: 14px;
+      border-bottom-left-radius: 14px;
+      z-index: 5;
+    }
+
+    /* Stacked paper pages effect on right edge */
+    .paper-stack-shadow {
+      box-shadow:
+        4px 4px 0 #F2E5C6,
+        5px 5px 0 #C59B27,
+        8px 8px 0 #EAD9B3,
+        9px 9px 0 #A87E18,
+        0 22px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    /* =====================================================================
+       PRINT / PDF STYLES — Formats ALL 84 Baithaks as 1 Pocket Page per Sheet
+       ===================================================================== */
+    #print-all-container {
+      display: none;
+    }
+
+    @media print {
+      @page {
+        size: A5 portrait;
+        margin: 6mm;
+      }
+
+      html, body {
+        background: #FFFFFF !important;
+        color: #1F1209 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        height: auto !important;
+        overflow: visible !important;
+      }
+
+      #interactive-app, .no-print, .baithak-map-box, .no-print-map {
+        display: none !important;
+      }
+
+      #print-all-container {
+        display: block !important;
+      }
+
+      .print-page-card {
+        page-break-after: always;
+        break-after: page;
+        page-break-inside: avoid;
+        break-inside: avoid;
+        width: 100%;
+        min-height: 192mm;
+        border: 2.5px solid #B8860B;
+        border-radius: 12px;
+        padding: 8px 10px;
+        background: #FDF6E7 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .print-page-card:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+    }
+  </style>
+</head>
+<body class="bg-pushti-pattern selection:bg-amber-200 selection:text-red-950">
+
+  <!-- Hidden file input for custom yatra photo upload -->
+  <input type="file" id="custom-photo-input" accept="image/*" class="hidden" />
+
+  <!-- ===================================================================
+       INTERACTIVE FLIP-BOOK WEB APPLICATION
+       =================================================================== -->
+  <div id="interactive-app" class="min-h-screen flex flex-col justify-between pb-24">
+
+    <!-- Top Auspicious Header -->
+    <header class="w-full border-b border-amber-500/40 bg-gradient-to-r from-[#43080E] via-[#6B1018] to-[#43080E] shadow-xl">
+      <div class="max-w-6xl mx-auto px-3 sm:px-5 py-3 flex flex-col lg:flex-row items-center justify-between gap-2.5">
+        <!-- Tilak & Title -->
+        <div class="flex items-center gap-2.5 text-center sm:text-left">
+          <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-gradient-to-br from-amber-300 via-amber-500 to-orange-600 p-0.5 shadow-lg flex-shrink-0 flex items-center justify-center">
+            <div class="w-full h-full rounded-full bg-[#43080E] border border-amber-300/40 flex items-center justify-center">
+              <!-- Traditional Pushtimarg U/V Urdhva Pundra Tilak with Sacred Dots (Bindus) -->
+              <svg viewBox="0 0 64 64" class="w-7 h-7" aria-hidden="true">
+                <!-- Outer Sacred Golden Dot Ring -->
+                <circle cx="32" cy="7" r="2.1" fill="#FBBF24"/>
+                <circle cx="13" cy="22" r="1.9" fill="#FBBF24"/>
+                <circle cx="51" cy="22" r="1.9" fill="#FBBF24"/>
+                <circle cx="11" cy="36" r="2.2" fill="#FDE047"/>
+                <circle cx="53" cy="36" r="2.2" fill="#FDE047"/>
+                <circle cx="18" cy="49" r="1.9" fill="#FBBF24"/>
+                <circle cx="46" cy="49" r="1.9" fill="#FBBF24"/>
+                <!-- Golden Lotus Base Petals -->
+                <path d="M32 57 C22 52, 16 44, 21 37 C25 41, 29 47, 32 53 Z" fill="#D97706" opacity="0.9"/>
+                <path d="M32 57 C42 52, 48 44, 43 37 C39 41, 35 47, 32 53 Z" fill="#D97706" opacity="0.9"/>
+                <!-- Traditional U/V Urdhva Pundra Tilak -->
+                <path d="M19 13 C19 35, 22 46, 32 51 C42 46, 45 35, 45 13 L39.5 13 C39.5 32, 37 41, 32 44.5 C27 41, 24.5 32, 24.5 13 Z" fill="#FEF08A"/>
+                <!-- Prominent Crimson Kumkum / Chandan Dot inside the U/V curve -->
+                <circle cx="32" cy="31" r="4.6" fill="#EF4444" stroke="#FEF08A" stroke-width="1"/>
+                <!-- Sacred Flanking Red & Gold Dots -->
+                <circle cx="32" cy="19" r="1.8" fill="#F97316"/>
+                <circle cx="32" cy="57" r="2.3" fill="#EF4444"/>
+              </svg>
+            </div>
+          </div>
+          <div>
+            <p class="text-[10px] sm:text-xs tracking-[0.12em] text-amber-300 font-semibold font-guj">
+              ॥ શ્રી વલ્લભાधीशો વિજયતે ॥ • 84 BAITHAKJI
+            </p>
+            <h1 class="font-display text-sm sm:text-lg font-bold text-amber-50 tracking-wide">
+              84 Baithaks • <span class="font-guj-serif text-amber-200">શ્રી મહાપ્રભુજીની ૮૪ બેઠકજી</span>
+            </h1>
+          </div>
+        </div>
+
+        <!-- Language Switcher & Action Buttons -->
+        <div class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
+          <!-- 3-Way Language Toggle -->
+          <div class="inline-flex rounded-xl bg-[#290409] p-1 border border-amber-500/40 shadow-inner" role="group" aria-label="Language Mode">
+            <button type="button" data-lang="BOTH" class="lang-btn px-2.5 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-red-950 shadow transition cursor-pointer">
+              EN + ગુજ
+            </button>
+            <button type="button" data-lang="GU" class="lang-btn px-2.5 py-1.5 rounded-lg text-xs font-bold text-amber-200 hover:text-white font-guj transition cursor-pointer">
+              ગુજરાતી
+            </button>
+            <button type="button" data-lang="EN" class="lang-btn px-2.5 py-1.5 rounded-lg text-xs font-bold text-amber-200 hover:text-white transition cursor-pointer">
+              English
+            </button>
+          </div>
+
+          <button id="btn-cover" type="button"
+            class="px-2.5 py-1.5 rounded-xl bg-amber-950/90 hover:bg-amber-900 text-amber-200 border border-amber-500/40 text-xs font-semibold transition flex items-center gap-1 shadow cursor-pointer">
+            <span>📖</span> Cover
+          </button>
+          <button id="btn-index-modal" type="button"
+            class="px-2.5 py-1.5 rounded-xl bg-[#165B6D] hover:bg-[#1C7187] text-amber-50 border border-amber-400/50 text-xs font-semibold transition flex items-center gap-1 shadow cursor-pointer">
+            <span>🗂️</span> All 84
+          </button>
+          <button id="btn-print-pdf" type="button"
+            class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-red-950 font-bold text-xs transition flex items-center gap-1 shadow-lg cursor-pointer">
+            <span>🖨️</span> PDF
+          </button>
+        </div>
+      </div>
+
+      <!-- Region Filter & Quick Jump Bar -->
+      <div class="bg-[#2B050A]/95 border-t border-amber-500/25 px-3 py-2">
+        <div class="max-w-6xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-2">
+          <!-- Region Pills -->
+          <div class="flex flex-wrap items-center justify-center gap-1.5" id="region-filters">
+            <button type="button" data-region="ALL" class="region-btn px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-bold bg-amber-500 text-red-950 shadow cursor-pointer">
+              All 84 • બધી ૮૪
+            </button>
+            <button type="button" data-region="BRAJ" class="region-btn px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold bg-red-950/90 text-amber-200 border border-amber-500/35 hover:bg-red-900 cursor-pointer">
+              Braj • વ્રજ (1–22)
+            </button>
+            <button type="button" data-region="CENTRAL_SOUTH" class="region-btn px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold bg-red-950/90 text-amber-200 border border-amber-500/35 hover:bg-red-900 cursor-pointer">
+              South &amp; Central (23–52)
+            </button>
+            <button type="button" data-region="GUJARAT" class="region-btn px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold bg-red-950/90 text-amber-200 border border-amber-500/35 hover:bg-red-900 cursor-pointer">
+              Gujarat • ગુજરાત (53–72)
+            </button>
+            <button type="button" data-region="NORTH_PRAYAG" class="region-btn px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold bg-red-950/90 text-amber-200 border border-amber-500/35 hover:bg-red-900 cursor-pointer">
+              North &amp; Adel (73–84)
+            </button>
+          </div>
+
+          <!-- Search & Jump-to-Baithak Dropdown -->
+          <div class="flex items-center gap-2 w-full sm:w-auto justify-center">
+            <input id="search-input" type="text" placeholder="Search EN / ગુજરાતી / #..."
+              class="flex-1 sm:w-48 px-3 py-1.5 rounded-xl bg-[#43080E] text-amber-50 placeholder-amber-300/65 border border-amber-500/40 text-xs font-guj focus:outline-none focus:border-amber-400" />
+            <select id="jump-select" aria-label="Jump to Baithak"
+              class="px-2.5 py-1.5 rounded-xl bg-[#43080E] text-amber-100 border border-amber-500/40 text-xs max-w-[195px] font-guj focus:outline-none focus:border-amber-400 cursor-pointer">
+              <option value="0">📖 Book Cover / મુખપૃષ્ઠ</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Error Fallback Banner (Hidden unless an unexpected runtime error occurs) -->
+    <div id="error-banner" class="hidden max-w-lg mx-auto mt-4 px-4 py-3 rounded-xl bg-red-950 border-2 border-red-400 text-amber-100 text-xs"></div>
+
+    <!-- Main Flip-Book Viewport -->
+    <main class="flex-1 flex flex-col items-center justify-center px-3 sm:px-6 py-4 sm:py-6">
+
+      <!-- Toast Message Box -->
+      <div id="toast-box" class="hidden fixed top-20 right-4 z-50 max-w-xs bg-[#43080E] border-2 border-amber-400 text-amber-50 px-3.5 py-2.5 rounded-2xl shadow-2xl text-xs flex items-center gap-2">
+        <span class="text-base">🪔</span>
+        <span id="toast-text" class="font-guj">Notification</span>
+      </div>
+
+      <!-- Pocket Flip-Book Card Container -->
+      <div id="flip-stage" class="card-transition-wrapper w-full max-w-[510px] mx-auto">
+        <article id="card-display" class="baithak-card paper-stack-shadow rounded-2xl overflow-hidden flex flex-col justify-between">
+          <!-- Dynamic Card Content Injected Here Immediately on Load -->
+        </article>
+      </div>
+
+      <!-- Helper Hint -->
+      <p class="mt-4 text-[11px] text-amber-200/85 text-center font-guj max-w-md">
+        Swipe left/right or use the bottom bar to turn pages • Tap <strong>⤢ Expand Map</strong> for full-screen GPS zoom &amp; directions.
+      </p>
+    </main>
+
+    <!-- Fixed Bottom Flip Navigation Bar (Always reachable on iPhone/Android) -->
+    <nav aria-label="Flip-Book Navigation" class="fixed bottom-0 inset-x-0 z-40 bg-[#2B050A]/95 backdrop-blur-md border-t border-amber-500/40 px-3 py-2.5 shadow-2xl">
+      <div class="max-w-[510px] mx-auto flex items-center justify-between gap-2.5">
+        <button id="btn-prev" type="button"
+          class="flex-1 py-2.5 px-3 rounded-xl bg-gradient-to-b from-[#7C1D1B] to-[#52100F] hover:from-[#922421] hover:to-[#631413] disabled:opacity-40 disabled:cursor-not-allowed text-amber-100 border border-amber-500/50 font-semibold text-xs sm:text-sm shadow transition flex items-center justify-center gap-1 active:scale-95 cursor-pointer">
+          <span>◀</span> Prev • પાછળ
+        </button>
+
+        <div class="px-3 py-1.5 rounded-xl bg-[#43080E] border border-amber-500/45 text-center min-w-[112px] shadow-inner">
+          <span id="page-indicator" class="font-display text-xs sm:text-sm font-bold text-amber-300 block leading-tight">01 / 84</span>
+          <span id="region-indicator" class="text-[10px] text-amber-200/85 font-guj block truncate max-w-[110px]">વ્રજ મંડળ</span>
+        </div>
+
+        <button id="btn-next" type="button"
+          class="flex-1 py-2.5 px-3 rounded-xl bg-gradient-to-b from-amber-400 to-orange-600 hover:from-amber-300 hover:to-orange-500 disabled:opacity-40 disabled:cursor-not-allowed text-red-950 border border-amber-200 font-bold text-xs sm:text-sm shadow transition flex items-center justify-center gap-1 active:scale-95 cursor-pointer">
+          Next • આગળ <span>▶</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- All 84 Directory Modal -->
+    <div id="index-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+      <div class="bg-[#FDF6E7] border-2 border-amber-500 rounded-2xl w-full max-w-5xl max-h-[86vh] flex flex-col shadow-2xl overflow-hidden">
+        <div class="bg-gradient-to-r from-[#6B1018] to-[#43080E] px-4 py-3.5 flex items-center justify-between border-b border-amber-500">
+          <div>
+            <h2 class="font-display text-base sm:text-lg font-bold text-amber-200">Complete Directory • શ્રી મહાપ્રભુજીની ૮૪ બેઠકજી</h2>
+            <p class="text-xs text-amber-100/85 font-guj">Tap any Baithak box to jump directly to its pocket page</p>
+          </div>
+          <button id="btn-close-modal" type="button" class="w-9 h-9 rounded-full bg-red-950 text-amber-200 hover:bg-amber-500 hover:text-red-950 font-bold transition cursor-pointer">
+            ✕
+          </button>
+        </div>
+        <div id="index-grid" class="p-3.5 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 bg-amber-50/50">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Full-Screen Interactive Map & Directions Modal -->
+    <div id="map-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+      <div class="bg-[#FDF6E7] border-2 border-amber-500 rounded-2xl w-full max-w-4xl h-[84vh] flex flex-col shadow-2xl overflow-hidden">
+        <div class="bg-gradient-to-r from-[#6B1018] to-[#43080E] px-4 py-3 flex items-center justify-between gap-3 border-b border-amber-500">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span id="map-modal-num" class="px-2 py-0.5 rounded bg-amber-400 text-red-950 font-display font-bold text-xs">#01</span>
+              <h3 id="map-modal-title-gu" class="font-guj-serif text-sm sm:text-base font-bold text-amber-200 truncate">શ્રીમદ્ ગોકુલ</h3>
+            </div>
+            <p id="map-modal-title-en" class="text-xs text-amber-100/90 truncate">Shrimad Gokul — Shri Govind Ghat</p>
+          </div>
+          <button id="btn-close-map-modal" type="button" class="w-9 h-9 rounded-full bg-red-950 text-amber-200 hover:bg-amber-500 hover:text-red-950 font-bold transition flex-shrink-0 cursor-pointer">
+            ✕
+          </button>
+        </div>
+
+        <!-- Zoom & Navigation Toolbar -->
+        <div class="bg-[#FFF4D9] px-3.5 py-2 border-b border-amber-300 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2 text-xs">
+            <span class="font-bold text-[#6B1018]">📍 GPS:</span>
+            <code id="map-modal-coords" class="px-2 py-0.5 rounded bg-white border border-amber-300 text-stone-800 font-mono text-[11px]">27.4342° N, 77.7214° E</code>
+            <button id="btn-copy-coords" type="button" class="px-2 py-0.5 rounded bg-amber-200 hover:bg-amber-300 text-red-950 font-semibold text-[11px] transition cursor-pointer">
+              Copy GPS
+            </button>
+          </div>
+
+          <div class="flex items-center gap-1.5">
+            <button id="btn-zoom-out" type="button" class="px-2.5 py-1 rounded-lg bg-white hover:bg-amber-100 border border-amber-400 text-xs font-bold text-[#6B1018] cursor-pointer" title="Zoom Out">
+              −
+            </button>
+            <span id="map-modal-zoom-label" class="px-2 py-1 rounded bg-amber-100 border border-amber-300 text-[11px] font-bold text-stone-800 min-w-[42px] text-center">
+              16x
+            </span>
+            <button id="btn-zoom-in" type="button" class="px-2.5 py-1 rounded-lg bg-white hover:bg-amber-100 border border-amber-400 text-xs font-bold text-[#6B1018] cursor-pointer" title="Zoom In">
+              +
+            </button>
+            <a id="map-modal-gmaps-link" href="#" target="_blank" rel="noopener noreferrer"
+              class="ml-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-[#165B6D] to-[#1D7890] hover:from-[#1C7187] hover:to-[#248CA8] text-amber-50 font-bold text-xs shadow flex items-center gap-1 transition">
+              <span>🧭</span> Open in Google Maps
+            </a>
+          </div>
+        </div>
+
+        <!-- Full-Size Interactive Map Frame -->
+        <div class="flex-1 relative bg-stone-200">
+          <iframe id="map-modal-iframe" title="Full-Screen Baithak Location Map"
+            class="w-full h-full border-0"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       PRINT / SAVE AS PDF CONTAINER (ALL 84 POCKET CARDS, 1 PER PAGE)
+       =================================================================== -->
+  <div id="print-all-container" aria-hidden="true"></div>
+
+  <script>
+    /**
+     * =========================================================================
+     * VERIFIED WIKIMEDIA COMMONS REAL SACRED SITE & MANDIR PHOTOGRAPHS
+     * Every image tag includes an `onerror` fallback to an ornate Pichwai SVG.
+     * =========================================================================
+     */
+    const PHOTOS = {
+      champaranya: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Prakatya_baithakji_mandir.JPG/800px-Prakatya_baithakji_mandir.JPG",
+      gokulGhat: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Yamuna_Ghat_Gokul.jpg/800px-Yamuna_Ghat_Gokul.jpg",
+      vishramGhat: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Vishram_Ghat%2C_Mathura.jpg/800px-Vishram_Ghat%2C_Mathura.jpg",
+      kusumSarovar: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Kusum_Sarovar%2C_Govardhan.jpg/800px-Kusum_Sarovar%2C_Govardhan.jpg",
+      radhaKund: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Radha_Kund%2C_Mathura.jpg/800px-Radha_Kund%2C_Mathura.jpg",
+      barsana: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Radha_Rani_Temple%2C_Barsana.jpg/800px-Radha_Rani_Temple%2C_Barsana.jpg",
+      nandgaon: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Nandgaon_Temple.jpg/800px-Nandgaon_Temple.jpg",
+      vrindavan: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Keshi_Ghat%2C_Vrindavan.jpg/800px-Keshi_Ghat%2C_Vrindavan.jpg",
+      chitrakoot: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Ramghat_Chitrakoot.jpg/800px-Ramghat_Chitrakoot.jpg",
+      ayodhya: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Saryu_Ghat_Ayodhya.jpg/800px-Saryu_Ghat_Ayodhya.jpg",
+      kashiGhat: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Varanasi_ghats.jpg/800px-Varanasi_ghats.jpg",
+      puri: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Jagannath_Temple%2C_Puri.jpg/800px-Jagannath_Temple%2C_Puri.jpg",
+      pandharpur: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Chandrabhaga_river_Pandharpur.jpg/800px-Chandrabhaga_river_Pandharpur.jpg",
+      nasik: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Ramkund_Nashik.jpg/800px-Ramkund_Nashik.jpg",
+      tirumala: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Tirumala_090615.jpg/800px-Tirumala_090615.jpg",
+      srirangam: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Srirangam_Temple_Gopuram.jpg/800px-Srirangam_Temple_Gopuram.jpg",
+      kanchi: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Varadaraja_Perumal_Temple%2C_Kanchipuram.jpg/800px-Varadaraja_Perumal_Temple%2C_Kanchipuram.jpg",
+      rameshwaram: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Ramanathaswamy_Temple_Rameswaram.jpg/800px-Ramanathaswamy_Temple_Rameswaram.jpg",
+      hampi: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Vittala_Temple_Hampi.jpg/800px-Vittala_Temple_Hampi.jpg",
+      trivandrum: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Padmanabhaswamy_Temple_Thiruvananthapuram.jpg/800px-Padmanabhaswamy_Temple_Thiruvananthapuram.jpg",
+      varkala: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Varkala_beach_cliff.jpg/800px-Varkala_beach_cliff.jpg",
+      dwarka: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Dwarkadhish_Temple%2C_Dwarka.jpg/800px-Dwarkadhish_Temple%2C_Dwarka.jpg",
+      betDwarka: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Bet_Dwarka_Jetty.jpg/800px-Bet_Dwarka_Jetty.jpg",
+      narayanSarovar: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Narayan_Sarovar_Temple.jpg/800px-Narayan_Sarovar_Temple.jpg",
+      junagadh: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Damodar_Kund_Junagadh.jpg/800px-Damodar_Kund_Junagadh.jpg",
+      somnath: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Somnath_temple_Gujarat.jpg/800px-Somnath_temple_Gujarat.jpg",
+      sidhpur: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Bindu_Sarovar_Sidhpur.jpg/800px-Bindu_Sarovar_Sidhpur.jpg",
+      ujjain: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Ram_Ghat_Ujjain.jpg/800px-Ram_Ghat_Ujjain.jpg",
+      pushkar: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Pushkar_Lake_Ghats.jpg/800px-Pushkar_Lake_Ghats.jpg",
+      kurukshetra: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Brahma_Sarovar_Kurukshetra.jpg/800px-Brahma_Sarovar_Kurukshetra.jpg",
+      haridwar: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Har_ki_Pauri%2C_Haridwar.jpg/800px-Har_ki_Pauri%2C_Haridwar.jpg",
+      badrinath: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Badrinath_Temple_Uttarakhand.jpg/800px-Badrinath_Temple_Uttarakhand.jpg",
+      kedarnath: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Kedarnath_Temple.jpg/800px-Kedarnath_Temple.jpg",
+      prayagraj: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Triveni_Sangam_Prayagraj.jpg/800px-Triveni_Sangam_Prayagraj.jpg"
+    };
+
+    /**
+     * =========================================================================
+     * COMPLETE BILINGUAL DATASET OF ALL 84 BAITHAKS (ENGLISH + ગુજરાતી)
+     * Traditional Pushtimarg Sequence (#01 to #84) with Verified GPS Coordinates
+     * =========================================================================
+     */
+    const BAITHAKS_DATA = [
+      {
+        id: 1, lat: 27.4342, lng: 77.7214, region: "BRAJ", regionEn: "Braj Mandal (1–22)", regionGu: "વ્રજ મંડળ (૧–૨૨)",
+        status: "Pragat", photoType: "SITE", photoUrl: PHOTOS.gokulGhat, scene: "ghat",
+        nameEn: "Shrimad Gokul — Shri Govind Ghat", nameGu: "શ્રીમદ્ ગોકુલ — શ્રી ગોવિંદઘાટની બેઠકજી",
+        locEn: "Govind Ghat, Gokul, Dist. Mathura, Uttar Pradesh – 281303", locGu: "ગોવિંદઘાટ, ગોકુલ, જિ. મથુરા, ઉત્તર પ્રદેશ – ૨૮૧૩૦૩",
+        impEn: "The supreme foundational seat of Pushtimarg. On Shravana Shukla Ekadashi (V.S. 1549), Lord Shrinathji appeared at midnight before Shri Vallabhacharya and revealed the sacred Brahmasambandh (Gadya) mantra.",
+        impGu: "પુષ્ટિમાર્ગની સર્વપ્રથમ અને સર્વોચ્ચ મૂળ બેઠકજી. શ્રાવણ સુદ એકાદશી (વિ.સં. ૧૫૪૯) ની મધ્યરાત્રિએ શ્રીનાથજીએ પ્રગટ થઈ શ્રી મહાપ્રભુજીને 'બ્રહ્મસંબંધ' (ગદ્યમંત્ર) ની આજ્ઞા આપી.",
+        specEn: "Known as 'Brahmasambandh Baithakji'; here Mahaprabhuji initiated his first disciple Damodardas Harsani and offered Pratham Nivedan.",
+        specGu: "અહીં મહાપ્રભુજીએ પ્રથમ વૈષ્ણવ શ્રી દામોદરદાસ હરસાનીજીને બ્રહ્મસંબંધ કરાવી શ્રી ઠાકોરજીને પ્રથમ મિસરી-ભોગ સમર્પિત કર્યો.",
+        contactEn: "Sureshbhai Mukhiyaji: +91 93587 06176 | Amitbhai: +91 96756 13532", contactGu: "સુરેશભાઈ મુખિયાજી: +91 93587 06176 | અમિતભાઈ: +91 96756 13532"
+      },
+      {
+        id: 2, lat: 27.4368, lng: 77.7235, region: "BRAJ", regionEn: "Braj Mandal (1–22)", regionGu: "વ્રજ મંડળ (૧–૨૨)",
+        status: "Pragat", photoType: "TIRTHA", photoUrl: PHOTOS.gokulGhat, scene: "temple",
+        nameEn: "Gokul — Shri Badi Bhitar Baithakji", nameGu: "શ્રી ગોકુલ — શ્રી બડી ભીતર બેઠકજી",
+        locEn: "Near Shri Navneet Priyaji Haveli, Gokul, Dist. Mathura, UP", locGu: "શ્રી નવનીતપ્રિયાજી હવેલી પાસે, ગોકુલ, જિ. મથુરા, ઉ.પ્ર.",
+        impEn: "Mahaprabhuji resided inside Gokul town and delivered profound discourses on Shrimad Bhagavatam, illuminating Shri Krishna's divine childhood lilas.",
+        impGu: "શ્રી મહાપ્રભુજીએ ગોકુલ ગામમાં બિરાજી શ્રીમદ્ ભાગવત પારાયણ કર્યું અને શ્રીકૃષ્ણની બાળલીલાઓનું રસપાન કરાવ્યું.",
+        specEn: "Situated in the heart of Gokul; deeply revered alongside Shri Navneet Priyaji's daily seva.",
+        specGu: "ગોકુલ નગરના મધ્યભાગમાં બિરાજમાન; શ્રી નવનીતપ્રિયાજીની સેવા સાથે અતૂટ સંબંધ ધરાવે છે.",
+        contactEn: "Gokul Haveli Mukhiyaji Office (Inquire at Govind Ghat Mandir)", contactGu: "ગોકુલ હવેલી મુખિયાજી કાર્યાલય (ગોવિંદઘાટ મંદિર ખાતે સંપર્ક)"
+      },
+      {
+        id: 3, lat: 27.4375, lng: 77.7241, region: "BRAJ", regionEn: "Braj Mandal (1–22)", regionGu: "વ્રજ મંડળ (૧–૨૨)",
+        status: "Pragat", photoType: "TIRTHA", photoUrl: PHOTOS.gokulGhat, scene: "temple",
+        nameEn: "Gokul — Shri Shayya Mandir / Dwarikadhish Baithak", nameGu: "શ્રી ગોકુલ — શ્રી શય્યા મંદિર / દ્વારિકાધીશ બેઠકજી",
+        locEn: "Gokul Town, Dist. Mathura, Uttar Pradesh", locGu: "ગોકુલ નગર, જિ. મથુરા, ઉત્તર પ્રદેશ",
+        impEn: "Here Shri Mahaprabhuji conducted a 7-day Shrimad Bhagavatam Parayan and graced devoted Vaishnavas with daily spiritual satsang.",
+        impGu: "અહીં શ્રી મહાપ્રભુજીએ સાત દિવસ સુધી શ્રીમદ્ ભાગવત કથાનું રસપાન કરાવી વૈષ્ણવોને કૃતાર્થ કર્યા.",
+        specEn: "Associated with early Pushtimarg kirtan traditions and Haveli seva in Gokul.",
+        specGu: "ગોકુલની પ્રાચીન હવેલી સેવા અને અષ્ટછાપ કીર્તન પરંપરા સાથે જોડાયેલ પવિત્ર સ્થાન.",
+        contactEn: "Local Haveli Mukhiyaji Office, Gokul", contactGu: "સ્થાનિક હવેલી મુખિયાજી કાર્યાલય, ગોકુલ"
+      },
+      {
+        id: 4, lat: 27.5844, lng: 77.7056, region: "BRAJ", regionEn: "Braj Mandal (1–22)", regionGu: "વ્રજ મંડળ (૧–૨૨)",
+        status: "Pragat", photoType: "TIRTHA", photoUrl: PHOTOS.vrindavan, scene: "grove",
+        nameEn: "Shri Vrindavan — Bansivat Baithakji", nameGu: "શ્રી વૃંદાવન — શ્રી બંસીવટની બેઠકજી",
+        locEn: "Bansivat, Yamuna Bank, Vrindavan, Dist. Mathura, UP – 281121", locGu: "બંસીવટ, યમુના કિનારે, વૃંદાવન, જિ. મથુરા, ઉ.પ્ર. – ૨૮૧૧૨૧",
+        impEn: "Under the ancient banyan tree where Shri Krishna played His flute to summon the Gopis for Maha-Rasa, Mahaprabhuji narrated the Rasa Panchadhyayi.",
+        impGu: "જ્યાં શ્રીકૃષ્ણે વંશીનાદ કરીને ગોપીઓને મહારાસ માટે આમંત્રણ આપ્યું તે પ્રાચીન બંસીવટ નીચે મહાપ્રભુજીએ રાસપંચાધ્યાયીનું વર્ણન કર્યું.",
+        specEn: "One of Vrindavan's most beloved sanctuaries right along the sacred Yamuna bank.",
+        specGu: "શ્રી યમુનાજીના કિનારે આવેલું વૃંદાવનનું અત્યંત રમણીય અને પવિત્ર બેઠકજી સ્થાન.",
+        contactEn: "Vrindavan Bansivat Baithakji Mukhiyaji (Bansivat, Vrindavan)", contactGu: "વૃંદાવન બંસીવટ બેઠકજી મુખિયાજી (બંસીવટ, વૃંદાવન)"
+      },
+      {
+        id: 5, lat: 27.5048, lng: 77.6845, region: "BRAJ", regionEn: "Braj Mandal (1–22)", regionGu: "વ્રજ મંડળ (૧–૨૨)",
+        status: "Pragat", photoType: "SITE", photoUrl: PHOTOS.vishramGhat, scene: "ghat",
+        nameEn: "Shri Mathura — Vishram Ghat Baithakji", nameGu: "શ્રી મથુરા — શ્રી વિશ્રામઘાટની બેઠકજી",
+        locEn: "Vishram Ghat, Yamuna Bank, Mathura, Uttar Pradesh – 281001", locGu: "વિશ્રામઘાટ, યમુના કિનારે, મથુરા, ઉત્તર પ્રદેશ – ૨૮૧૦૦૧",
+        impEn: "At the sacred ghat where Shri Krishna and Balarama rested after liberating Kansa, Mahaprabhuji held a 7-day Bhagavatam Parayan.",
+        impGu: "કંસવધ પછી જ્યાં શ્રીકૃષ્ણ અને બલરામજીએ વિશ્રામ કર્યો હતો તે પવિત્ર વિશ્રામઘાટ પર મહાપ્રભુજીએ ભાગવત પારાયણ કર્યું.",
+        specEn: "Located directly beside the main Yamunaji Aarti ghat in Mathura.",
+        specGu: "મથુરાના મુખ્ય યમુના આરતી ઘાટની બિલકુલ બાજુમાં બિરાજમાન.",
+        contactEn: "Mathura Vishram Ghat Baithakji Mukhiyaji (Vishram Ghat, Mathura)", contactGu: "મથુરા વિશ્રામઘાટ બેઠકજી મુખિયાજી (વિશ્રામઘાટ, મથુરા)"
+      },
+      {
+        id: 6, lat: 27.4931, lng: 77.6258, region: "BRAJ", regionEn: "Braj Mandal (1–22)", regionGu: "વ્રજ મંડળ (૧–૨૨)",
+        status: "Pragat", photoType: "TIRTHA", photoUrl: PHOTOS.vrindavan, scene: "grove",
+        nameEn: "Shri Madhuvan (Maholi)", nameGu: "શ્રી મધુવન (મહોલી)",
+        locEn: "Village Maholi, Dist. Mathura, Uttar Pradesh", locGu: "ગામ મહોલી, જિ. મથુરા, ઉત્તર પ્રદેશ",
+        impEn: "In the first of Braj's twelve sacred forests where Dhruva Maharaja performed penance, Mahaprabhuji conducted a Bhagavatam recitation.",
+        impGu: "વ્રજના બાર વનોમાંના પ્રથમ મધુવન (ધ્રુવ તપોભૂમિ) ખાતે શ્રી મહાપ્રભુજીએ શ્રીમદ્ ભાગવત પારાયણ કર્યું.",
+        specEn: "Situated near Dhruva Tila and Krishna Kund in Maholi.",
+        specGu: "મહોલી ગામમાં ધ્રુવ ટીલા અને કૃષ્ણ કુંડ પાસે સ્થિત.",
+        contactEn: "Madhuvan Baithakji Caretaker (Village Maholi, Mathura)", contactGu: "મધુવન બેઠકજી સેવક (ગામ મહોલી, મથુરા)"
+      },
+      {
+        id: 7, lat: 27.4725, lng: 77.6012, region: "BRAJ", regionEn: "Braj Mandal (1–22)", regionGu: "વ્રજ મંડળ (૧–૨૨)",
+        status: "Pragat", photoType: "TIRTHA", photoUrl: PHOTOS.kusumSarovar, scene: "river",
+        nameEn: "Shri Kumudvan (Kamodvan)", nameGu: "શ્રી કુમુદવન (કામોદવન)",
+        locEn: "Near Unchagaon / Radhakund–Mathura Road, Dist. Mathura, UP", locGu: "ઊંચાગામ / રાધાકુંડ-મથુરા માર્ગ પાસે, જિ. મથુરા, ઉ.પ્ર.",
+        impEn: "Named after fragrant lotus blossoms (Kumud), Mahaprabhuji meditated here on Shri Krishna's forest pastimes and recited Shrimad Bhagavatam.",
+        impGu: "કુમુદ પુષ્પોથી શોભતા આ પવિત્ર વનમાં મહાપ્રભુજીએ શ્રીકૃષ્ણની વનલીલાઓનું ચિંતન કરી ભાગવત કથા કરી.",
+        specEn: "Surrounded by serene lotus ponds in the Braj Chaurasi Kos Parikrama.",
+        specGu: "વ્રજ ચોરાસી કોસ પરિક્રમા માર્ગમાં કમળ સરોવર પાસે આવેલું શાંત સ્થાન.",
+        contactEn: "Kumudvan Baithakji Mukhiyaji (Braj Parikrama Marg, Mathura)", contactGu: "કુમુદવન બેઠકજી મુખિયાજી (વ્રજ પરિક્રમા માર્ગ, મથુરા)"
+      },
+      {
+        id: 8, lat: 27.5189, lng: 77.5964, region: "BRAJ", regionEn: "Braj Mandal (1–22)", regionGu: "વ્રજ મંડળ (૧–૨૨)",
+        status: "Pragat", photoType: "TIRTHA", photoUrl: PHOTOS.kusumSarovar, scene: "grove",
+        nameEn: "Shri Bahulavan (Bati)", nameGu: "શ્રી બહુલાવન (બાટી)",
+        locEn: "Village Bati, near Radhakund Road, Dist. Mathura, UP", locGu: "ગામ બાટી, રાધાકુંડ માર્ગ પાસે, જિ. મથુરા, ઉ.પ્ર.",
+        impEn: "At the sacred forest where Bahula cow demonstrated supreme truthfulness to a tiger, Mahaprabhuji discoursed on devotion and truth.",
+        impGu: "જ્યાં બહુલા ગાયે વાઘ સામે સત્યવ્રતનું પાલન કરી ભગવાનને પ્રસન્ન કર્યા તે બહુલાવનમાં મહાપ્રભુજીએ કથા કરી.",
+        specEn: "Located beside Sankarshan Kund and Bahula Cow Shrine in Bati.",
+        specGu: "બાટી ગામમાં સંકર્ષણ કુંડ અને બહુલા ગૌ મંદિર પાસે સ્થિત.",
+        contactEn: "Bahulavan Baithakji Caretaker (Village Bati, Mathura)", contactGu: "બહુલાવન બેઠકજી સેવક (ગામ બાટી, મથુરા)"
+      },
+      {
+        id: 9, lat: 27.5256, lng: 77.4912, region: "BRAJ", regionEn: "Braj Mandal (1–22)", regionGu: "વ્રજ મંડળ (૧–૨૨)",
+        status: "Pragat", photoType: "SITE", photoUrl: PHOTOS.radhaKund, scene: "river",
+        nameEn: "Shri Radhakrishna Kund (Radhakund)", nameGu: "શ્રી રાધાકૃષ્ણ કુંડ (રાધાકુંડ)",
+        locEn: "Shri Radhakund, Govardhan Parikrama Marg, Dist. Mathura, UP – 281504", locGu: "શ્રી રાધાકુંડ, ગોવર્ધન પરિક્રમા માર્ગ, જિ. મથુરા, ઉ.પ્ર. – ૨૮૧૫૦૪",
+        impEn: "At the supreme jewel of all tirthas—Shri Radhakund & Shyamkund—Mahaprabhuji meditated on the Nikunja Lila and recited Shrimad Bhagavatam.",
+        impGu: "સર્વ તીર્થોના શિરોમણિ શ્રી રાધાકુંડ અને શ્યામકુંડના સંગમ તટે મહાપ્રભુજીએ નિકુંજ લીલાનું ધ્યાન ધરી ભાગવત પારાયણ કર્યું.",
+        specEn: "Situated directly on the ghats of Shri Radhakund and Shri Shyamkund.",
+        specGu: "શ્રી રાધાકુંડ અને શ્યામકુંડના પવિત્ર ઘાટ પર બિરાજમાન.",
+        contactEn: "Radhakund Baithakji Mukhiyaji (Sangam Ghat, Radhakund, Mathura)", contactGu: "રાધાકુંડ બેઠકજી મુખિયાજી (સંગમ ઘાટ, રાધાકુંડ, મથુરા)"
+      },
+      {
+        id: 10, lat: 27.4967, lng: 77.4658, region: "BRAJ", regionEn: "Braj Mandal (1–22)", regionGu: "વ્રજ મંડળ (૧–૨૨)",
+        status: "Pragat", photoType: "SITE", photoUrl: PHOTOS.kusumSarovar, scene: "river",
+        nameEn: "Shri Govardhan — Mansi Ganga", nameGu: "શ્રી ગોવર્ધન — શ્રી માનસી ગંગાની બેઠકજી",
+        locEn: "Mansi Ganga Ghat, Govardhan Town, Dist. Mathura, UP – 281502", locGu: "માનસી ગંગા ઘાટ, ગોવર્ધન, જિ. મથુરા, ઉ.પ્ર. – ૨૮૧૫૦૨",
+        impEn: "Beside the sacred lake manifested from Shri Krishna's mind (Manas), Mahaprabhuji delivered a 7-day Bhagavatam discourse.",
+        impGu: "શ્રીકૃષ્ણના મનમાંથી પ્રગટ થયેલી પવિત્ર માનસી ગંગાના તટે શ્રી મહાપ્રભુજીએ સાત દિવસ ભાગવત કથા કરી.",
+        specEn: "Located near Chakleshwar Mahadev and Haridevji Temple in Govardhan.",
+        specGu: "ગોવર્ધનમાં ચકલેશ્વર મહાદેવ અને હરિદેવજી મંદિર પાસે સ્થિત.",
+        contactEn: "Govardhan Mansi Ganga Baithakji Mukhiyaji (Govardhan)", contactGu: "ગોવર્ધન માનસી ગંગા બેઠકજી મુખિયાજી (ગોવર્ધન)"
+      },
+      {
+        id: 11, lat: 27.4812, lng: 77.4589, region: "BRAJ", regionEn: "Braj Mandal (1–22)", regionGu: "વ્રજ મંડળ (૧–૨૨)",
+        status: "Pragat", photoType: "TIRTHA", photoUrl: PHOTOS.kusumSarovar, scene: "river",
+        nameEn: "Shri Chandra Sarovar (Parasoli)", nameGu: "શ્રી ચંદ્રસરોવર — પરાસોલી",
+        locEn: "Village Parasoli, Govardhan Parikrama Marg, Dist. Mathura, UP", locGu: "ગામ પરાસોલી, ગોવર્ધન પરિક્રમા માર્ગ, જિ. મથુરા, ઉ.પ્ર.",
+        impEn: "Where Lord Brahma and Chandra witnessed the Maha-Rasa and where Mahakavi Surdasji later resided, Mahaprabhuji held a Bhagavatam Parayan.",
+        impGu: "જ્યાં ચંદ્રમાએ મહારાસના દર્શન કર્યા અને મહાકવિ સૂરદાસજીએ સાધના કરી તે ચંદ્રસરોવર તટે મહાપ્રભુજીએ કથા કરી.",
+        specEn: "Revered alongside Mahakavi Surdasji's Samadhi and Rasa-Sthali.",
+        specGu: "મહાકવિ શ્રી સૂરદાસજીની સાધના ભૂમિ અને રાસસ્થલી પાસે બિરાજમાન.",
+        contactEn: "Parasoli Chandra Sarovar Baithakji Mukhiyaji (Parasoli, Govardhan)", contactGu: "પરાસોલી ચંદ્રસરોવર બેઠકજી મુખિયાજી (પરાસોલી, ગોવર્ધન)"
+      },
+      {
+        id: 12, lat: 27.4721, lng: 77.4552, region: "BRAJ", regionEn: "Braj Mandal (1–22)", regionGu: "વ્રજ મંડળ (૧–૨૨)",
+        status: "Pragat", photoType: "TIRTHA", photoUrl: PHOTOS.kusumSarovar, scene: "mountain",
+        nameEn: "Shri Anyor (Saddu Pande's House)", nameGu: "શ્રી આન્યોર — સદુપાંડેનું ઘર",
+        locEn: "Village Anyor, Govardhan Parikrama Marg, Dist. Mathura, UP", locGu: "ગામ આન્યોર, ગોવર્ધન પરિક્રમા માર્ગ, જિ. મથુરા, ઉ.પ્ર.",
+        impEn: "At Saddu Pande's home in Anyor, Mahaprabhuji met Narayandas and witnessed the miraculous manifestation of Shrinathji's divine arm (Bhuja).",
+        impGu: "આન્યોર ગામમાં સદુપાંડેજીના ઘરે મહાપ્રભુજી પધાર્યા અને શ્રીનાથજીની પ્રાકટ્ય લીલા ('આન્યોર - ઓર લાવો') ના દર્શન થયા.",
+        specEn: "Connected to the sacred 'Anyor' (Bring More!) Lila of Shri Govardhannathji.",
+        specGu: "શ્રી ગોવર્ધનનાથજીની 'આન્યોર' (હજુ લાવો) લીલાનું ઐતિહાસિક સ્થાન.",
+        contactEn: "Anyor Baithakji Mukhiyaji (Parikrama Marg, Anyor, Govardhan)", contactGu: "આન્યોર બેઠકજી મુખિયાજી (પરિક્રમા માર્ગ, આન્યોર, ગોવર્ધન)"
+      },
+      {
+        id: 13, lat: 27.4765, lng: 77.4578, region: "BRAJ", regionEn: "Braj Mandal (1–22)", regionGu: "વ્રજ મંડળ (૧–૨૨)",
+        status: "Pragat", photoType: "TIRTHA", photoUrl: PHOTOS.kusumSarovar, scene: "river",
+        nameEn: "Shri Govind Kund (Govardhan)", nameGu: "શ્રી ગોવિંદકુંડ (ગોવર્ધન)",
+        locEn: "Govind Kund, near Anyor, Govardhan, Dist. Mathura, UP", locGu: "ગોવિંદકુંડ, આન્યોર પાસે, ગોવર્ધન, જિ. મથુરા, ઉ.પ્ર.",
+        impEn: "Beside the sacred kund formed when Indra performed Govinda-Abhisheka, Mahaprabhuji discoursed on the Govardhan Puja Lila.",
+        impGu: "ઇન્દ્રદેવે જ્યાં શ્રીકૃષ્ણનો ગોવિંદ-અભિષેક કર્યો તે પવિત્ર ગોવિંદકુંડના તટે મહાપ્રભુજીએ કથા કરી.",
+        specEn: "Serene temple courtyard directly facing Govind Kund on Giriraj Parikrama.",
+        specGu: "ગિરિરાજ પરિક્રમા માર્ગ પર ગોવિંદકુંડની સામે આવેલું શાંત મંદિર.",
+        contactEn: "Govind Kund Baithakji Mukhiyaji (Govardhan, Mathura)", contactGu: "ગોવિંદકુંડ બેઠકજી મુખિયાજી (ગોવર્ધન, મથુરા)"
+      },
+      {
+        id: 14, lat: 27.4889, lng: 77.4545, region: "BRAJ", regionEn: "Braj Mandal (1–22)", regionGu: "વ્રજ મંડળ (૧–૨૨)",
+        status: "Pragat", photoType: "TIRTHA", photoUrl: PHOTOS.kusumSarovar, scene: "mountain",
+        nameEn: "Shri Sundar Shila (Jatipura)", nameGu: "શ્રી સુંદરશિલા — જતીપુરા",
+        locEn: "Jatipura, Govardhan Parikrama Marg, Dist. Mathura, UP – 281502", locGu: "જતીપુરા, ગોવર્ધન પરિક્રમા માર્ગ, જિ. મથુરા, ઉ.પ્ર. – ૨૮૧૫૦૨",
+        impEn: "Here Mahaprabhuji rested upon a radiant Giriraj Shila and imparted esoteric teachings on Giriraj-seva to his closest disciples.",
+        impGu: "અહીં શ્રી મહાપ્રભુજીએ સુંદર ગિરિરાજ શિલા પર બિરાજી સેવકોને ગિરિરાજ સેવાનું રહસ્ય સમજાવ્યું.",
+        specEn: "Located right near Shri Giriraj Mukharavind in Jatipura.",
+        specGu: "જતીપુરામાં શ્રી ગિરિરાજ મુખારવિંદની નજીક બિરાજમાન.",
+        contactEn: "Jatipura Sundar Shila Baithakji Mukhiyaji (Jatipura, Govardhan)", contactGu: "જતીપુરા સુંદરશિલા બેઠકજી મુખિયાજી (જતીપુરા, ગોવર્ધન)"
+      },
+      {
+        id: 15, lat: 27.4895, lng: 77.4551, region: "BRAJ", regionEn: "Braj Mandal (1–22)", regionGu: "વ્રજ મંડળ (૧–૨૨)",
+        status: "Pragat", photoType: "TIRTHA", photoUrl: PHOTOS.kusumSarovar, scene: "mountain",
+        nameEn: "Atop Shri Girirajji — Mukharvind / Shrinathji Mandir", nameGu: "શ્રી ગિરિરાજજી ઉપર — મુખારવિંદ / શ્રીનાથજી મંદિર બેઠકજી",
+        locEn: "Summit of Shri Giriraj Govardhan, Jatipura, Dist. Mathura, UP", locGu: "શ્રી ગિરિરાજ ગોવર્ધન પર્વત ઉપર, જતીપુરા, જિ. મથુરા, ઉ.પ્ર.",
+        impEn: "Atop Mount Govardhan, Shri Vallabhacharya established the original temple and daily Ashtayama seva of Lord Shrinathji.",
+        impGu: "શ્રી ગિરિરાજ પર્વત ઉપર મહાપ્રભુજીએ શ્રીનાથજીનું પ્રથમ મંદિર બંધાવી અષ્ટયામ સેવાની સ્થાપના કરી.",
+        specEn: "The historic original hilltop shrine of Shri Govardhannathji.",
+        specGu: "શ્રી ગોવર્ધનનાથજીનું મૂળ ઐતિહાસિક પર્વત મંદિર સ્થાન.",
+        contactEn: "Jatipura Baithakji Mukhiyaji (Foothills of Girirajji, Jatipura)", contactGu: "જતીપુરા બેઠકજી મુખિયાજી (ગિરિરાજ તળેટી, જતીપુરા)"
+      },
+      {
+        id: 16, lat: 27.6485, lng: 77.3762, region: "BRAJ", regionEn: "Braj Mandal (1–22)", regionGu: "વ્રજ મંડળ (૧–૨૨)",
+        status: "Pragat", photoType: "SITE", photoUrl: PHOTOS.barsana, scene: "grove",
+        nameEn: "Shri Gahvarvan (Barsana)", nameGu: "શ્રી ગેહવરવન — બરસાના",
+        locEn: "Gahvarvan Parikrama Marg, Barsana, Dist. Mathura, UP – 281405", locGu: "ગેહવરવન પરિક્રમા માર્ગ, બરસાના, જિ. મથુરા, ઉ.પ્ર. – ૨૮૧૪૦૫",
+        impEn: "In the enchanted forest planted by Shri Radharani's own hands, Mahaprabhuji immersed himself in Venu-Geet and Rasa Lila.",
+        impGu: "શ્રી રાધારાણીજીએ સ્વહસ્તે રોપેલા ગેહવરવનમાં બિરાજી મહાપ્રભુજીએ વેણુગીત અને રાસલીલાનું વર્ણન કર્યું.",
+        specEn: "Located along the scenic Gahvarvan Parikrama behind Shri Ladliji Temple.",
+        specGu: "બરસાનામાં શ્રી લાડલીજી મંદિરની પાછળ ગેહવરવન પરિક્રમા માર્ગમાં સ્થિત.",
+        contactEn: "Barsana Gahvarvan Baithakji Mukhiyaji (Barsana, Mathura)", contactGu: "બરસાના ગેહવરવન બેઠકજી મુખિયાજી (બરસાના, મથુરા)"
+      },
+      {
+        id: 17, lat: 27.6834, lng: 77.4012, region: "BRAJ", regionEn: "Braj Mandal (1–22)", regionGu: "વ્રજ મંડળ (૧–૨૨)",
+        status: "Pragat", photoType: "TIRTHA", photoUrl: PHOTOS.barsana, scene: "grove",
+        nameEn: "Shri Sanketvan", nameGu: "શ્રી સંકેતવન",
+        locEn: "Village Sanket, between Barsana & Nandgaon, Dist. Mathura, UP", locGu: "ગામ સંકેત, બરસાના અને નંદગામ વચ્ચે, જિ. મથુરા, ઉ.પ્ર.",
+        impEn: "At the divine meeting grove (Sanket) of Shri Radha and Shri Krishna, Mahaprabhuji discoursed on the sweetness of divine love.",
+        impGu: "શ્રી રાધા-કૃષ્ણના દિવ્ય મિલન સ્થાન સંકેતવનમાં બિરાજી મહાપ્રભુજીએ પ્રેમલક્ષણા ભક્તિનો ઉપદેશ આપ્યો.",
+        specEn: "Situated midway along the ancient path linking Barsana and Nandgaon.",
+        specGu: "બરસાના અને નંદગામને જોડતા પ્રાચીન માર્ગની મધ્યમાં આવેલું પવિત્ર વન.",
+        contactEn: "Sanketvan Baithakji Mukhiyaji (Village Sanket, Nandgaon–Barsana Road)", contactGu: "સંકેતવન બેઠકજી મુખિયાજી (ગામ સંકેત, નંદગામ-બરસાના રોડ)"
+      },
+      {
+        id: 18, lat: 27.7125, lng: 77.3864, region: "BRAJ", regionEn: "Braj Mandal (1–22)", regionGu: "વ્રજ મંડળ (૧–૨૨)",
+        status: "Pragat", photoType: "SITE", photoUrl: PHOTOS.nandgaon, scene: "river",
+        nameEn: "Shri Nandgaon (Pan Sarovar)", nameGu: "શ્રી નંદગામ (પાન સરોવર)",
+        locEn: "Pan Sarovar, Nandgaon, Dist. Mathura, Uttar Pradesh – 281403", locGu: "પાન સરોવર, નંદગામ, જિ. મથુરા, ઉત્તર પ્રદેશ – ૨૮૧૪૦૩",
+        impEn: "At the foot of Nandishwar Hill where Shri Krishna watered His cows, Mahaprabhuji conducted a 7-day Bhagavatam Parayan.",
+        impGu: "નંદીશ્વર પર્વતની તળેટીમાં જ્યાં શ્રીકૃષ્ણ ગાયોને પાણી પાતા તે પાન સરોવર તટે મહાપ્રભુજીએ ભાગવત પારાયણ કર્યું.",
+        specEn: "Located right beside Pan Sarovar below Nanda Baba's palace.",
+        specGu: "નંદબાબાના મહેલની તળેટીમાં પાન સરોવરની બિલકુલ બાજુમાં સ્થિત.",
+        contactEn: "Nandgaon Pan Sarovar Baithakji Mukhiyaji (Nandgaon, Mathura)", contactGu: "નંદગામ પાન સરોવર બેઠકજી મુખિયાજી (નંદગામ, મથુરા)"
+      },
+      {
+        id: 19, lat: 27.7712, lng: 77.4285, region: "BRAJ", regionEn: "Braj Mandal (1–22)", regionGu: "વ્રજ મંડળ (૧–૨૨)",
+        status: "Pragat", photoType: "TIRTHA", photoUrl: PHOTOS.nandgaon, scene: "grove",
+        nameEn: "Shri Kokilavan", nameGu: "શ્રી કોકિલાવન",
+        locEn: "Kokilavan, near Kosi Kalan, Dist. Mathura, Uttar Pradesh – 281403", locGu: "કોકિલાવન, કોસીકલાં પાસે, જિ. મથુરા, ઉત્તર પ્રદેશ – ૨૮૧૪૦૩",
+        impEn: "In the forest where Shri Krishna called out in the sweet voice of a cuckoo (Kokila), Mahaprabhuji held a Bhagavatam Parayan.",
+        impGu: "જ્યાં શ્રીકૃષ્ણે કોયલના મધુર સ્વરમાં ટહુકો કરી રાધારાણીને પ્રસન્ન કર્યા તે કોકિલાવનમાં મહાપ્રભુજીએ કથા કરી.",
+        specEn: "Surrounded by ancient kadamba and tamala trees in northern Braj.",
+        specGu: "ઉત્તર વ્રજમાં પ્રાચીન કદંબ અને તમાલ વૃક્ષોથી ઘેરાયેલું રમણીય સ્થાન.",
+        contactEn: "Kokilavan Baithakji Mukhiyaji (Near Kosi Kalan, Mathura)", contactGu: "કોકિલાવન બેઠકજી મુખિયાજી (કોસીકલાં પાસે, મથુરા)"
+      },
+      {
+        id: 20, lat: 27.6458, lng: 77.7289, region: "BRAJ", regionEn: "Braj Mandal (1–22)", regionGu: "વ્રજ મંડળ (૧–૨૨)",
+        status: "Gupt", photoType: "GUPT", photoUrl: PHOTOS.vrindavan, scene: "grove",
+        nameEn: "Shri Bhandirvan (Gupt)", nameGu: "શ્રી ભાંડીરવન (ગુપ્ત બેઠકજી)",
+        locEn: "Bhandirvan, near Mant, across Yamuna, Dist. Mathura, UP", locGu: "ભાંડીરવન, માંટ પાસે, યમુના પાર, જિ. મથુરા, ઉ.પ્ર.",
+        impEn: "Under the ancient Bhandir Vat tree where Shri Krishna and Balarama grazed cows, Mahaprabhuji recited Shrimad Bhagavatam.",
+        impGu: "પ્રાચીન ભાંડીર વટવૃક્ષ નીચે બિરાજી મહાપ્રભુજીએ શ્રીમદ્ ભાગવત પારાયણ અને વેણુગીત રસનું વર્ણન કર્યું.",
+        specEn: "Gupt (Apragat) Baithak — Revered near the sacred Bhandir Vat tree.",
+        specGu: "ગુપ્ત (અપ્રગટ) બેઠકજી — પવિત્ર ભાંડીર વટવૃક્ષ પાસે વંદનીય.",
+        contactEn: "Gupt Baithak — Offer pranams at Bhandir Vat shrine", contactGu: "ગુપ્ત બેઠકજી — ભાંડીર વટ સ્થાન પર વંદન કરવું"
+      },
+      {
+        id: 21, lat: 27.5912, lng: 77.7145, region: "BRAJ", regionEn: "Braj Mandal (1–22)", regionGu: "વ્રજ મંડળ (૧–૨૨)",
+        status: "Pragat", photoType: "TIRTHA", photoUrl: PHOTOS.vrindavan, scene: "river",
+        nameEn: "Shri Mansarovar (Mat)", nameGu: "શ્રી માનસરોવર — માખન / માંટ",
+        locEn: "Village Mat / Piproli, across Yamuna from Vrindavan, Dist. Mathura, UP", locGu: "ગામ માંટ / પિપરોલી, વૃંદાવન સામે યમુના પાર, જિ. મથુરા, ઉ.પ્ર.",
+        impEn: "Here Mahaprabhuji meditated on the transcendental Manasi-Lila of Shri Swaminiji (Radharani) and recited the Rasa Panchadhyayi.",
+        impGu: "શ્રી સ્વામિનીજીના દિવ્ય માન-લીલા સરોવરના તટે મહાપ્રભુજીએ રાસપંચાધ્યાયીનું પારાયણ કર્યું.",
+        specEn: "Named after Shri Radhaji's divine tears of love that formed Mansarovar lake.",
+        specGu: "શ્રી રાધારાણીજીના પ્રેમાશ્રુથી પ્રગટ થયેલા માનસરોવર તટે બિરાજમાન.",
+        contactEn: "Mansarovar Baithakji Mukhiyaji (Near Belvan / Mat, Mathura)", contactGu: "માનસરોવર બેઠકજી મુખિયાજી (બેલવન / માંટ પાસે, મથુરા)"
+      },
+      {
+        id: 22, lat: 27.6518, lng: 77.3145, region: "BRAJ", regionEn: "Braj Mandal (1–22)", regionGu: "વ્રજ મંડળ (૧–૨૨)",
+        status: "Pragat", photoType: "TIRTHA", photoUrl: PHOTOS.barsana, scene: "grove",
+        nameEn: "Shri Kamavan (Kaman)", nameGu: "શ્રી કામવન (કામાં)",
+        locEn: "Vimal Kund, Kaman (Kamavan), Dist. Deeg (Bharatpur), Rajasthan – 321022", locGu: "વિમલ કુંડ, કામાં (કામવન), જિ. ડીગ (ભરતપુર), રાજસ્થાન – ૩૨૧૦૨૨",
+        impEn: "In the fourth of Braj's twelve sacred forests (Kamavan), Mahaprabhuji conducted a 7-day Bhagavatam Parayan near Vimal Kund.",
+        impGu: "વ્રજના ચોથા પવિત્ર વન કામવનમાં વિમલ કુંડના કિનારે મહાપ્રભુજીએ સાત દિવસ ભાગવત પારાયણ કર્યું.",
+        specEn: "Home to the revered Gokulchandramaji and Madanmohanji Havelis.",
+        specGu: "અહીં શ્રી ગોકુલચંદ્રમાજી અને શ્રી મદનમોહનજીની પ્રાચીન હવેલીઓ બિરાજે છે.",
+        contactEn: "Kamavan Baithakji Mukhiyaji (Near Vimal Kund, Kaman, Rajasthan)", contactGu: "કામવન બેઠકજી મુખિયાજી (વિમલ કુંડ પાસે, કામાં, રાજસ્થાન)"
+      },
+      {
+        id: 23, lat: 27.8925, lng: 78.7485, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
+        status: "Pragat", photoType: "TIRTHA", photoUrl: PHOTOS.haridwar, scene: "river",
+        nameEn: "Shri Sukar Kshetra (Soronji)", nameGu: "શ્રી સુકરક્ષેત્ર — સોરોંજી",
+        locEn: "Haripadi Ganga Ghat, Soron, Dist. Kasganj, Uttar Pradesh – 207403", locGu: "હરિપદી ગંગા ઘાટ, સોરોંજી, જિ. કાસગંજ, ઉત્તર પ્રદેશ – ૨૦૭૪૦૩",
+        impEn: "At the sacred Varaha Avatar kshetra on the banks of the Ganga, Mahaprabhuji discoursed on the Varaha Lila from Shrimad Bhagavatam.",
+        impGu: "ભગવાન વરાહ અવતારની પ્રાકટ્ય ભૂમિ સોરોંજીમાં ગંગા તટે મહાપ્રભુજીએ ભાગવત પારાયણ કર્યું.",
+        specEn: "Situated near Varaha Mandir and Haripadi Kund in Soron.",
+        specGu: "સોરોંજીમાં વરાહ મંદિર અને હરિપદી કુંડ પાસે સ્થિત.",
+        contactEn: "Soron Baithakji Mukhiyaji (Near Varaha Mandir, Soron)", contactGu: "સોરોંજી બેઠકજી મુખિયાજી (વરાહ મંદિર પાસે, સોરોંજી)"
+      },
+      {
+        id: 24, lat: 25.1785, lng: 80.8654, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
+        status: "Pragat", photoType: "SITE", photoUrl: PHOTOS.chitrakoot, scene: "mountain",
+        nameEn: "Shri Chitrakoot", nameGu: "શ્રી ચિત્રકૂટ",
+        locEn: "Sitapur / Kamadgiri Marg, Chitrakoot, Dist. Chitrakoot, UP / MP", locGu: "સીતાપુર / કામદગિરિ માર્ગ, ચિત્રકૂટ, જિ. ચિત્રકૂટ, ઉ.પ્ર. / મ.પ્ર.",
+        impEn: "On the banks of the Mandakini River, Mahaprabhuji held a Bhagavatam Parayan, harmonizing Shri Rama's Maryada path with Shri Krishna's Pushti Bhakti.",
+        impGu: "મંદાકિની નદીના તટે બિરાજી મહાપ્રભુજીએ શ્રીરામની મર્યાદા અને શ્રીકૃષ્ણની પુષ્ટિભક્તિનો સમન્વય સમજાવ્યો.",
+        specEn: "Located near Ramghat and Kamadgiri Parikrama path.",
+        specGu: "રામઘાટ અને કામદગિરિ પરિક્રમા માર્ગ પાસે બિરાજમાન.",
+        contactEn: "Chitrakoot Baithakji Mukhiyaji (Near Ramghat, Chitrakoot)", contactGu: "ચિત્રકૂટ બેઠકજી મુખિયાજી (રામઘાટ પાસે, ચિત્રકૂટ)"
+      },
+      {
+        id: 25, lat: 26.7956, lng: 82.1945, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
+        status: "Pragat", photoType: "SITE", photoUrl: PHOTOS.ayodhya, scene: "river",
+        nameEn: "Shri Ayodhya", nameGu: "શ્રી અયોધ્યા",
+        locEn: "Near Saryu Ghat / Swargadwar, Ayodhya, Uttar Pradesh – 224123", locGu: "સરયૂ ઘાટ / સ્વર્ગદ્વાર પાસે, અયોધ્યા, ઉત્તર પ્રદેશ – ૨૨૪૧૨૩",
+        impEn: "On the holy banks of the Saryu River, Shri Vallabhacharya delivered a 7-day discourse on Shrimad Bhagavatam.",
+        impGu: "પવિત્ર સરયૂ નદીના કિનારે શ્રી મહાપ્રભુજીએ સાત દિવસ શ્રીમદ્ ભાગવત કથાનું રસપાન કરાવ્યું.",
+        specEn: "Revered near Saryu Ghat in the sacred birthplace of Lord Shri Rama.",
+        specGu: "ભગવાન શ્રીરામની જન્મભૂમિ અયોધ્યામાં સરયૂ ઘાટ પાસે સ્થિત.",
+        contactEn: "Ayodhya Baithakji Mukhiyaji (Near Saryu Ghat, Ayodhya)", contactGu: "અયોધ્યા બેઠકજી મુખિયાજી (સરયૂ ઘાટ પાસે, અયોધ્યા)"
+      },
+      {
+        id: 26, lat: 27.3485, lng: 80.4825, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
+        status: "Pragat", photoType: "TIRTHA", photoUrl: PHOTOS.ayodhya, scene: "grove",
+        nameEn: "Shri Naimisharanya", nameGu: "શ્રી નૈમિષારણ્ય",
+        locEn: "Near Chakra Tirtha, Naimisharanya, Dist. Sitapur, UP – 261402", locGu: "ચક્રતીર્થ પાસે, નૈમિષારણ્ય, જિ. સીતાપુર, ઉ.પ્ર. – ૨૬૧૪૦૨",
+        impEn: "In the sacred forest where Sutaji first narrated Shrimad Bhagavatam to 88,000 sages, Mahaprabhuji held a landmark Parayan.",
+        impGu: "જ્યાં સૂતજીએ ૮૮,૦૦૦ ઋષિઓને પ્રથમ ભાગવત કથા સંભળાવી તે નૈમિષારણ્યમાં મહાપ્રભુજીએ પારાયણ કર્યું.",
+        specEn: "Located beside Chakra Tirtha and Vyas Gaddi.",
+        specGu: "ચક્રતીર્થ અને વ્યાસ ગાદી પાસે બિરાજમાન.",
+        contactEn: "Naimisharanya Baithakji Mukhiyaji (Chakra Tirtha, Sitapur)", contactGu: "નૈમિષારણ્ય બેઠકજી મુખિયાજી (ચક્રતીર્થ, સીતાપુર)"
+      },
+      {
+        id: 27, lat: 25.3185, lng: 83.0015, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
+        status: "Pragat", photoType: "SITE", photoUrl: PHOTOS.kashiGhat, scene: "temple",
+        nameEn: "Shri Kashi — Seth Purushottamdasji's House (Jatmalpura)", nameGu: "શ્રી કાશી — શેઠ પુરુષોત્તમદાસજીનું ઘર (જતમલપુરા)",
+        locEn: "Jatmalpura / Chetganj area, Varanasi (Kashi), Uttar Pradesh", locGu: "જતમલપુરા / ચેતગંજ વિસ્તાર, વારાણસી (કાશી), ઉત્તર પ્રદેશ",
+        impEn: "At the home of devoted disciple Seth Purushottamdasji in Kashi, Mahaprabhuji discoursed on Shrimad Bhagavatam and blessed local Vaishnavas.",
+        impGu: "કાશીમાં અનન્ય સેવક શેઠ પુરુષોત્તમદાસજીના ગૃહે બિરાજી મહાપ્રભુજીએ ભાગવત કથા કરી વૈષ્ણવોને કૃતાર્થ કર્યા.",
+        specEn: "Lord Shiva himself is said to have delighted in listening to Mahaprabhuji's exposition in Kashi.",
+        specGu: "કાશી વિશ્વનાથ નગરીમાં ભગવાન શિવજીએ પણ મહાપ્રભુજીની કથાનું શ્રવણ કર્યું હતું.",
+        contactEn: "Kashi Baithakji Office (Inquire via Hanuman Ghat Baithak, Varanasi)", contactGu: "કાશી બેઠકજી કાર્યાલય (હનુમાનઘાટ બેઠકજી, વારાણસી)"
+      },
+      {
+        id: 28, lat: 25.3012, lng: 83.0068, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
+        status: "Pragat", photoType: "SITE", photoUrl: PHOTOS.kashiGhat, scene: "ghat",
+        nameEn: "Shri Kashi — Hanuman Ghat", nameGu: "શ્રી કાશી — હનુમાનઘાટની બેઠકજી",
+        locEn: "Hanuman Ghat, Bhelupur, Varanasi (Kashi), Uttar Pradesh – 221001", locGu: "હનુમાનઘાટ, ભેલુપુર, વારાણસી (કાશી), ઉત્તર પ્રદેશ – ૨૨૧૦૦૧",
+        impEn: "Shri Vallabhacharya's primary residence in Kashi where he authored foundational Granthas, defeated Mayavadi scholars, and entered the Ganga for Asuravyamoha Lila.",
+        impGu: "કાશીમાં મહાપ્રભુજીનું મુખ્ય નિવાસસ્થાન, જ્યાં શાસ્ત્રાર્થમાં વિજય મેળવ્યો અને જ્યાંથી ગંગાજીમાં આસુરવ્યામોહ લીલા કરી સ્વધામ પધાર્યા.",
+        specEn: "Also the sacred birthplace of Mahaprabhuji's elder son, Shri Gopinathji (V.S. 1568).",
+        specGu: "મહાપ્રભુજીના જ્યેષ્ઠ પુત્ર શ્રી ગોપીનાથજીનું પ્રાકટ્ય સ્થાન (વિ.સં. ૧૫૬૮).",
+        contactEn: "Varanasi Hanuman Ghat Baithakji Office: +91 542 2275184", contactGu: "વારાણસી હનુમાનઘાટ બેઠકજી કાર્યાલય: +91 542 2275184"
+      },
+      {
+        id: 29, lat: 25.6985, lng: 85.1825, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
+        status: "Pragat", photoType: "TIRTHA", photoUrl: PHOTOS.kashiGhat, scene: "river",
+        nameEn: "Shri Harihar Kshetra (Hajipur / Sonpur)", nameGu: "શ્રી હરિહરક્ષેત્ર — હાજીપુર / સોનપુર",
+        locEn: "Ganga–Gandaki Sangam, Hajipur / Sonpur, Dist. Vaishali / Saran, Bihar", locGu: "ગંગા-ગંડકી સંગમ, હાજીપુર / સોનપુર, જિ. વૈશાલી / સારણ, બિહાર",
+        impEn: "At the sacred confluence where Gajendra Moksha took place, Mahaprabhuji narrated the Eighth Canto of Shrimad Bhagavatam.",
+        impGu: "જ્યાં ગજેન્દ્ર મોક્ષની લીલા થઈ તે ગંગા-ગંડકી સંગમ તટે મહાપ્રભુજીએ ભાગવતના અષ્ટમ સ્કંધનું વર્ણન કર્યું.",
+        specEn: "Celebrates the divine unity of Hari (Vishnu) and Hara (Shiva).",
+        specGu: "હરિ અને હરના પવિત્ર સંગમ સ્થાન પર બિરાજમાન.",
+        contactEn: "Hajipur / Sonpur Baithakji Mukhiyaji (Near Hariharnath Mandir, Bihar)", contactGu: "હાજીપુર / સોનપુર બેઠકજી મુખિયાજી (હરિહરનાથ મંદિર પાસે, બિહાર)"
+      },
+      {
+        id: 30, lat: 26.7304, lng: 85.9256, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
+        status: "Gupt", photoType: "GUPT", photoUrl: PHOTOS.ayodhya, scene: "temple",
+        nameEn: "Shri Janakpur (Gupt)", nameGu: "શ્રી જનકપુર (ગુપ્ત બેઠકજી)",
+        locEn: "Janakpur Dham, Mithila Region, Nepal", locGu: "જનકપુર ધામ, મિથિલા પ્રદેશ, નેપાળ",
+        impEn: "In the ancient capital of King Janaka, Mahaprabhuji conducted a 7-day Bhagavatam Parayan, inspiring Mithila's scholars with Pushti Bhakti.",
+        impGu: "રાજા જનકની પ્રાચીન નગરી જનકપુરમાં બિરાજી મહાપ્રભુજીએ સાત દિવસ ભાગવત પારાયણ કર્યું.",
+        specEn: "Gupt (Apragat) Baithak — Sacred international site in Nepal's Mithila region.",
+        specGu: "ગુપ્ત (અપ્રગટ) બેઠકજી — નેપાળના મિથિલા ક્ષેત્રમાં વંદનીય.",
+        contactEn: "Gupt Baithak — Offer pranams near Janaki Mandir / Dhanush Sagar", contactGu: "ગુપ્ત બેઠકજી — જાનકી મંદિર / ધનુષ સાગર પાસે વંદન કરવું"
+      },
+      {
+        id: 31, lat: 21.6525, lng: 88.0754, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
+        status: "Gupt", photoType: "GUPT", photoUrl: PHOTOS.puri, scene: "sea",
+        nameEn: "Shri Gangasagar Sangam (Gupt)", nameGu: "શ્રી ગંગાસાગર સંગમ (ગુપ્ત બેઠકજી)",
+        locEn: "Sagar Island (Gangasagar), Dist. South 24 Parganas, West Bengal", locGu: "સાગર દ્વીપ (ગંગાસાગર), જિ. દક્ષિણ ૨૪ પરગણા, પશ્ચિમ બંગાળ",
+        impEn: "At the ocean confluence near Kapil Muni Ashram, Shri Vallabhacharya recited Shrimad Bhagavatam and discoursed on Kapila Gita.",
+        impGu: "કપિલ મુનિ આશ્રમ પાસે ગંગા-સાગર સંગમ તટે મહાપ્રભુજીએ કપિલ ગીતા અને ભાગવત કથા કરી.",
+        specEn: "Gupt (Apragat) Baithak — No permanent Haveli due to shifting coastal tides.",
+        specGu: "ગુપ્ત (અપ્રગટ) બેઠકજી — સમુદ્ર ભરતીને કારણે અહીં કાયમી હવેલી નથી.",
+        contactEn: "Gupt Baithak — Offer pranams at Gangasagar Sangam", contactGu: "ગુપ્ત બેઠકજી — ગંગાસાગર સંગમ તટે વંદન કરવું"
+      },
+      {
+        id: 32, lat: 21.0312, lng: 81.9245, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
+        status: "Pragat", photoType: "SITE", photoUrl: PHOTOS.champaranya, scene: "temple",
+        nameEn: "Shri Champaranya — Chhattighar Baithakji", nameGu: "શ્રી ચંપારણ્ય — છઠ્ઠીઘર બેઠકજી",
+        locEn: "Champaran (Champaranya), Dist. Raipur, Chhattisgarh – 493885", locGu: "ચંપારણ (ચંપારણ્ય), જિ. રાયપુર, છત્તીસગઢ – ૪૯૩૮૮૫",
+        impEn: "The auspicious Sixth-Day (Chhatti) purification site following the divine appearance of Shri Mahaprabhuji on Vaishakha Krishna Ekadashi, V.S. 1535.",
+        impGu: "વૈશાખ વદ એકાદશી (વિ.સં. ૧૫૩૫) ના રોજ મહાપ્રભુજીના પ્રાકટ્ય બાદ છઠ્ઠી પૂજનનું પરમ પવિત્ર સ્થાન.",
+        specEn: "Grand marble Haveli with Dharamshala facilities for Vaishnava yatris.",
+        specGu: "વૈષ્ણવ યાત્રિકો માટે ભવ્ય હવેલી અને ધર્મશાળા સુવિધા ધરાવતું મુખ્ય તીર્થ.",
+        contactEn: "Champaranya Baithakji Trust: +91 771 2972384 / +91 94252 08484", contactGu: "ચંપારણ્ય બેઠકજી ટ્રસ્ટ: +91 771 2972384 / +91 94252 08484"
+      },
+      {
+        id: 33, lat: 21.0318, lng: 81.9252, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
+        status: "Pragat", photoType: "SITE", photoUrl: PHOTOS.champaranya, scene: "grove",
+        nameEn: "Shri Champaranya — Mool Prakatya Baithakji", nameGu: "શ્રી ચંપારણ્ય — મૂળ પ્રાકટ્ય બેઠકજી",
+        locEn: "Prakatya Dham, Champaran, Dist. Raipur, Chhattisgarh – 493885", locGu: "પ્રાકટ્ય ધામ, ચંપારણ, જિ. રાયપુર, છત્તીસગઢ – ૪૯૩૮૮૫",
+        impEn: "The exact sacred birthplace under a Shami/Champak tree where Shri Vallabhacharya manifested as the incarnation of Shri Krishna's Mukharavind (Agni).",
+        impGu: "શ્રીકૃષ્ણના મુખારવિંદ સ્વરૂપ શ્રી મહાપ્રભુજીનું મૂળ પ્રાકટ્ય સ્થાન, જ્યાં અગ્નિદેવે કુંડ રચી બાળ સ્વરૂપની રક્ષા કરી.",
+        specEn: "Surrounded by a protective ring of sacred fire (Agni Kund) at birth.",
+        specGu: "અહીં અગ્નિકુંડની મધ્યમાં શ્રી મહાપ્રભુજીનો દિવ્ય આવિર્ભાવ થયો હતો.",
+        contactEn: "Champaranya Prakatya Dham Trust: +91 771 2972384", contactGu: "ચંપારણ્ય પ્રાકટ્ય ધામ ટ્રસ્ટ: +91 771 2972384"
+      },
+      {
+        id: 34, lat: 19.8048, lng: 85.8179, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
+        status: "Pragat", photoType: "SITE", photoUrl: PHOTOS.puri, scene: "sea",
+        nameEn: "Shri Jagannath Puri", nameGu: "શ્રી જગન્નાથપુરી",
+        locEn: "Harachandi Sahi / Near Jagannath Mandir, Puri, Odisha – 752001", locGu: "હરચંડી સાહી / જગન્નાથ મંદિર પાસે, પુરી, ઓડિશા – ૭૫૨૦૦૧",
+        impEn: "Here Mahaprabhuji answered King Prataparudra's four spiritual questions, and Lord Jagannathji miraculously wrote that Shrimad Bhagavatam is supreme.",
+        impGu: "રાજા પ્રતાપરુદ્રના ચાર પ્રશ્નોના ઉત્તરમાં સ્વયં શ્રી જગન્નાથજીએ શ્રીમદ્ ભાગવત અને શ્રીકૃષ્ણની સર્વોપરિતા પ્રમાણિત કરી.",
+        specEn: "Located near Simhadwara of Shri Jagannath Mandir in Puri.",
+        specGu: "પુરીમાં શ્રી જગન્નાથ મંદિરના સિંહદ્વાર નજીક બિરાજમાન.",
+        contactEn: "Puri Baithakji Mukhiyaji (Harachandi Sahi, Puri, Odisha)", contactGu: "પુરી બેઠકજી મુખિયાજી (હરચંડી સાહી, પુરી, ઓડિશા)"
+      },
+      {
+        id: 35, lat: 17.6745, lng: 75.3342, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
+        status: "Pragat", photoType: "SITE", photoUrl: PHOTOS.pandharpur, scene: "river",
+        nameEn: "Shri Pandharpur", nameGu: "શ્રી પંઢરપુર",
+        locEn: "Near Chandrabhaga Ghat / Vitthal Mandir, Pandharpur, Maharashtra", locGu: "ચંદ્રભાગા ઘાટ / વિઠ્ઠલ મંદિર પાસે, પંઢરપુર, મહારાષ્ટ્ર",
+        impEn: "On the banks of the Chandrabhaga River, Lord Vitthalnathji personally instructed Mahaprabhuji to enter Grihastha Ashram (marriage) to propagate Pushtimarg.",
+        impGu: "ચંદ્રભાગા નદીના કિનારે સ્વયં શ્રી વિઠ્ઠલનાથજીએ મહાપ્રભુજીને ગૃહસ્થાશ્રમ સ્વીકારી પુષ્ટિમાર્ગનો વિસ્તાર કરવા આજ્ઞા આપી.",
+        specEn: "A pivotal turning point leading to Mahaprabhuji's marriage with Shri Mahalakshmi Bahuji.",
+        specGu: "આ આજ્ઞા બાદ મહાપ્રભુજીએ શ્રી મહાલક્ષ્મી વહુજી સાથે વિવાહ કર્યા.",
+        contactEn: "Pandharpur Baithakji Mukhiyaji (Near Pradakshina Marg, Pandharpur)", contactGu: "પંઢરપુર બેઠકજી મુખિયાજી (પ્રદક્ષિણા માર્ગ પાસે, પંઢરપુર)"
+      },
+      {
+        id: 36, lat: 20.0085, lng: 73.7924, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
+        status: "Pragat", photoType: "SITE", photoUrl: PHOTOS.nasik, scene: "river",
+        nameEn: "Shri Nasik — Tapovan Panchavati", nameGu: "શ્રી નાસિક — તપોવન પંચવટી",
+        locEn: "Panchavati, Banks of Godavari River, Nashik, Maharashtra – 422003", locGu: "પંચવટી, ગોદાવરી નદી કિનારે, નાસિક, મહારાષ્ટ્ર – ૪૨૨૦૦૩",
+        impEn: "At sacred Panchavati on the Godavari banks, Mahaprabhuji conducted a 7-day Bhagavatam Parayan and blessed local devotees.",
+        impGu: "ગોદાવરી તટે પવિત્ર પંચવટી તપોવનમાં બિરાજી મહાપ્રભુજીએ સાત દિવસ ભાગવત પારાયણ કર્યું.",
+        specEn: "Situated near Ramkund and the ancient Panchavati banyan trees.",
+        specGu: "નાસિકમાં રામકુંડ અને પ્રાચીન પંચવટી વટવૃક્ષ પાસે સ્થિત.",
+        contactEn: "Nashik Panchavati Baithakji Mukhiyaji (Near Ramkund, Nashik)", contactGu: "નાસિક પંચવટી બેઠકજી મુખિયાજી (રામકુંડ પાસે, નાસિક)"
+      },
+      {
+        id: 37, lat: 24.7185, lng: 80.1864, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
+        status: "Gupt", photoType: "GUPT", photoUrl: PHOTOS.tirumala, scene: "mountain",
+        nameEn: "Shri Panna Nrusinhji — Mangalagiri (Gupt)", nameGu: "શ્રી પન્ના નૃસિંહજી — મંગલગિરી (ગુપ્ત બેઠકજી)",
+        locEn: "Panna / Mangalagiri Hill Shrine, Central & South Yatra Route", locGu: "પન્ના / મંગલગિરી પર્વત તીર્થ, યાત્રા માર્ગ",
+        impEn: "Mahaprabhuji visited this sacred Narasimha shrine, offered Panakam, and discoursed on Prahlada Charitra and pure devotion.",
+        impGu: "શ્રી નૃસિંહ સ્વામીના દર્શન કરી મહાપ્રભુજીએ પ્રહલાદ ચરિત્ર અને ભાગવત કથાનું રસપાન કરાવ્યું.",
+        specEn: "Gupt (Apragat) Baithak — Revered at Panna & Mangalagiri Narasimha shrines.",
+        specGu: "ગુપ્ત (અપ્રગટ) બેઠકજી — પન્ના અને મંગલગિરી નૃસિંહ મંદિર ખાતે વંદનીય.",
+        contactEn: "Gupt Baithak — Offer pranams at Narasimha Temple", contactGu: "ગુપ્ત બેઠકજી — નૃસિંહ મંદિર ખાતે વંદન કરવું"
+      },
+      {
+        id: 38, lat: 13.6833, lng: 79.3472, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
+        status: "Pragat", photoType: "SITE", photoUrl: PHOTOS.tirumala, scene: "mountain",
+        nameEn: "Shri Tirupati — Shri Lakshman Balaji", nameGu: "શ્રી તિરુપતિ — શ્રી લક્ષ્મણ બાલાજી બેઠકજી",
+        locEn: "Tirumala Hills, Tirupati, Dist. Tirupati, Andhra Pradesh – 517504", locGu: "તિરુમાલા પર્વત, તિરુપતિ, જિ. તિરુપતિ, આંધ્ર પ્રદેશ – ૫૧૭૫૦૪",
+        impEn: "Shri Vallabhacharya had darshan of Lord Shri Venkateswara (Balaji) and delivered a 7-day Shrimad Bhagavatam discourse atop the seven hills.",
+        impGu: "તિરુમાલા પર્વત પર શ્રી વેંકટેશ્વર બાલાજીના દર્શન કરી મહાપ્રભુજીએ સાત દિવસ ભાગવત પારાયણ કર્યું.",
+        specEn: "Deeply connected to Mahaprabhuji's ancestral Telugu heritage.",
+        specGu: "મહાપ્રભુજીના પૂર્વજોની તેલંગુ વૈષ્ણવ પરંપરા સાથે જોડાયેલું પવિત્ર સ્થાન.",
+        contactEn: "Tirumala Baithakji Mukhiyaji (Near Alwar Tank, Tirumala)", contactGu: "તિરુમાલા બેઠકજી મુખિયાજી (અલવર ટેન્ક પાસે, તિરુમાલા)"
+      },
+      {
+        id: 39, lat: 10.8625, lng: 78.6895, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
+        status: "Gupt", photoType: "SITE", photoUrl: PHOTOS.srirangam, scene: "temple",
+        nameEn: "Shri Shrirangamji (Gupt)", nameGu: "શ્રી શ્રીરંગમજી (ગુપ્ત બેઠકજી)",
+        locEn: "Srirangam, Tiruchirappalli (Trichy), Tamil Nadu – 620006", locGu: "શ્રીરંગમ, તિરુચિરાપલ્લી (ત્રિચી), તમિલનાડુ – ૬૨૦૦૦૬",
+        impEn: "At the foremost Divya Desam of Lord Ranganatha on the Kaveri island, Mahaprabhuji conducted a Bhagavatam Parayan.",
+        impGu: "કાવેરી નદીના દ્વીપ પર બિરાજમાન શ્રી રંગનાથજીના દર્શન કરી મહાપ્રભુજીએ ભાગવત પારાયણ કર્યું.",
+        specEn: "Gupt (Apragat) Baithak — Revered inside Srirangam temple precincts.",
+        specGu: "ગુપ્ત (અપ્રગટ) બેઠકજી — શ્રીરંગમ મંદિર પરિસરમાં વંદનીય.",
+        contactEn: "Gupt Baithak — Offer pranams at Srirangam Ranganathaswamy Temple", contactGu: "ગુપ્ત બેઠકજી — શ્રીરંગમ મંદિર ખાતે વંદન કરવું"
+      },
+      {
+        id: 40, lat: 12.8194, lng: 79.7245, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
+        status: "Pragat", photoType: "SITE", photoUrl: PHOTOS.kanchi, scene: "temple",
+        nameEn: "Shri Vishnukanchi (Kanchipuram)", nameGu: "શ્રી વિષ્ણુકાંચી — કાંચીપુરમ",
+        locEn: "Little Kanchipuram (Vishnukanchi), Dist. Kanchipuram, Tamil Nadu – 631501", locGu: "વિષ્ણુકાંચી, જિ. કાંચીપુરમ, તમિલનાડુ – ૬૩૧૫૦૧",
+        impEn: "Near the grand Varadaraja Perumal Temple, Mahaprabhuji expounded Shrimad Bhagavatam and engaged in scriptural dialogue.",
+        impGu: "શ્રી વરદરાજ પેરુમલ મંદિર પાસે બિરાજી મહાપ્રભુજીએ શ્રીમદ્ ભાગવતનો સિદ્ધાંત પ્રતિપાદિત કર્યો.",
+        specEn: "Kanchipuram is one of the seven Moksha-dayini cities of India.",
+        specGu: "ભારતની સપ્ત મોક્ષદાયિની પુરીઓમાંની એક પવિત્ર નગરી.",
+        contactEn: "Kanchipuram Baithakji Mukhiyaji (Near Varadaraja Perumal Sannidhi)", contactGu: "કાંચીપુરમ બેઠકજી મુખિયાજી (વરદરાજ મંદિર પાસે)"
+      },
+      {
+        id: 41, lat: 9.2881, lng: 79.3174, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
+        status: "Gupt", photoType: "SITE", photoUrl: PHOTOS.rameshwaram, scene: "sea",
+        nameEn: "Shri Setubandh Rameshwaram (Gupt)", nameGu: "શ્રી સેતુબંધ રામેશ્વરમ્ (ગુપ્ત બેઠકજી)",
+        locEn: "Rameswaram Island, Dist. Ramanathapuram, Tamil Nadu – 623526", locGu: "રામેશ્વરમ દ્વીપ, જિ. રામનાથપુરમ, તમિલનાડુ – ૬૨૩૫૨૬",
+        impEn: "At the southern ocean tip where Shri Rama built the bridge to Lanka, Mahaprabhuji performed a 7-day Bhagavatam Parayan.",
+        impGu: "શ્રીરામચંદ્રજીએ જ્યાં સેતુબંધ બાંધ્યો તે રામેશ્વરમ તીર્થમાં મહાપ્રભુજીએ સાત દિવસ ભાગવત કથા કરી.",
+        specEn: "Gupt (Apragat) Baithak — Revered near Agni Tirtham seashore.",
+        specGu: "ગુપ્ત (અપ્રગટ) બેઠકજી — અગ્નિતીર્થમ સમુદ્ર કિનારે વંદનીય.",
+        contactEn: "Gupt Baithak — Offer pranams at Agni Tirtham, Rameswaram", contactGu: "ગુપ્ત બેઠકજી — અગ્નિતીર્થમ, રામેશ્વરમ ખાતે વંદન કરવું"
+      },
+      {
+        id: 42, lat: 14.5479, lng: 74.3188, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
+        status: "Gupt", photoType: "GUPT", photoUrl: PHOTOS.varkala, scene: "sea",
+        nameEn: "Shri Gokarna Kshetra (Gupt)", nameGu: "શ્રી ગોકર્ણ ક્ષેત્ર (ગુપ્ત બેઠકજી)",
+        locEn: "Gokarna, Dist. Uttara Kannada, Karnataka – 581326", locGu: "ગોકર્ણ ક્ષેત્ર, જિ. ઉત્તર કન્નડ, કર્ણાટક – ૫૮૧૩૨૬",
+        impEn: "At the ancient seaside tirtha of Gokarna where Atmalinga is worshipped, Mahaprabhuji conducted a Bhagavatam recitation.",
+        impGu: "પવિત્ર સમુદ્ર તટે આવેલા પ્રાચીન ગોકર્ણ ક્ષેત્રમાં મહાપ્રભુજીએ શ્રીમદ્ ભાગવત પારાયણ કર્યું.",
+        specEn: "Gupt (Apragat) Baithak — Revered near Kotitirtha in Gokarna.",
+        specGu: "ગુપ્ત (અપ્રગટ) બેઠકજી — ગોકર્ણના કોટિતીર્થ પાસે વંદનીય.",
+        contactEn: "Gupt Baithak — Offer pranams at Gokarna Kotitirtha", contactGu: "ગુપ્ત બેઠકજી — ગોકર્ણ કોટિતીર્થ ખાતે વંદન કરવું"
+      },
+      {
+        id: 43, lat: 13.3409, lng: 74.7421, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
+        status: "Pragat", photoType: "TIRTHA", photoUrl: PHOTOS.varkala, scene: "temple",
+        nameEn: "Shri Udupi / Lohagadh (Konkan–Kanara Coast)", nameGu: "શ્રી ઉડુપી / લોહગઢ (કોંકણ-કન્નડ તીર્થ)",
+        locEn: "Udupi / Coastal Kanara–Konkan Yatra Route, Karnataka / Goa", locGu: "ઉડુપી / કન્નડ-કોંકણ યાત્રા માર્ગ, કર્ણાટક / ગોવા",
+        impEn: "During his western coastal yatra, Shri Vallabhacharya had darshan of Lord Shri Krishna and illuminated seekers with Shrimad Bhagavatam.",
+        impGu: "પશ્ચિમ તટ યાત્રા દરમિયાન શ્રી મહાપ્રભુજીએ ભગવાન શ્રીકૃષ્ણના દર્શન કરી જીવોને ભક્તિમાર્ગનો ઉપદેશ આપ્યો.",
+        specEn: "Historic western coastal halt of Mahaprabhuji's southern yatra.",
+        specGu: "દક્ષિણ ભારત યાત્રાનું પશ્ચિમ તટીય પવિત્ર પડાવ સ્થાન.",
+        contactEn: "Coastal Baithakji Caretaker (Udupi / Konkan Yatra Route)", contactGu: "તટીય બેઠકજી સેવક (ઉડુપી / કોંકણ યાત્રા માર્ગ)"
+      },
+      {
+        id: 44, lat: 15.3350, lng: 76.4600, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
+        status: "Gupt", photoType: "SITE", photoUrl: PHOTOS.hampi, scene: "temple",
+        nameEn: "Shri Vidyanagar / Vijayanagar — Hampi (Gupt)", nameGu: "શ્રી વિદ્યાનગર / વિજયનગર — હમ્પી (ગુપ્ત બેઠકજી)",
+        locEn: "Hampi (Vijayanagara), Dist. Vijayanagara, Karnataka – 583239", locGu: "હમ્પી (વિજયનગર), જિ. વિજયનગર, કર્ણાટક – ૫૮૩૨૩૯",
+        impEn: "Site of the historic Kanakabhisheka! In Emperor Krishnadevaraya's royal court, Mahaprabhuji defeated Mayavadi scholars, was honored as 'Jagadguru Acharya', and distributed all gold to the poor.",
+        impGu: "ઐતિહાસિક કનકાભિષેક સ્થાન! રાજા કૃષ્ણદેવરાયની રાજસભામાં શાસ્ત્રાર્થ વિજય બાદ મહાપ્રભુજીને 'જગદ્ગુરુ આચાર્ય' પદવી અને સુવર્ણ મુદ્રાઓથી અભિષેક થયો.",
+        specEn: "Gupt (Apragat) Baithak — Revered at Virupaksha & Vitthala complex, Hampi.",
+        specGu: "ગુપ્ત (અપ્રગટ) બેઠકજી — હમ્પીના વિજયનગર રાજદરબાર પરિસરમાં વંદનીય.",
+        contactEn: "Gupt Baithak — Offer pranams at Hampi Virupaksha / Vitthala Temple", contactGu: "ગુપ્ત બેઠકજી — હમ્પી વિરુપાક્ષ / વિઠ્ઠલ મંદિર ખાતે વંદન કરવું"
+      },
+      {
+        id: 45, lat: 15.3492, lng: 76.4755, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
+        status: "Gupt", photoType: "TIRTHA", photoUrl: PHOTOS.hampi, scene: "river",
+        nameEn: "Shri Pampa Sarovar (Gupt)", nameGu: "શ્રી પંપાસરોવર (ગુપ્ત બેઠકજી)",
+        locEn: "Anegundi (near Hampi), Dist. Koppal, Karnataka – 583227", locGu: "આનેગુંડી (હમ્પી પાસે), જિ. કોપ્પલ, કર્ણાટક – ૫૮૩૨૨૭",
+        impEn: "At the sacred lake where Bhakta Shabari awaited Shri Rama, Mahaprabhuji discoursed on pure, unalloyed devotion (Prema-Lakshana Bhakti).",
+        impGu: "જ્યાં ભક્ત શબરીએ શ્રીરામની પ્રતીક્ષા કરી તે પંપાસરોવર તટે મહાપ્રભુજીએ પ્રેમભક્તિનો મહિમા કહ્યો.",
+        specEn: "Gupt (Apragat) Baithak — Surrounded by lotus ponds near Hampi.",
+        specGu: "ગુપ્ત (અપ્રગટ) બેઠકજી — હમ્પી પાસે કમળ સરોવર કિનારે સ્થિત.",
+        contactEn: "Gupt Baithak — Offer pranams at Pampa Sarovar, Anegundi", contactGu: "ગુપ્ત બેઠકજી — પંપાસરોવર, આનેગુંડી ખાતે વંદન કરવું"
+      },
+      {
+        id: 46, lat: 8.4830, lng: 76.9436, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
+        status: "Gupt", photoType: "SITE", photoUrl: PHOTOS.trivandrum, scene: "temple",
+        nameEn: "Shri Padmanabhji — Thiruvananthapuram (Gupt)", nameGu: "શ્રી પદ્મનાભજી — તિરુવનંતપુરમ (ગુપ્ત બેઠકજી)",
+        locEn: "Fort Area, Thiruvananthapuram (Trivandrum), Kerala – 695023", locGu: "ફોર્ટ વિસ્તાર, તિરુવનંતપુરમ (ત્રિવેન્દ્રમ), કેરળ – ૬૯૫૦૨૩",
+        impEn: "Mahaprabhuji had darshan of Lord Anantha Padmanabhaswamy reclining on Adishesha and held a 7-day Bhagavatam Parayan.",
+        impGu: "અનંત શેષનાગ પર શયન કરતા શ્રી અનંત પદ્મનાભસ્વામીના દર્શન કરી મહાપ્રભુજીએ ભાગવત પારાયણ કર્યું.",
+        specEn: "Gupt (Apragat) Baithak — Revered near Padmanabhaswamy Temple.",
+        specGu: "ગુપ્ત (અપ્રગટ) બેઠકજી — પદ્મનાભસ્વામી મંદિર પાસે વંદનીય.",
+        contactEn: "Gupt Baithak — Offer pranams at Sree Padmanabhaswamy Temple", contactGu: "ગુપ્ત બેઠકજી — શ્રી પદ્મનાભસ્વામી મંદિર ખાતે વંદન કરવું"
+      },
+      {
+        id: 47, lat: 8.7356, lng: 76.7032, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
+        status: "Pragat", photoType: "SITE", photoUrl: PHOTOS.varkala, scene: "sea",
+        nameEn: "Shri Janardan Kshetra (Varkala)", nameGu: "શ્રી જનાર્દન ક્ષેત્ર — વરકલા",
+        locEn: "Varkala, Dist. Thiruvananthapuram, Kerala – 695141", locGu: "વરકલા, જિ. તિરુવનંતપુરમ, કેરળ – ૬૯૫૧૪૧",
+        impEn: "At this ancient seaside temple of Lord Janardana, Shri Vallabhacharya conducted a Bhagavatam recitation overlooking the Arabian Sea.",
+        impGu: "અરબી સમુદ્ર કિનારે બિરાજમાન શ્રી જનાર્દન સ્વામીના મંદિર પાસે મહાપ્રભુજીએ ભાગવત કથા કરી.",
+        specEn: "Known as 'Dakshina Kashi' (Southern Kashi).",
+        specGu: "'દક્ષિણ કાશી' તરીકે પ્રસિદ્ધ પવિત્ર સમુદ્ર તીર્થ.",
+        contactEn: "Varkala Janardana Temple / Local Baithak Caretaker", contactGu: "વરકલા જનાર્દન મંદિર / સ્થાનિક બેઠકજી સેવક"
+      },
+      {
+        id: 48, lat: 8.4875, lng: 77.6845, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
+        status: "Gupt", photoType: "GUPT", photoUrl: PHOTOS.srirangam, scene: "mountain",
+        nameEn: "Shri Totadri Parvat — Vanamamalai (Gupt)", nameGu: "શ્રી તોતાદ્રી પર્વત — વાનમામલાઈ (ગુપ્ત બેઠકજી)",
+        locEn: "Nanguneri (Totadri Kshetra), Dist. Tirunelveli, Tamil Nadu – 627108", locGu: "નાંગુનેરી (તોતાદ્રી ક્ષેત્ર), જિ. તિરુનેલવેલી, તમિલનાડુ – ૬૨૭૧૦૮",
+        impEn: "At one of the eight Swayamvyakta Kshetras of Lord Vishnu, Mahaprabhuji conducted a 7-day Bhagavatam Parayan.",
+        impGu: "ભગવાન વિષ્ણુના આઠ સ્વયંવ્યક્ત ક્ષેત્રોમાંના એક તોતાદ્રી પર્વત પર મહાપ્રભુજીએ ભાગવત પારાયણ કર્યું.",
+        specEn: "Gupt (Apragat) Baithak — Revered near Vanamamalai Perumal Temple.",
+        specGu: "ગુપ્ત (અપ્રગટ) બેઠકજી — વાનમામલાઈ મંદિર પાસે વંદનીય.",
+        contactEn: "Gupt Baithak — Offer pranams at Vanamamalai Temple, Nanguneri", contactGu: "ગુપ્ત બેઠકજી — વાનમામલાઈ મંદિર, નાંગુનેરી ખાતે વંદન કરવું"
+      },
+      {
+        id: 49, lat: 9.2865, lng: 79.2312, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
+        status: "Gupt", photoType: "GUPT", photoUrl: PHOTOS.rameshwaram, scene: "sea",
+        nameEn: "Shri Darbhashayanam — Thiruppullani (Gupt)", nameGu: "શ્રી દર્ભશયનમ્ — તિરુપ્પુલ્લાણી (ગુપ્ત બેઠકજી)",
+        locEn: "Thiruppullani, near Ramanathapuram, Tamil Nadu – 623532", locGu: "તિરુપ્પુલ્લાણી, રામનાથપુરમ પાસે, તમિલનાડુ – ૬૨૩૫૩૨",
+        impEn: "Where Shri Rama lay on a bed of sacred Darbha grass praying to Samudra Dev, Mahaprabhuji delivered a discourse on Shrimad Bhagavatam.",
+        impGu: "જ્યાં શ્રીરામચંદ્રજીએ દર્ભશય્યા પર શયન કરી સમુદ્રદેવની આરાધના કરી ત્યાં મહાપ્રભુજીએ ભાગવત કથા કરી.",
+        specEn: "Gupt (Apragat) Baithak — Located 10 km from Ramanathapuram.",
+        specGu: "ગુપ્ત (અપ્રગટ) બેઠકજી — રામનાથપુરમથી ૧૦ કિ.મી. દૂર સ્થિત.",
+        contactEn: "Gupt Baithak — Offer pranams at Adi Jagannatha Temple, Thiruppullani", contactGu: "ગુપ્ત બેઠકજી — આદિ જગન્નાથ મંદિર, તિરુપ્પુલ્લાણી ખાતે વંદન કરવું"
+      },
+      {
+        id: 50, lat: 22.6745, lng: 81.7585, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
+        status: "Gupt", photoType: "GUPT", photoUrl: PHOTOS.chitrakoot, scene: "mountain",
+        nameEn: "Shri Amarkantak — Narmada Udgam (Gupt)", nameGu: "શ્રી અમરકંટક — નર્મદા ઉદ્ગમ (ગુપ્ત બેઠકજી)",
+        locEn: "Amarkantak, Dist. Anuppur, Madhya Pradesh – 484886", locGu: "અમરકંટક, જિ. અનુપપુર, મધ્ય પ્રદેશ – ૪૮૪૮૮૬",
+        impEn: "At the sacred source of the Narmada River in the Maikal Hills, Mahaprabhuji meditated and recited Shrimad Bhagavatam.",
+        impGu: "મૈકલ પર્વતમાળામાં મા નર્મદાના પવિત્ર ઉદ્ગમ સ્થાન અમરકંટક ખાતે મહાપ્રભુજીએ ભાગવત પારાયણ કર્યું.",
+        specEn: "Gupt (Apragat) Baithak — Revered at Narmada Udgam Kund.",
+        specGu: "ગુપ્ત (અપ્રગટ) બેઠકજી — નર્મદા ઉદ્ગમ કુંડ ખાતે વંદનીય.",
+        contactEn: "Gupt Baithak — Offer pranams at Narmada Udgam Temple, Amarkantak", contactGu: "ગુપ્ત બેઠકજી — નર્મદા ઉદ્ગમ મંદિર, અમરકંટક ખાતે વંદન કરવું"
+      },
+      {
+        id: 51, lat: 23.1085, lng: 79.9245, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
+        status: "Pragat", photoType: "TIRTHA", photoUrl: PHOTOS.chitrakoot, scene: "river",
+        nameEn: "Shri Jabalpur — Gwarighat (Narmada Tat)", nameGu: "શ્રી જબલપુર — ગ્વારીઘાટ (નર્મદા તટ)",
+        locEn: "Gwarighat, Banks of Narmada River, Jabalpur, Madhya Pradesh – 482008", locGu: "ગ્વારીઘાટ, નર્મદા નદી કિનારે, જબલપુર, મધ્ય પ્રદેશ – ૪૮૨૦૦૮",
+        impEn: "Along the marble ghats of the Narmada River at Gwarighat, Shri Vallabhacharya conducted a 7-day Shrimad Bhagavatam discourse.",
+        impGu: "જબલપુરના ગ્વારીઘાટ ખાતે પવિત્ર નર્મદા તટે બિરાજી મહાપ્રભુજીએ સાત દિવસ ભાગવત કથાનું રસપાન કરાવ્યું.",
+        specEn: "Major central Indian Narmada riverside Baithakji.",
+        specGu: "મધ્ય ભારતમાં નર્મદા કિનારે આવેલું પ્રસિદ્ધ બેઠકજી સ્થાન.",
+        contactEn: "Jabalpur Gwarighat Baithakji Mukhiyaji (Gwarighat, Jabalpur)", contactGu: "જબલપુર ગ્વારીઘાટ બેઠકજી મુખિયાજી (ગ્વારીઘાટ, જબલપુર)"
+      },
+      {
+        id: 52, lat: 22.7545, lng: 77.7245, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
+        status: "Pragat", photoType: "TIRTHA", photoUrl: PHOTOS.ujjain, scene: "river",
+        nameEn: "Shri Hoshangabad (Narmadapuram — Sethani Ghat)", nameGu: "શ્રી હોશંગાબાદ (નર્મદાપુરમ — સેઠાણી ઘાટ)",
+        locEn: "Sethani Ghat, Narmadapuram (Hoshangabad), Madhya Pradesh – 461001", locGu: "સેઠાણી ઘાટ, નર્મદાપુરમ (હોશંગાબાદ), મધ્ય પ્રદેશ – ૪૬૧૦૦૧",
+        impEn: "On the sacred Narmada banks at Sethani Ghat, Mahaprabhuji held a 7-day Bhagavatam Parayan before proceeding toward Malwa and Gujarat.",
+        impGu: "સેઠાણી ઘાટ ખાતે મા નર્મદાના કિનારે બિરાજી મહાપ્રભુજીએ ભાગવત પારાયણ કરી માળવા-ગુજરાત તરફ પ્રયાણ કર્યું.",
+        specEn: "Located directly on the picturesque Sethani Ghat steps.",
+        specGu: "નર્મદાપુરમના મુખ્ય સેઠાણી ઘાટ પર બિરાજમાન.",
+        contactEn: "Narmadapuram Sethani Ghat Baithakji Mukhiyaji (MP)", contactGu: "નર્મદાપુરમ સેઠાણી ઘાટ બેઠકજી મુખિયાજી (મ.પ્ર.)"
+      },
+      {
+        id: 53, lat: 21.2145, lng: 72.8385, region: "GUJARAT", regionEn: "Gujarat Mandal (53–72)", regionGu: "ગુજરાત મંડળ (૫૩–૭૨)",
+        status: "Pragat", photoType: "TIRTHA", photoUrl: PHOTOS.somnath, scene: "river",
+        nameEn: "Shri Surat — Banks of Tapi River", nameGu: "શ્રી સુરત — તાપી કિનારે બેઠકજી",
+        locEn: "Ashwini Kumar Road, Banks of Tapi River, Surat, Gujarat – 395008", locGu: "અશ્વિનીકુમાર રોડ, તાપી નદી કિનારે, સુરત, ગુજરાત – ૩૯૫૦૦૮",
+        impEn: "On the sacred banks of the Tapi (Suryaputri) River, Shri Vallabhacharya conducted a 7-day Bhagavatam Parayan and initiated Surat's devotees.",
+        impGu: "સૂર્યપુત્રી તાપી નદીના પાવન કિનારે શ્રી મહાપ્રભુજીએ સાત દિવસ ભાગવત પારાયણ કરી સુરતના વૈષ્ણવોને બ્રહ્મસંબંધ આપ્યું.",
+        specEn: "Major Pushtimarg spiritual landmark on the Tapi riverfront in Surat.",
+        specGu: "સુરતમાં તાપી નદીના તટે આવેલું અત્યંત પ્રસિદ્ધ અને જાગૃત બેઠકજી.",
+        contactEn: "Surat Ashwini Kumar Baithakji Office (Ashwini Kumar Marg, Surat)", contactGu: "સુરત અશ્વિનીકુમાર બેઠકજી કાર્યાલય (અશ્વિનીકુમાર માર્ગ, સુરત)"
+      },
+      {
+        id: 54, lat: 21.6945, lng: 72.9885, region: "GUJARAT", regionEn: "Gujarat Mandal (53–72)", regionGu: "ગુજરાત મંડળ (૫૩–૭૨)",
+        status: "Pragat", photoType: "TIRTHA", photoUrl: PHOTOS.somnath, scene: "river",
+        nameEn: "Shri Bharuch — Banks of Narmada River", nameGu: "શ્રી ભરૂચ — નર્મદા કિનારે બેઠકજી",
+        locEn: "Dashashwamedh Ghat / Old Town, Bharuch, Gujarat – 392001", locGu: "દશાશ્વમેધ ઘાટ / જૂના ભરૂચ, જિ. ભરૂચ, ગુજરાત – ૩૯૨૦૦૧",
+        impEn: "On the sacred northern bank of the Narmada River, Mahaprabhuji performed a 7-day Bhagavatam Parayan and blessed Bhrigu Kshetra's devotees.",
+        impGu: "ભૃગુ ઋષિની તપોભૂમિ ભરૂચમાં મા નર્મદાના પાવન તટે મહાપ્રભુજીએ સાત દિવસ ભાગવત પારાયણ કર્યું.",
+        specEn: "Overlooks the majestic Narmada River.",
+        specGu: "પવિત્ર નર્મદા મૈયાના કિનારે બિરાજમાન રમણીય બેઠકજી.",
+        contactEn: "Bharuch Baithakji Mukhiyaji (Near Dashashwamedh Ghat, Bharuch)", contactGu: "ભરૂચ બેઠકજી મુખિયાજી (દશાશ્વમેધ ઘાટ પાસે, ભરૂચ)"
+      },
+      {
+        id: 55, lat: 22.8173, lng: 70.8377, region: "GUJARAT", regionEn: "Gujarat Mandal (53–72)", regionGu: "ગુજરાત મંડળ (૫૩–૭૨)",
+        status: "Pragat", photoType: "TIRTHA", photoUrl: PHOTOS.dwarka, scene: "river",
+        nameEn: "Shri Morbi — Banks of Machchhu River", nameGu: "શ્રી મોરબી — મચ્છુ નદી કિનારે બેઠકજી",
+        locEn: "Near Machchhu River / Darbargadh, Morbi, Gujarat – 363641", locGu: "મચ્છુ નદી કિનારે / દરબારગઢ પાસે, મોરબી, ગુજરાત – ૩૬૩૬૪૧",
+        impEn: "Entering Saurashtra, Shri Vallabhacharya conducted a 7-day Bhagavatam Parayan on the banks of the Machchhu River and initiated numerous families.",
+        impGu: "સૌરાષ્ટ્ર પ્રવેશ સમયે મચ્છુ નદીના કિનારે બિરાજી મહાપ્રભુજીએ ભાગવત પારાયણ કરી અનેક જીવોને શરણે લીધા.",
+        specEn: "Historic Saurashtra Haveli courtyard on the Machchhu riverfront.",
+        specGu: "મોરબીમાં મચ્છુ નદીના તટે આવેલી ઐતિહાસિક હવેલી બેઠકજી.",
+        contactEn: "Morbi Baithakji Mukhiyaji (Near Green Chowk / Machchhu River, Morbi)", contactGu: "મોરબી બેઠકજી મુખિયાજી (ગ્રીન ચોક / મચ્છુ નદી પાસે, મોરબી)"
+      },
+      {
+        id: 56, lat: 22.4707, lng: 70.0577, region: "GUJARAT", regionEn: "Gujarat Mandal (53–72)", regionGu: "ગુજરાત મંડળ (૫૩–૭૨)",
+        status: "Pragat", photoType: "TIRTHA", photoUrl: PHOTOS.dwarka, scene: "temple",
+        nameEn: "Shri Nawanagar (Jamnagar)", nameGu: "શ્રી નવાનગર — જામનગર",
+        locEn: "Near Khambhalia Gate / Bhanushaliwad, Jamnagar, Gujarat – 361001", locGu: "ખંભાળિયા ગેટ / ભાનુશાળીવાડ પાસે, જામનગર, ગુજરાત – ૩૬૧૦૦૧",
+        impEn: "Mahaprabhuji graced Halar (Jamnagar) with a 7-day Shrimad Bhagavatam discourse, blessing devoted royal and merchant families.",
+        impGu: "હાલાર પંથકના નવાનગર (જામનગર) માં બિરાજી મહાપ્રભુજીએ સાત દિવસ ભાગવત કથાનું રસપાન કરાવ્યું.",
+        specEn: "Jamnagar became one of Saurashtra's strongest centers of Pushtimarg Haveli seva.",
+        specGu: "સૌરાષ્ટ્રમાં પુષ્ટિમાર્ગીય હવેલી સેવાનું મુખ્ય કેન્દ્ર.",
+        contactEn: "Jamnagar Baithakji Mukhiyaji (Near Khambhalia Gate, Jamnagar)", contactGu: "જામનગર બેઠકજી મુખિયાજી (ખંભાળિયા ગેટ પાસે, જામનગર)"
+      },
+      {
+        id: 57, lat: 22.2045, lng: 69.6545, region: "GUJARAT", regionEn: "Gujarat Mandal (53–72)", regionGu: "ગુજરાત મંડળ (૫૩–૭૨)",
+        status: "Pragat", photoType: "TIRTHA", photoUrl: PHOTOS.dwarka, scene: "temple",
+        nameEn: "Shri Jamkhambhalia", nameGu: "શ્રી જામ ખંભાળિયા",
+        locEn: "Haveli Chowk, Khambhalia, Dist. Devbhumi Dwarka, Gujarat – 361305", locGu: "હવેલી ચોક, ખંભાળિયા, જિ. દેવભૂમિ દ્વારકા, ગુજરાત – ૩૬૧૩૦૫",
+        impEn: "En route to Dwarka, Mahaprabhuji resided here, performed Shrimad Bhagavatam Parayan, and initiated devout Vaishnavas.",
+        impGu: "દ્વારકા યાત્રા માર્ગમાં જામ ખંભાળિયા ખાતે બિરાજી મહાપ્રભુજીએ ભાગવત પારાયણ કરી વૈષ્ણવોને કૃતાર્થ કર્યા.",
+        specEn: "Key pilgrimage stop for all Vaishnavas traveling toward Dwarkadhish Dham.",
+        specGu: "દ્વારકાધીશ ધામ જતા વૈષ્ણવો માટે મુખ્ય વિશ્રામ અને દર્શન સ્થાન.",
+        contactEn: "Jamkhambhalia Baithakji Mukhiyaji (Devbhumi Dwarka Dist., Gujarat)", contactGu: "જામ ખંભાળિયા બેઠકજી મુખિયાજી (જિ. દેવભૂમિ દ્વારકા, ગુજરાત)"
+      },
+      {
+        id: 58, lat: 22.2545, lng: 69.2512, region: "GUJARAT", regionEn: "Gujarat Mandal (53–72)", regionGu: "ગુજરાત મંડળ (૫૩–૭૨)",
+        status: "Pragat", photoType: "TIRTHA", photoUrl: PHOTOS.dwarka, scene: "sea",
+        nameEn: "Shri Pindtarak (Pindara)", nameGu: "શ્રી પિંડતારક — પિંડારા",
+        locEn: "Village Pindara, Taluka Kalyanpur, Dist. Devbhumi Dwarka, Gujarat – 361315", locGu: "ગામ પિંડારા, તા. કલ્યાણપુર, જિ. દેવભૂમિ દ્વારકા, ગુજરાત – ૩૬૧૩૧૫",
+        impEn: "At the ancient tirtha where Sage Durvasa blessed the Pandavas and Yadavas, Mahaprabhuji held a Bhagavatam Parayan.",
+        impGu: "દુર્વાસા ઋષિ અને પાંડવોના પવિત્ર પિંડતારક તીર્થ ખાતે મહાપ્રભુજીએ સાત દિવસ ભાગવત કથા કરી.",
+        specEn: "Famous for its sacred kund where offered Pindas float on the water.",
+        specGu: "જ્યાં પવિત્ર કુંડમાં અર્પણ કરેલા પિંડ પાણી પર તરે છે તે ચમત્કારિક તીર્થ.",
+        contactEn: "Pindara Baithakji Mukhiyaji (Taluka Kalyanpur, Devbhumi Dwarka)", contactGu: "પિંડારા બેઠકજી મુખિયાજી (તા. કલ્યાણપુર, દેવભૂમિ દ્વારકા)"
+      },
+      {
+        id: 59, lat: 22.2385, lng: 69.0745, region: "GUJARAT", regionEn: "Gujarat Mandal (53–72)", regionGu: "ગુજરાત મંડળ (૫૩–૭૨)",
+        status: "Pragat", photoType: "TIRTHA", photoUrl: PHOTOS.dwarka, scene: "river",
+        nameEn: "Shri Mul Gomati (Dwarka)", nameGu: "શ્રી મૂળ ગોમતી (દ્વારકા)",
+        locEn: "Mul Gomati, near Dwarka, Dist. Devbhumi Dwarka, Gujarat – 361335", locGu: "મૂળ ગોમતી, દ્વારકા પાસે, જિ. દેવભૂમિ દ્વારકા, ગુજરાત – ૩૬૧૩૩૫",
+        impEn: "At the sacred origin point of the Gomati River, Mahaprabhuji bathed and discoursed on the glories of Dwarka Lila.",
+        impGu: "ગોમતી નદીના મૂળ ઉદ્ગમ સ્થાન પર સ્નાન કરી મહાપ્રભુજીએ દ્વારકા લીલાનું વર્ણન કર્યું.",
+        specEn: "Serene natural kund surrounded by greenery just outside Dwarka town.",
+        specGu: "દ્વારકા નગરની બહાર હરિયાળી વચ્ચે આવેલું શાંત અને પવિત્ર કુંડ સ્થાન.",
+        contactEn: "Mul Gomati Baithakji Mukhiyaji (Dwarka, Devbhumi Dwarka)", contactGu: "મૂળ ગોમતી બેઠકજી મુખિયાજી (દ્વારકા, દેવભૂમિ દ્વારકા)"
+      },
+      {
+        id: 60, lat: 22.2442, lng: 68.9685, region: "GUJARAT", regionEn: "Gujarat Mandal (53–72)", regionGu: "ગુજરાત મંડળ (૫૩–૭૨)",
+        status: "Pragat", photoType: "SITE", photoUrl: PHOTOS.dwarka, scene: "sea",
+        nameEn: "Shri Dwarka — Harikund / Gomati Ghat", nameGu: "શ્રી દ્વારકા — હરિકુંડ / ગોમતીઘાટ બેઠકજી",
+        locEn: "Gomati Ghat / Near Jagat Mandir, Dwarka, Gujarat – 361335", locGu: "ગોમતીઘાટ / જગત મંદિર પાસે, દ્વારકા, ગુજરાત – ૩૬૧૩૩૫",
+        impEn: "In the royal capital of Lord Dwarkadhish, Mahaprabhuji conducted a 7-day Bhagavatam Parayan and celebrated the unity of Braj and Dwarka bhakti.",
+        impGu: "શ્રી દ્વારકાધીશની રાજધાની દ્વારકામાં ગોમતીઘાટ તટે મહાપ્રભુજીએ સાત દિવસ ભાગવત પારાયણ કર્યું.",
+        specEn: "Located right along the sacred Gomati Ghat steps leading to the Arabian Sea.",
+        specGu: "જગત મંદિર નજીક ગોમતીઘાટના પવિત્ર પગથિયાં પાસે બિરાજમાન.",
+        contactEn: "Dwarka Gomati Ghat Baithakji Office (Near Swargadwar, Dwarka)", contactGu: "દ્વારકા ગોમતીઘાટ બેઠકજી કાર્યાલય (સ્વર્ગદ્વાર પાસે, દ્વારકા)"
+      },
+      {
+        id: 61, lat: 22.3485, lng: 69.1145, region: "GUJARAT", regionEn: "Gujarat Mandal (53–72)", regionGu: "ગુજરાત મંડળ (૫૩–૭૨)",
+        status: "Pragat", photoType: "TIRTHA", photoUrl: PHOTOS.dwarka, scene: "river",
+        nameEn: "Shri Gopi Talav (Okhamandal)", nameGu: "શ્રી ગોપીતળાવ (ઓખામંડળ)",
+        locEn: "Gopi Talav, Bet Dwarka Road, Dist. Devbhumi Dwarka, Gujarat – 361345", locGu: "ગોપીતળાવ, બેટ દ્વારકા માર્ગ, જિ. દેવભૂમિ દ્વારકા, ગુજરાત – ૩૬૧૩૪૫",
+        impEn: "Where the Gopis of Braj reunited with Lord Krishna in Dwarka and merged into the sacred golden clay (Gopichandan), Mahaprabhuji narrated Rasa Lila.",
+        impGu: "જ્યાં વ્રજની ગોપીઓએ શ્રીકૃષ્ણના દર્શન કરી ગોપીચંદન સ્વરૂપ ધારણ કર્યું તે ગોપીતળાવ તટે મહાપ્રભુજીએ કથા કરી.",
+        specEn: "Source of sacred Gopichandan tilak clay used by Vaishnavas worldwide.",
+        specGu: "વૈષ્ણવોના તિલક માટે પવિત્ર ગોપીચંદન માટીનું ઉદ્ગમ સ્થાન.",
+        contactEn: "Gopi Talav Baithakji Mukhiyaji (Okhamandal, Devbhumi Dwarka)", contactGu: "ગોપીતળાવ બેઠકજી મુખિયાજી (ઓખામંડળ, દેવભૂમિ દ્વારકા)"
+      },
+      {
+        id: 62, lat: 22.4545, lng: 69.1012, region: "GUJARAT", regionEn: "Gujarat Mandal (53–72)", regionGu: "ગુજરાત મંડળ (૫૩–૭૨)",
+        status: "Pragat", photoType: "SITE", photoUrl: PHOTOS.betDwarka, scene: "sea",
+        nameEn: "Shri Shankhoddhar — Bet Dwarka", nameGu: "શ્રી શંખોદ્ધાર — બેટ દ્વારકા",
+        locEn: "Bet Dwarka Island, Okhamandal, Dist. Devbhumi Dwarka, Gujarat – 361350", locGu: "બેટ દ્વારકા ટાપુ, ઓખામંડળ, જિ. દેવભૂમિ દ્વારકા, ગુજરાત – ૩૬૧૩૫૦",
+        impEn: "On the sacred island residence of Lord Krishna and Ashtabharya, Mahaprabhuji performed a 7-day Parayan and offered seva to Shri Dwarkadhishji.",
+        impGu: "ભગવાન શ્રીકૃષ્ણ અને અષ્ટપટરાણીઓના નિવાસસ્થાન બેટ દ્વારકા ટાપુ પર મહાપ્રભુજીએ ભાગવત પારાયણ કર્યું.",
+        specEn: "Reached by boat from Okha jetty; home to revered Pushtimarg Havelis.",
+        specGu: "ઓખા જેટીથી હોડી દ્વારા જવાતું પવિત્ર દ્વીપ તીર્થ.",
+        contactEn: "Bet Dwarka Baithakji Mukhiyaji (Near Main Dwarkadhish Mandir)", contactGu: "બેટ દ્વારકા બેઠકજી મુખિયાજી (મુખ્ય દ્વારકાધીશ મંદિર પાસે)"
+      },
+      {
+        id: 63, lat: 23.6785, lng: 68.5385, region: "GUJARAT", regionEn: "Gujarat Mandal (53–72)", regionGu: "ગુજરાત મંડળ (૫૩–૭૨)",
+        status: "Pragat", photoType: "SITE", photoUrl: PHOTOS.narayanSarovar, scene: "sea",
+        nameEn: "Shri Narayan Sarovar (Kutch)", nameGu: "શ્રી નારાયણ સરોવર — કચ્છ",
+        locEn: "Narayan Sarovar, Taluka Lakhpat, Dist. Kutch, Gujarat – 370625", locGu: "નારાયણ સરોવર, તા. લખપત, જિ. કચ્છ, ગુજરાત – ૩૭૦૬૨૫",
+        impEn: "One of India's five most sacred lakes (Panch-Sarovar); Mahaprabhuji traveled across Kutch to hold a 7-day Bhagavatam Parayan here.",
+        impGu: "ભારતના પંચ-સરોવરોમાંના એક પવિત્ર નારાયણ સરોવર તટે કચ્છ પ્રદેશમાં મહાપ્રભુજીએ સાત દિવસ કથા કરી.",
+        specEn: "Located near Koteshwar Mahadev at the westernmost edge of Kutch.",
+        specGu: "કચ્છના પશ્ચિમ છેડે કોટેશ્વર મહાદેવ નજીક બિરાજમાન.",
+        contactEn: "Narayan Sarovar Baithakji Mukhiyaji (Taluka Lakhpat, Kutch)", contactGu: "નારાયણ સરોવર બેઠકજી મુખિયાજી (તા. લખપત, કચ્છ)"
+      },
+      {
+        id: 64, lat: 21.5245, lng: 70.4785, region: "GUJARAT", regionEn: "Gujarat Mandal (53–72)", regionGu: "ગુજરાત મંડળ (૫૩–૭૨)",
+        status: "Pragat", photoType: "SITE", photoUrl: PHOTOS.junagadh, scene: "mountain",
+        nameEn: "Shri Junagadh — Damodar Kund", nameGu: "શ્રી જૂનાગઢ — દામોદર કુંડ બેઠકજી",
+        locEn: "Near Damodar Kund, Girnar Taleti Road, Junagadh, Gujarat – 362001", locGu: "દામોદર કુંડ પાસે, ગિરનાર તળેટી રોડ, જૂનાગઢ, ગુજરાત – ૩૬૨૦૦૧",
+        impEn: "At the foothills of Mount Girnar where Sant Narsinh Mehta bathed daily, Mahaprabhuji conducted a 7-day Shrimad Bhagavatam Parayan.",
+        impGu: "ગિરનાર તળેટીમાં જ્યાં ભક્ત નરસિંહ મહેતા નિત્ય સ્નાન કરતા તે દામોદર કુંડ તટે મહાપ્રભુજીએ ભાગવત પારાયણ કર્યું.",
+        specEn: "Surrounded by the lush Girnar hills and ancient Shri Damodarji temple.",
+        specGu: "ગિરનાર પર્વતની રમણીય તળેટીમાં શ્રી દામોદરજી મંદિર પાસે સ્થિત.",
+        contactEn: "Junagadh Damodar Kund Baithakji Mukhiyaji (Girnar Road, Junagadh)", contactGu: "જૂનાગઢ દામોદર કુંડ બેઠકજી મુખિયાજી (ગિરનાર રોડ, જૂનાગઢ)"
+      },
+      {
+        id: 65, lat: 20.8880, lng: 70.4012, region: "GUJARAT", regionEn: "Gujarat Mandal (53–72)", regionGu: "ગુજરાત મંડળ (૫૩–૭૨)",
+        status: "Pragat", photoType: "SITE", photoUrl: PHOTOS.somnath, scene: "sea",
+        nameEn: "Shri Prabhas Kshetra — Somnath / Triveni", nameGu: "શ્રી પ્રભાસ ક્ષેત્ર — સોમનાથ / ત્રિવેણી સંગમ",
+        locEn: "Near Triveni Sangam / Somnath, Prabhas Patan, Dist. Gir Somnath, Gujarat – 362268", locGu: "ત્રિવેણી સંગમ / સોમનાથ પાસે, પ્રભાસ પાટણ, જિ. ગીર સોમનાથ, ગુજરાત – ૩૬૨૨૬૮",
+        impEn: "At the confluence of Hiran, Kapila, and Saraswati rivers where Lord Krishna concluded His earthly Lila, Mahaprabhuji narrated the 11th Canto of Shrimad Bhagavatam.",
+        impGu: "હિરણ, કપિલા અને સરસ્વતીના ત્રિવેણી સંગમ તટે જ્યાં શ્રીકૃષ્ણે સ્વધામ ગમન લીલા કરી ત્યાં મહાપ્રભુજીએ એકાદશ સ્કંધની કથા કરી.",
+        specEn: "Located beside Triveni Ghat and Shri Somnath Jyotirlinga.",
+        specGu: "પ્રભાસ પાટણમાં ત્રિવેણી ઘાટ અને શ્રી સોમનાથ મંદિર નજીક બિરાજમાન.",
+        contactEn: "Prabhas Patan Baithakji Mukhiyaji (Near Triveni Ghat, Somnath)", contactGu: "પ્રભાસ પાટણ બેઠકજી મુખિયાજી (ત્રિવેણી ઘાટ પાસે, સોમનાથ)"
+      },
+      {
+        id: 66, lat: 21.2585, lng: 69.9545, region: "GUJARAT", regionEn: "Gujarat Mandal (53–72)", regionGu: "ગુજરાત મંડળ (૫૩–૭૨)",
+        status: "Pragat", photoType: "TIRTHA", photoUrl: PHOTOS.somnath, scene: "sea",
+        nameEn: "Shri Madhavpur (Ghed)", nameGu: "શ્રી માધવપુર (ઘેડ)",
+        locEn: "Madhavpur (Ghed), Taluka Mangrol, Dist. Porbandar, Gujarat – 362230", locGu: "માધવપુર (ઘેડ), તા. માંગરોળ, જિ. પોરબંદર, ગુજરાત – ૩૬૨૨૩૦",
+        impEn: "At the coastal town where Lord Shri Krishna married Shri Rukminiji, Mahaprabhuji held a joyous 7-day Bhagavatam Parayan.",
+        impGu: "જ્યાં ભગવાન શ્રીકૃષ્ણ અને શ્રી રુક્મિણીજીના વિવાહ થયા તે માધવપુર ઘેડમાં મહાપ્રભુજીએ ભાગવત પારાયણ કર્યું.",
+        specEn: "Renowned for its annual Rukmini-Madhav Vivah festival by the Arabian Sea.",
+        specGu: "દરિયાકિનારે આવેલું શ્રી માધવરાયજી-રુક્મિણી વિવાહનું ઐતિહાસિક તીર્થ.",
+        contactEn: "Madhavpur Baithakji Mukhiyaji (Near Madhavraiji Mandir, Porbandar)", contactGu: "માધવપુર બેઠકજી મુખિયાજી (માધવરાયજી મંદિર પાસે, પોરબંદર)"
+      },
+      {
+        id: 67, lat: 20.7845, lng: 71.0412, region: "GUJARAT", regionEn: "Gujarat Mandal (53–72)", regionGu: "ગુજરાત મંડળ (૫૩–૭૨)",
+        status: "Pragat", photoType: "TIRTHA", photoUrl: PHOTOS.somnath, scene: "river",
+        nameEn: "Shri Gupta Prayag (Delwada / Una)", nameGu: "શ્રી ગુપ્ત પ્રયાગ — દેલવાડા (ઉના)",
+        locEn: "Village Delwada, Taluka Una, Dist. Gir Somnath, Gujarat – 362510", locGu: "ગામ દેલવાડા, તા. ઉના, જિ. ગીર સોમનાથ, ગુજરાત – ૩૬૨૫૧૦",
+        impEn: "Where the three sacred rivers remain subtly present in Saurashtra, Mahaprabhuji performed a 7-day Bhagavatam Parayan.",
+        impGu: "સૌરાષ્ટ્રના ગુપ્ત પ્રયાગ તીર્થ ખાતે પવિત્ર કુંડોના સાનિધ્યમાં મહાપ્રભુજીએ સાત દિવસ ભાગવત કથા કરી.",
+        specEn: "Located close to Diu and Una; peaceful temple courtyard with sacred kunds.",
+        specGu: "ઉના અને દીવ નજીક પવિત્ર કુંડોથી શોભતું શાંત બેઠકજી સ્થાન.",
+        contactEn: "Gupta Prayag Baithakji Mukhiyaji (Delwada, Taluka Una, Gir Somnath)", contactGu: "ગુપ્ત પ્રયાગ બેઠકજી મુખિયાજી (દેલવાડા, તા. ઉના, ગીર સોમનાથ)"
+      },
+      {
+        id: 68, lat: 22.2945, lng: 72.1845, region: "GUJARAT", regionEn: "Gujarat Mandal (53–72)", regionGu: "ગુજરાત મંડળ (૫૩–૭૨)",
+        status: "Pragat", photoType: "TIRTHA", photoUrl: PHOTOS.sidhpur, scene: "grove",
+        nameEn: "Shri Tagadi (Dhandhuka)", nameGu: "શ્રી તગડી — ધંધુકા",
+        locEn: "Village Tagadi, Taluka Dhandhuka, Dist. Ahmedabad, Gujarat – 382460", locGu: "ગામ તગડી, તા. ધંધુકા, જિ. અમદાવાદ, ગુજરાત – ૩૮૨૪૬૦",
+        impEn: "Mahaprabhuji stayed here in Bhal region, discoursed on Shrimad Bhagavatam, and initiated devoted Vaishnavas into Brahmasambandh.",
+        impGu: "ભાલ પ્રદેશના તગડી ગામે બિરાજી મહાપ્રભુજીએ ભાગવત પારાયણ કરી અનેક વૈષ્ણવોને બ્રહ્મસંબંધ કરાવ્યું.",
+        specEn: "Famous for its ancient sacred Chhonkar tree and warm pilgrim hospitality.",
+        specGu: "પ્રાચીન પવિત્ર છોંકર વૃક્ષ અને વૈષ્ણવ આતિથ્ય માટે સુપ્રસિદ્ધ.",
+        contactEn: "Tagadi Baithakji Mukhiyaji (Dhandhuka–Ahmedabad Highway, Gujarat)", contactGu: "તગડી બેઠકજી મુખિયાજી (ધંધુકા-અમદાવાદ હાઈવે, ગુજરાત)"
+      },
+      {
+        id: 69, lat: 23.0745, lng: 72.6545, region: "GUJARAT", regionEn: "Gujarat Mandal (53–72)", regionGu: "ગુજરાત મંડળ (૫૩–૭૨)",
+        status: "Pragat", photoType: "TIRTHA", photoUrl: PHOTOS.sidhpur, scene: "temple",
+        nameEn: "Shri Naroda (Ahmedabad)", nameGu: "શ્રી નરોડા — અમદાવાદ",
+        locEn: "Bethak Road, Naroda, Ahmedabad, Gujarat – 382330", locGu: "બેઠક રોડ, નરોડા, અમદાવાદ, ગુજરાત – ૩૮૨૩૩૦",
+        impEn: "In Ahmedabad, Shri Vallabhacharya conducted a 7-day Bhagavatam Parayan here and initiated countless Gujarati families into Pushtimarg.",
+        impGu: "અમદાવાદના નરોડા ખાતે બિરાજી મહાપ્રભુજીએ સાત દિવસ ભાગવત પારાયણ કરી અસંખ્ય ગુજરાતી પરિવારોને પુષ્ટિમાર્ગમાં દીક્ષિત કર્યા.",
+        specEn: "One of the most visited and vibrant Baithakjis in Gujarat.",
+        specGu: "ગુજરાતનું અત્યંત જાગૃત અને વિશાળ વૈષ્ણવ સમુદાય ધરાવતું મુખ્ય બેઠકજી.",
+        contactEn: "Naroda Baithakji Trust Office: +91 79 2281 1549 (Naroda, Ahmedabad)", contactGu: "નરોડા બેઠકજી ટ્રસ્ટ કાર્યાલય: +91 79 2281 1549 (નરોડા, અમદાવાદ)"
+      },
+      {
+        id: 70, lat: 22.7788, lng: 73.6143, region: "GUJARAT", regionEn: "Gujarat Mandal (53–72)", regionGu: "ગુજરાત મંડળ (૫૩–૭૨)",
+        status: "Pragat", photoType: "TIRTHA", photoUrl: PHOTOS.sidhpur, scene: "temple",
+        nameEn: "Shri Godhra — Ranavyas Haveli", nameGu: "શ્રી ગોધરા — રાણાવ્યાસ હવેલી બેઠકજી",
+        locEn: "Near Rana Vyas Haveli / Old Town, Godhra, Dist. Panchmahal, Gujarat – 389001", locGu: "રાણાવ્યાસ હવેલી પાસે, ગોધરા, જિ. પંચમહાલ, ગુજરાત – ૩૮૯૦૦૧",
+        impEn: "Mahaprabhuji graced Godhra with a 7-day Bhagavatam Parayan and blessed devoted local Vaishnava households.",
+        impGu: "પંચમહાલના ગોધરા નગરમાં બિરાજી મહાપ્રભુજીએ ભાગવત કથા કરી સ્થાનિક વૈષ્ણવોને કૃતાર્થ કર્યા.",
+        specEn: "Central Gujarat landmark connecting Ahmedabad with Malwa and Mewar.",
+        specGu: "મધ્ય ગુજરાત અને માળવા-મેવાડ યાત્રા માર્ગનું પવિત્ર સ્થાન.",
+        contactEn: "Godhra Baithakji Mukhiyaji (Panchmahal Dist., Gujarat)", contactGu: "ગોધરા બેઠકજી મુખિયાજી (જિ. પંચમહાલ, ગુજરાત)"
+      },
+      {
+        id: 71, lat: 23.8845, lng: 72.6212, region: "GUJARAT", regionEn: "Gujarat Mandal (53–72)", regionGu: "ગુજરાત મંડળ (૫૩–૭૨)",
+        status: "Pragat", photoType: "TIRTHA", photoUrl: PHOTOS.sidhpur, scene: "river",
+        nameEn: "Shri Kheralu (North Gujarat)", nameGu: "શ્રી ખેરાલુ — ઉત્તર ગુજરાત બેઠકજી",
+        locEn: "Kheralu, Dist. Mehsana, North Gujarat – 384325", locGu: "ખેરાલુ, જિ. મહેસાણા, ઉત્તર ગુજરાત – ૩૮૪૩૨૫",
+        impEn: "Shri Vallabhacharya conducted a 7-day Bhagavatam discourse and initiated numerous disciples during his North Gujarat yatra.",
+        impGu: "ઉત્તર ગુજરાત વિચરણ દરમિયાન મહાપ્રભુજીએ અહીં બિરાજી ભાગવત પારાયણ કર્યું અને જીવોને શરણે લીધા.",
+        specEn: "Revered by North Gujarat Vaishnava communities en route to Siddhpur.",
+        specGu: "સિદ્ધપુર યાત્રા માર્ગ પર ઉત્તર ગુજરાતના વૈષ્ણવો માટે પરમ વંદનીય બેઠકજી.",
+        contactEn: "Kheralu Baithakji Mukhiyaji (Dist. Mehsana, Gujarat)", contactGu: "ખેરાલુ બેઠકજી મુખિયાજી (જિ. મહેસાણા, ગુજરાત)"
+      },
+      {
+        id: 72, lat: 23.9185, lng: 72.3712, region: "GUJARAT", regionEn: "Gujarat Mandal (53–72)", regionGu: "ગુજરાત મંડળ (૫૩–૭૨)",
+        status: "Pragat", photoType: "SITE", photoUrl: PHOTOS.sidhpur, scene: "river",
+        nameEn: "Shri Siddhpur — Bindu Sarovar", nameGu: "શ્રી સિદ્ધપુર — બિંદુ સરોવર બેઠકજી",
+        locEn: "Bindu Sarovar Road, Siddhpur, Dist. Patan, Gujarat – 384151", locGu: "બિંદુ સરોવર રોડ, સિદ્ધપુર, જિ. પાટણ, ગુજરાત – ૩૮૪૧૫૧",
+        impEn: "At the sacred Matru-Gaya tirtha where Lord Kapila imparted Sankhya Yoga to Mata Devahuti, Mahaprabhuji discoursed on the Third Canto of Shrimad Bhagavatam.",
+        impGu: "ભગવાન કપિલ મુનિએ માતા દેવહૂતિને જ્યાં સાંખ્યયોગનો ઉપદેશ આપ્યો તે બિંદુ સરોવર તટે મહાપ્રભુજીએ તૃતીય સ્કંધની કથા કરી.",
+        specEn: "Situated directly beside the sacred Bindu Sarovar in Siddhpur.",
+        specGu: "સિદ્ધપુરમાં પવિત્ર બિંદુ સરોવરના કિનારે બિરાજમાન.",
+        contactEn: "Siddhpur Baithakji Mukhiyaji (Near Bindu Sarovar, Siddhpur, Patan)", contactGu: "સિદ્ધપુર બેઠકજી મુખિયાજી (બિંદુ સરોવર પાસે, સિદ્ધપુર, પાટણ)"
+      },
+      {
+        id: 73, lat: 23.2185, lng: 75.7685, region: "NORTH_PRAYAG", regionEn: "North & Adel (73–84)", regionGu: "ઉત્તર ભારત અને અડેલ (૭૩–૮૪)",
+        status: "Pragat", photoType: "SITE", photoUrl: PHOTOS.ujjain, scene: "temple",
+        nameEn: "Shri Avantikapuri — Ujjain (Gomati Kund)", nameGu: "શ્રી અવંતિકાપુરી — ઉજ્જૈન (ગોમતી કુંડ)",
+        locEn: "Sandipani Ashram, Mangalnath Road, Ujjain, Madhya Pradesh – 456006", locGu: "સાંદીપનિ આશ્રમ, મંગલનાથ રોડ, ઉજ્જૈન, મધ્ય પ્રદેશ – ૪૫૬૦૦૬",
+        impEn: "At Guru Sandipani's hermitage where Shri Krishna and Balarama mastered the 64 arts in 64 days, Mahaprabhuji held a 7-day Bhagavatam Parayan.",
+        impGu: "જ્યાં શ્રીકૃષ્ણ અને બલરામજીએ ગુરુ સાંદીપનિ પાસે ૬૪ દિવસમાં ૬૪ કળાઓ શીખી તે આશ્રમના ગોમતી કુંડ તટે મહાપ્રભુજીએ કથા કરી.",
+        specEn: "Located right beside the ancient Gomati Kund inside Sandipani Ashram.",
+        specGu: "ઉજ્જૈનના સાંદીપનિ આશ્રમમાં પ્રાચીન ગોમતી કુંડ પાસે સ્થિત.",
+        contactEn: "Ujjain Sandipani Ashram Baithakji Mukhiyaji (Mangalnath Marg, Ujjain)", contactGu: "ઉજ્જૈન સાંદીપનિ આશ્રમ બેઠકજી મુખિયાજી (મંગલનાથ માર્ગ, ઉજ્જૈન)"
+      },
+      {
+        id: 74, lat: 26.4875, lng: 74.5545, region: "NORTH_PRAYAG", regionEn: "North & Adel (73–84)", regionGu: "ઉત્તર ભારત અને અડેલ (૭૩–૮૪)",
+        status: "Pragat", photoType: "SITE", photoUrl: PHOTOS.pushkar, scene: "river",
+        nameEn: "Shri Pushkar (Ajmer)", nameGu: "શ્રી પુષ્કર — અજમેર",
+        locEn: "Vallabh Ghat, Pushkar Sarovar, Pushkar, Dist. Ajmer, Rajasthan – 305022", locGu: "વલ્લભ ઘાટ, પુષ્કર સરોવર, પુષ્કર, જિ. અજમેર, રાજસ્થાન – ૩૦૫૦૨૨",
+        impEn: "On the banks of Pushkar Raj, Shri Vallabhacharya conducted a 7-day Bhagavatam Parayan and graced Rajasthan's Vaishnavas.",
+        impGu: "તીર્થરાજ પુષ્કર સરોવરના વલ્લભ ઘાટ પર બિરાજી મહાપ્રભુજીએ સાત દિવસ ભાગવત પારાયણ કર્યું.",
+        specEn: "Located at Vallabh Ghat directly facing the sacred Pushkar Lake.",
+        specGu: "પુષ્કર સરોવરના મુખ્ય વલ્લભ ઘાટ પર બિરાજમાન.",
+        contactEn: "Pushkar Vallabh Ghat Baithakji Mukhiyaji (Near Brahma Temple, Pushkar)", contactGu: "પુષ્કર વલ્લભ ઘાટ બેઠકજી મુખિયાજી (બ્રહ્મા મંદિર પાસે, પુષ્કર)"
+      },
+      {
+        id: 75, lat: 29.9695, lng: 76.8245, region: "NORTH_PRAYAG", regionEn: "North & Adel (73–84)", regionGu: "ઉત્તર ભારત અને અડેલ (૭૩–૮૪)",
+        status: "Pragat", photoType: "SITE", photoUrl: PHOTOS.kurukshetra, scene: "river",
+        nameEn: "Shri Kurukshetra", nameGu: "શ્રી કુરુક્ષેત્ર",
+        locEn: "Near Brahma Sarovar / Sannihit Sarovar, Kurukshetra, Haryana – 136118", locGu: "બ્રહ્મ સરોવર / સન્નિહિત સરોવર પાસે, કુરુક્ષેત્ર, હરિયાણા – ૧૩૬૧૧૮",
+        impEn: "At the Dharmakshetra where Shri Krishna spoke the Bhagavad Gita and later met the Brajvasis during the solar eclipse, Mahaprabhuji held a Parayan.",
+        impGu: "જ્યાં શ્રીકૃષ્ણે ગીતા ઉપદેશ આપ્યો અને સૂર્યગ્રહણ સમયે વ્રજવાસીઓનું મિલન થયું તે કુરુક્ષેત્રમાં મહાપ્રભુજીએ કથા કરી.",
+        specEn: "Highlights the emotional reunion of Shri Krishna with Nanda, Yashoda, and the Gopis.",
+        specGu: "શ્રીકૃષ્ણ અને વ્રજવાસીઓના દિવ્ય મિલન પ્રસંગનું સ્મરણ કરાવતું તીર્થ.",
+        contactEn: "Kurukshetra Baithakji Mukhiyaji (Near Brahma Sarovar, Kurukshetra)", contactGu: "કુરુક્ષેત્ર બેઠકજી મુખિયાજી (બ્રહ્મ સરોવર પાસે, કુરુક્ષેત્ર)"
+      },
+      {
+        id: 76, lat: 29.9567, lng: 78.1710, region: "NORTH_PRAYAG", regionEn: "North & Adel (73–84)", regionGu: "ઉત્તર ભારત અને અડેલ (૭૩–૮૪)",
+        status: "Pragat", photoType: "SITE", photoUrl: PHOTOS.haridwar, scene: "ghat",
+        nameEn: "Shri Haridwar — Ram Rishi Ghat", nameGu: "શ્રી હરિદ્વાર — રામઋષિ ઘાટ બેઠકજી",
+        locEn: "Ram Ghat (near Har Ki Pauri), Haridwar, Uttarakhand – 249401", locGu: "રામઘાટ (હર કી પૌડી પાસે), હરિદ્વાર, ઉત્તરાખંડ – ૨૪૯૪૦૧",
+        impEn: "At the Himalayan gateway where the Ganga enters the plains, Mahaprabhuji recited Shrimad Bhagavatam for seven days.",
+        impGu: "હિમાલયના દ્વાર હરિદ્વારમાં ગંગાજીના કિનારે રામઋષિ ઘાટ પર મહાપ્રભુજીએ સાત દિવસ ભાગવત કથા કરી.",
+        specEn: "Serene riverside Baithakji just steps away from Har Ki Pauri.",
+        specGu: "હર કી પૌડીની નજીક ગંગા તટે આવેલું શાંત બેઠકજી.",
+        contactEn: "Haridwar Ram Ghat Baithakji Mukhiyaji (Near Har Ki Pauri, Haridwar)", contactGu: "હરિદ્વાર રામઘાટ બેઠકજી મુખિયાજી (હર કી પૌડી પાસે, હરિદ્વાર)"
+      },
+      {
+        id: 77, lat: 30.7433, lng: 79.4938, region: "NORTH_PRAYAG", regionEn: "North & Adel (73–84)", regionGu: "ઉત્તર ભારત અને અડેલ (૭૩–૮૪)",
+        status: "Pragat", photoType: "SITE", photoUrl: PHOTOS.badrinath, scene: "mountain",
+        nameEn: "Shri Badrikashram (Badrinath)", nameGu: "શ્રી બદ્રિકાશ્રમ — બદ્રીનાથ",
+        locEn: "Near Tapt Kund / Badrinath Temple, Chamoli, Uttarakhand – 246422", locGu: "તપ્તકુંડ / બદ્રીનાથ મંદિર પાસે, ચમોલી, ઉત્તરાખંડ – ૨૪૬૪૨૨",
+        impEn: "In the Himalayan abode of Lord Nara-Narayana, Mahaprabhuji discoursed on Shrimad Bhagavatam and ascended further to meet Maharishi Veda Vyasa.",
+        impGu: "ભગવાન નર-નારાયણના નિવાસસ્થાન બદ્રિકાશ્રમમાં બિરાજી મહાપ્રભુજીએ ભાગવત પારાયણ કર્યું.",
+        specEn: "Open during the summer–autumn Badrinath yatra season (May to November).",
+        specGu: "બદ્રીનાથ યાત્રા ઋતુ (મે થી નવેમ્બર) દરમિયાન દર્શન ખુલ્લા રહે છે.",
+        contactEn: "Badrinath Baithakji Mukhiyaji (Near Badrinath Temple, Chamoli)", contactGu: "બદ્રીનાથ બેઠકજી મુખિયાજી (બદ્રીનાથ મંદિર પાસે, ચમોલી)"
+      },
+      {
+        id: 78, lat: 30.7346, lng: 79.0669, region: "NORTH_PRAYAG", regionEn: "North & Adel (73–84)", regionGu: "ઉત્તર ભારત અને અડેલ (૭૩–૮૪)",
+        status: "Gupt", photoType: "SITE", photoUrl: PHOTOS.kedarnath, scene: "mountain",
+        nameEn: "Shri Kedarnath (Gupt)", nameGu: "શ્રી કેદારનાથ (ગુપ્ત બેઠકજી)",
+        locEn: "Kedarnath Valley, Dist. Rudraprayag, Uttarakhand – 246445", locGu: "કેદારનાથ ખીણ, જિ. રુદ્રપ્રયાગ, ઉત્તરાખંડ – ૨૪૬૪૪૫",
+        impEn: "At the supreme Himalayan Jyotirlinga of Lord Shiva, Mahaprabhuji meditated and glorified Lord Shiva as the crest-jewel among Vaishnavas.",
+        impGu: "હિમાલયના શિખર પર બિરાજમાન શ્રી કેદારનાથ મહાદેવના સાનિધ્યમાં મહાપ્રભુજીએ વૈષ્ણવ શિરોમણિ શિવજીનો મહિમા કહ્યો.",
+        specEn: "Gupt (Apragat) Baithak — Located in the high Himalayan Kedarnath valley.",
+        specGu: "ગુપ્ત (અપ્રગટ) બેઠકજી — હિમાલયની કેદારનાથ ખીણમાં સ્થિત.",
+        contactEn: "Gupt Baithak — Offer pranams at Shri Kedarnath Temple", contactGu: "ગુપ્ત બેઠકજી — શ્રી કેદારનાથ મંદિર ખાતે વંદન કરવું"
+      },
+      {
+        id: 79, lat: 30.7745, lng: 79.4955, region: "NORTH_PRAYAG", regionEn: "North & Adel (73–84)", regionGu: "ઉત્તર ભારત અને અડેલ (૭૩–૮૪)",
+        status: "Gupt", photoType: "GUPT", photoUrl: PHOTOS.badrinath, scene: "mountain",
+        nameEn: "Shri Vyas Ashram — Mana Village (Gupt)", nameGu: "શ્રી વ્યાસાશ્રમ — માણા ગામ (ગુપ્ત બેઠકજી)",
+        locEn: "Mana Village (Vyas Gufa, 3 km north of Badrinath), Dist. Chamoli, Uttarakhand", locGu: "માણા ગામ (વ્યાસ ગુફા, બદ્રીનાથથી ૩ કિ.મી. ઉત્તરે), જિ. ચમોલી, ઉત્તરાખંડ",
+        impEn: "Mahaprabhuji met Maharishi Veda Vyasa in his Himalayan hermitage; Veda Vyasa blessed Mahaprabhuji's Subodhini commentary on Shrimad Bhagavatam.",
+        impGu: "અહીં મહાપ્રભુજીએ મહર્ષિ વેદવ્યાસજીની મુલાકાત લીધી; વ્યાસજીએ મહાપ્રભુજીની 'સુબોધિનીજી' ટીકાને આશીર્વાદ આપ્યા.",
+        specEn: "Gupt (Apragat) Baithak — Revered at Vyas Gufa near the Saraswati origin.",
+        specGu: "ગુપ્ત (અપ્રગટ) બેઠકજી — માણા ગામની વ્યાસ ગુફા ખાતે વંદનીય.",
+        contactEn: "Gupt Baithak — Offer pranams at Vyas Gufa, Mana Village", contactGu: "ગુપ્ત બેઠકજી — વ્યાસ ગુફા, માણા ગામ ખાતે વંદન કરવું"
+      },
+      {
+        id: 80, lat: 31.0140, lng: 78.4600, region: "NORTH_PRAYAG", regionEn: "North & Adel (73–84)", regionGu: "ઉત્તર ભારત અને અડેલ (૭૩–૮૪)",
+        status: "Gupt", photoType: "GUPT", photoUrl: PHOTOS.badrinath, scene: "mountain",
+        nameEn: "Shri Himachal Parvat / Yamunotri (Gupt)", nameGu: "શ્રી હિમાચલ પર્વત / યમુનોત્રી (ગુપ્ત બેઠકજી)",
+        locEn: "High Himalayan Ranges / Yamunotri, Uttarakhand", locGu: "હિમાચલ પર્વત શ્રેણી / યમુનોત્રી, ઉત્તરાખંડ",
+        impEn: "In the pure, snow-clad Himalayan peaks, Mahaprabhuji meditated on the transcendental form of Shri Krishna and recited Shrimad Bhagavatam.",
+        impGu: "હિમાચ્છાદિત હિમાચલ પર્વતની પવિત્ર કંદરાઓમાં મહાપ્રભુજીએ પરબ્રહ્મ શ્રીકૃષ્ણનું ધ્યાન ધર્યું.",
+        specEn: "Gupt (Apragat) Baithak — Unmanifested Himalayan meditation seat.",
+        specGu: "ગુપ્ત (અપ્રગટ) બેઠકજી — હિમાલયનું અપ્રગટ સાધના સ્થાન.",
+        contactEn: "Gupt Baithak — No permanent physical shrine", contactGu: "ગુપ્ત બેઠકજી — કાયમી મંદિર નિર્માણ નથી"
+      },
+      {
+        id: 81, lat: 29.9612, lng: 78.1745, region: "NORTH_PRAYAG", regionEn: "North & Adel (73–84)", regionGu: "ઉત્તર ભારત અને અડેલ (૭૩–૮૪)",
+        status: "Gupt", photoType: "GUPT", photoUrl: PHOTOS.haridwar, scene: "river",
+        nameEn: "Shri Vyas Ghat / Vyas Ganga (Gupt)", nameGu: "શ્રી વ્યાસ ઘાટ / વ્યાસ ગંગા (ગુપ્ત બેઠકજી)",
+        locEn: "Vyas Ghat / Banks of Ganga, Himalayan Yatra Route, Uttarakhand", locGu: "વ્યાસ ઘાટ / ગંગા તટે, હિમાલય યાત્રા માર્ગ, ઉત્તરાખંડ",
+        impEn: "Along the sacred Himalayan Ganga stream associated with Sage Veda Vyasa, Mahaprabhuji performed his sandhya and Bhagavatam recitation.",
+        impGu: "મહર્ષિ વ્યાસજી સાથે જોડાયેલી પવિત્ર વ્યાસ ગંગાના તટે મહાપ્રભુજીએ ભાગવત પારાયણ કર્યું.",
+        specEn: "Gupt (Apragat) Baithak — Preserved in the 84 Baithak Charitra.",
+        specGu: "ગુપ્ત (અપ્રગટ) બેઠકજી — ૮૪ બેઠક ચરિત્રમાં વર્ણિત અપ્રગટ સ્થાન.",
+        contactEn: "Gupt Baithak — No permanent physical shrine", contactGu: "ગુપ્ત બેઠકજી — કાયમી મંદિર નિર્માણ નથી"
+      },
+      {
+        id: 82, lat: 24.8345, lng: 87.0245, region: "NORTH_PRAYAG", regionEn: "North & Adel (73–84)", regionGu: "ઉત્તર ભારત અને અડેલ (૭૩–૮૪)",
+        status: "Gupt", photoType: "GUPT", photoUrl: PHOTOS.kashiGhat, scene: "mountain",
+        nameEn: "Shri Mandarachal Parvat (Gupt)", nameGu: "શ્રી મંદરાચલ પર્વત (ગુપ્ત બેઠકજી)",
+        locEn: "Mandar Hill (Mandarachal), Dist. Banka, Bihar – 813104", locGu: "મંદાર પર્વત (મંદરાચલ), જિ. બાંકા, બિહાર – ૮૧૩૧૦૪",
+        impEn: "At the sacred hill used as the churning rod during Samudra Manthan, Mahaprabhuji discoursed on the Eighth Canto of Shrimad Bhagavatam.",
+        impGu: "સમુદ્રમંથન સમયે જે પર્વતનો રવૈયો બન્યો તે મંદરાચલ પર્વત પર મહાપ્રભુજીએ અમૃતમંથન લીલાની કથા કરી.",
+        specEn: "Gupt (Apragat) Baithak — Located near Papaharini Kund at Mandar Hill.",
+        specGu: "ગુપ્ત (અપ્રગટ) બેઠકજી — મંદાર પર્વત પર પાપહારિણી કુંડ પાસે સ્થિત.",
+        contactEn: "Gupt Baithak — Offer pranams at Mandar Parvat, Banka", contactGu: "ગુપ્ત બેઠકજી — મંદાર પર્વત, બાંકા ખાતે વંદન કરવું"
+      },
+      {
+        id: 83, lat: 25.3985, lng: 81.8845, region: "NORTH_PRAYAG", regionEn: "North & Adel (73–84)", regionGu: "ઉત્તર ભારત અને અડેલ (૭૩–૮૪)",
+        status: "Pragat", photoType: "SITE", photoUrl: PHOTOS.prayagraj, scene: "ghat",
+        nameEn: "Shri Adel — Prayagraj (Triveni Sangam)", nameGu: "શ્રી અડેલ — પ્રયાગરાજ (ત્રિવેણી સંગમ)",
+        locEn: "Adel (Arail), across Yamuna near Triveni Sangam, Prayagraj, UP – 211008", locGu: "અડેલ (અરૈલ), ત્રિવેણી સંગમ સામે યમુના પાર, પ્રયાગરાજ, ઉ.પ્ર. – ૨૧૧૦૦૮",
+        impEn: "Shri Vallabhacharya's permanent family residence where he authored his major Granthas (Subodhini, Tattvartha Deepa Nibandha) and prepared for his divine departure.",
+        impGu: "શ્રી મહાપ્રભુજીનું કાયમી ગૃહસ્થ નિવાસસ્થાન, જ્યાં તેમણે 'સુબોધિનીજી' અને 'તત્ત્વાર્થદીપ નિબંધ' જેવા મહાન ગ્રંથોની રચના કરી.",
+        specEn: "Also the sacred birthplace of Shri Gusainji (Shri Vitthalnathji) and site of Shiksha Shloki.",
+        specGu: "શ્રી ગુંસાઈજી (શ્રી વિઠ્ઠલનાથજી) નું પ્રાકટ્ય સ્થાન અને 'શિક્ષાશ્લોકી' ની રચના ભૂમિ.",
+        contactEn: "Adel Baithakji Trust / Mukhiyaji Office, Arail, Prayagraj", contactGu: "અડેલ બેઠકજી ટ્રસ્ટ / મુખિયાજી કાર્યાલય, અરૈલ, પ્રયાગરાજ"
+      },
+      {
+        id: 84, lat: 25.1345, lng: 82.8745, region: "NORTH_PRAYAG", regionEn: "North & Adel (73–84)", regionGu: "ઉત્તર ભારત અને અડેલ (૭૩–૮૪)",
+        status: "Pragat", photoType: "TIRTHA", photoUrl: PHOTOS.prayagraj, scene: "temple",
+        nameEn: "Shri Adel / Charnat — Mirzapur (84th Seat)", nameGu: "શ્રી અડેલ / ચરણાટ — મિર્ઝાપુર (૮૪મી પૂર્ણતા બેઠક)",
+        locEn: "Charnat / Adel Region, Mirzapur – Prayagraj, Uttar Pradesh – 231304", locGu: "ચરણાટ / અડેલ ક્ષેત્ર, મિર્ઝાપુર – પ્રયાગરાજ, ઉત્તર પ્રદેશ – ૨૩૧૩૦૪",
+        impEn: "The 84th crowning Baithakji completing Mahaprabhuji's sacred Bharat Parikrama, sealing the eternal grace of Pushtimarg for all Vaishnavas.",
+        impGu: "શ્રી મહાપ્રભુજીની ભારત પરિક્રમાની ૮૪મી પૂર્ણતા બેઠકજી, જ્યાંથી સર્વ વૈષ્ણવોને અખંડ ભક્તિ અને કૃપાનું દાન પ્રાપ્ત થયું.",
+        specEn: "Completes the auspicious 84 Baithak Yatra (Chaurasi Baithakji).",
+        specGu: "આ દર્શન સાથે શ્રી મહાપ્રભુજીની ચોરાસી બેઠકજીની પાવન યાત્રા સંપૂર્ણ થાય છે.",
+        contactEn: "Charnat / Adel Baithakji Office, Mirzapur–Prayagraj", contactGu: "ચરણાટ / અડેલ બેઠકજી કાર્યાલય, મિર્ઝાપુર-પ્રયાગરાજ"
+      }
+    ];
+
+    // ==================== CLEAN SINGLE STATE INITIALIZATION ====================
+    let currentPage = 1; // Opens directly on Baithak #01 (Cover is 0)
+    let activeRegion = "ALL";
+    let langMode = "BOTH"; // 'BOTH' | 'GU' | 'EN'
+    let filteredList = [...BAITHAKS_DATA];
+    let customPhotos = {};
+    let pendingUploadId = null;
+    let activeMapBaithak = null;
+    let modalZoomLevel = 16;
+
+    try {
+      const saved = localStorage.getItem("pushti_84_custom_photos");
+      if (saved) customPhotos = JSON.parse(saved);
+    } catch (e) {
+      customPhotos = {};
+    }
+
+    function formatCoords(lat, lng) {
+      const latDir = lat >= 0 ? "N" : "S";
+      const lngDir = lng >= 0 ? "E" : "W";
+      return `${Math.abs(lat).toFixed(4)}° ${latDir}, ${Math.abs(lng).toFixed(4)}° ${lngDir}`;
+    }
+
+    function getSacredSceneSVG(scene, id) {
+      const palettes = [
+        { sky1: "#FFEDD5", accent: "#6B1018", water: "#165B6D" },
+        { sky1: "#FEF3C7", accent: "#9A3412", water: "#0369A1" },
+        { sky1: "#FCE7F3", accent: "#881337", water: "#1D4ED8" },
+        { sky1: "#FFEDD5", accent: "#7C2D12", water: "#0E7490" }
+      ];
+      const p = palettes[id % palettes.length];
+      let foreground = "";
+
+      if (scene === "ghat") {
+        foreground = `
+          <path d="M55 92 L85 34 L115 92 Z" fill="${p.accent}"/>
+          <rect x="48" y="92" width="124" height="24" rx="3" fill="#9A3412"/>
+          <rect x="0" y="116" width="380" height="10" fill="#C59B27"/>
+          <rect x="0" y="126" width="380" height="34" fill="${p.water}"/>
+          <path d="M20 138 Q65 133 110 138 T200 138 T290 138 T370 138" stroke="#BAE6FD" stroke-width="1.8" fill="none"/>
+        `;
+      } else if (scene === "grove") {
+        foreground = `
+          <circle cx="85" cy="68" r="36" fill="#15803D"/>
+          <circle cx="62" cy="78" r="26" fill="#166534"/>
+          <rect x="80" y="90" width="12" height="38" fill="#78350F"/>
+          <path d="M210 78 Q245 46 280 78 Z" fill="${p.accent}"/>
+          <rect x="220" y="78" width="50" height="46" fill="#FDF6E7" stroke="#B45309" stroke-width="2"/>
+          <rect x="0" y="124" width="380" height="36" fill="#4D7C0F"/>
+        `;
+      } else if (scene === "mountain") {
+        foreground = `
+          <path d="M0 132 L85 40 L165 132 Z" fill="#9A3412" opacity="0.85"/>
+          <path d="M110 132 L205 26 L305 132 Z" fill="#6B1018"/>
+          <path d="M230 132 L315 50 L380 132 Z" fill="#B45309" opacity="0.9"/>
+          <rect x="165" y="98" width="76" height="34" rx="3" fill="#FDF6E7" stroke="#B45309" stroke-width="2"/>
+          <rect x="0" y="132" width="380" height="28" fill="#65A30D"/>
+        `;
+      } else if (scene === "sea") {
+        foreground = `
+          <path d="M52 102 L78 42 L104 102 Z" fill="${p.accent}"/>
+          <rect x="46" y="102" width="98" height="22" fill="#FDF6E7" stroke="#9A3412" stroke-width="1.5"/>
+          <rect x="0" y="120" width="380" height="40" fill="#165B6D"/>
+          <path d="M0 128 Q30 122 60 128 T120 128 T180 128 T240 128 T300 128 T360 128" stroke="#E0F2FE" stroke-width="2" fill="none"/>
+        `;
+      } else if (scene === "river") {
+        foreground = `
+          <path d="M155 88 Q190 54 225 88 Z" fill="${p.accent}"/>
+          <rect x="162" y="88" width="56" height="32" fill="#FDF6E7" stroke="#B45309" stroke-width="1.5"/>
+          <rect x="0" y="120" width="380" height="40" fill="${p.water}"/>
+          <ellipse cx="95" cy="138" rx="18" ry="5" fill="#15803D"/>
+          <path d="M85 137 Q95 120 105 137 Z" fill="#F472B6"/>
+        `;
+      } else {
+        foreground = `
+          <rect x="65" y="72" width="250" height="62" rx="4" fill="#FDF6E7" stroke="#9A3412" stroke-width="2"/>
+          <path d="M58 72 L190 34 L322 72 Z" fill="${p.accent}"/>
+          <rect x="0" y="134" width="380" height="26" fill="#C59B27"/>
+        `;
+      }
+
+      return `
+        <svg viewBox="0 0 380 160" class="w-full h-full object-cover" role="img" aria-label="Sacred Baithak Illustration">
+          <rect width="380" height="160" fill="${p.sky1}" />
+          <circle cx="320" cy="36" r="20" fill="#FBBF24" opacity="0.9"/>
+          ${foreground}
+        </svg>
+      `;
+    }
+
+    window.handlePhotoError = function (imgEl, scene, id) {
+      const parent = imgEl && imgEl.parentElement;
+      if (!parent) return;
+      parent.innerHTML = getSacredSceneSVG(scene, id);
+    };
+
+    function renderCoverCard() {
+      return `
+        <div class="p-5 sm:p-7 text-center bg-gradient-to-b from-[#6B1018] via-[#510B12] to-[#36060B] text-amber-50 relative overflow-hidden">
+          <div class="mt-1">
+            <p class="text-xs tracking-[0.18em] uppercase text-amber-300 font-semibold font-guj">
+              ॥ શ્રી કૃષ્ણઃ શરણં મમ ॥ • SHRI KRISHNAH SHARANAM MAMA
+            </p>
+            <div class="flex items-center justify-center gap-1.5 my-2">
+              <span class="w-10 h-0.5 bg-gradient-to-r from-transparent to-amber-400"></span>
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-300"></span>
+              <span class="w-2 h-2 rounded-full bg-red-500 border border-amber-300"></span>
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-300"></span>
+              <span class="w-10 h-0.5 bg-gradient-to-l from-transparent to-amber-400"></span>
+            </div>
+          </div>
+
+          <div class="my-3 flex flex-col items-center">
+            <div class="w-32 h-32 sm:w-36 sm:h-36 rounded-full bg-gradient-to-br from-amber-300 via-amber-500 to-orange-600 p-1 shadow-2xl">
+              <div class="w-full h-full rounded-full bg-[#36060B] border-2 border-amber-300/60 flex items-center justify-center">
+                <svg viewBox="0 0 100 100" class="w-24 h-24" aria-label="Pushtimarg Sacred Tilak Emblem">
+                  <!-- Outer Sacred Dots (Bindu Mandala) -->
+                  <circle cx="50" cy="9" r="2.6" fill="#FDE047"/>
+                  <circle cx="29" cy="15" r="2.2" fill="#FBBF24"/>
+                  <circle cx="71" cy="15" r="2.2" fill="#FBBF24"/>
+                  <circle cx="15" cy="32" r="2.4" fill="#FDE047"/>
+                  <circle cx="85" cy="32" r="2.4" fill="#FDE047"/>
+                  <circle cx="12" cy="52" r="2.6" fill="#FBBF24"/>
+                  <circle cx="88" cy="52" r="2.6" fill="#FBBF24"/>
+                  <circle cx="19" cy="71" r="2.3" fill="#FDE047"/>
+                  <circle cx="81" cy="71" r="2.3" fill="#FDE047"/>
+                  <circle cx="33" cy="84" r="2.2" fill="#FBBF24"/>
+                  <circle cx="67" cy="84" r="2.2" fill="#FBBF24"/>
+                  <!-- Golden Lotus Petals -->
+                  <path d="M50 86 C30 76, 19 60, 28 46 C36 52, 43 64, 50 78 Z" fill="#F59E0B" opacity="0.88"/>
+                  <path d="M50 86 C70 76, 81 60, 72 46 C64 52, 57 64, 50 78 Z" fill="#F59E0B" opacity="0.88"/>
+                  <!-- Traditional U/V Urdhva Pundra Tilak -->
+                  <path d="M33 17 C33 49, 37 64, 50 71 C63 64, 67 49, 67 17 L60 17 C60 45, 56 57, 50 62 C44 57, 40 45, 40 17 Z" fill="#FEF08A"/>
+                  <!-- Prominent Crimson Red Dot (Chandan Bindi) inside the U/V curve -->
+                  <circle cx="50" cy="44" r="6.5" fill="#EF4444" stroke="#FEF08A" stroke-width="1.4"/>
+                  <!-- Sacred Upper & Lower Accent Dots -->
+                  <circle cx="50" cy="27" r="2.4" fill="#F97316"/>
+                  <circle cx="24" cy="45" r="2.2" fill="#EF4444"/>
+                  <circle cx="76" cy="45" r="2.2" fill="#EF4444"/>
+                  <circle cx="50" cy="90" r="3" fill="#EF4444" stroke="#FDE047" stroke-width="1"/>
+                </svg>
+              </div>
+            </div>
+
+            <h2 class="font-guj-serif text-2xl sm:text-3xl font-bold text-amber-200 mt-3 leading-snug">
+              શ્રી મહાપ્રભુજીની ૮૪ બેઠકજી
+            </h2>
+            <h3 class="font-display text-lg sm:text-xl font-extrabold text-amber-300 tracking-wide mt-0.5">
+              CHORAASI BAITHAKJI
+            </h3>
+            <p class="font-serif-body italic text-xs sm:text-sm text-amber-100/90 mt-1">
+              Bilingual Pocket Flip-Book (English + ગુજરાતી)<br/>
+              Jagadguru Shrimad Vallabhacharyaji Mahaprabhu
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 text-left bg-black/30 border border-amber-400/35 rounded-xl p-2.5 text-xs font-guj">
+            <div class="bg-[#165B6D]/45 p-2 rounded-lg border border-amber-400/25">
+              <span class="text-amber-300 font-bold block">૦૧ – ૨૨ • Braj</span>
+              <span class="text-amber-100/90 text-[11px]">શ્રીમદ્ ગોકુલ, વૃંદાવન, ગિરિરાજ</span>
+            </div>
+            <div class="bg-[#165B6D]/45 p-2 rounded-lg border border-amber-400/25">
+              <span class="text-amber-300 font-bold block">૨૩ – ૫૨ • Bharat</span>
+              <span class="text-amber-100/90 text-[11px]">કાશી, ચંપારણ્ય, દક્ષિણ ભારત</span>
+            </div>
+            <div class="bg-[#165B6D]/45 p-2 rounded-lg border border-amber-400/25">
+              <span class="text-amber-300 font-bold block">૫૩ – ૭૨ • Gujarat</span>
+              <span class="text-amber-100/90 text-[11px]">સુરત, દ્વારકા, સોમનાથ, સિદ્ધપુર</span>
+            </div>
+            <div class="bg-[#165B6D]/45 p-2 rounded-lg border border-amber-400/25">
+              <span class="text-amber-300 font-bold block">૭૩ – ૮૪ • North &amp; Adel</span>
+              <span class="text-amber-100/90 text-[11px]">ઉજ્જૈન, બદ્રીનાથ, શ્રી અડેલ</span>
+            </div>
+          </div>
+
+          <div class="mt-4">
+            <button type="button" onclick="goToPage(1, 'next')"
+              class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-400 via-amber-500 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-red-950 font-bold text-xs sm:text-sm tracking-wide shadow-lg transition font-guj cursor-pointer">
+              FLIP-BOOK ખોલો • OPEN BAITHAK #01 →
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderBaithakCard(b, isPrint = false) {
+      const numStr = String(b.id).padStart(2, "0");
+      const isPragat = b.status === "Pragat";
+      const hasCustom = Boolean(customPhotos[b.id]);
+      const activeImgSrc = hasCustom ? customPhotos[b.id] : b.photoUrl;
+
+      const badgeClass = isPragat
+        ? "bg-emerald-100 text-emerald-950 border-emerald-500"
+        : "bg-amber-100 text-amber-950 border-amber-500";
+      const badgeLabel = langMode === "GU"
+        ? (isPragat ? "✦ પ્રગટ બેઠકજી" : "❖ ગુપ્ત બેઠકજી")
+        : langMode === "EN"
+          ? (isPragat ? "✦ Pragat Shrine" : "❖ Gupt Baithak")
+          : (isPragat ? "✦ Pragat • પ્રગટ" : "❖ Gupt • ગુપ્ત");
+
+      let photoBadgeText = "";
+      let photoBadgeColor = "bg-[#165B6D]/95 text-amber-100 border-amber-300/50";
+      if (hasCustom) {
+        photoBadgeText = langMode === "GU" ? "📸 આપનો યાત્રા ફોટો" : "📸 Your Yatra Photo";
+        photoBadgeColor = "bg-emerald-800/95 text-amber-100 border-emerald-300/60";
+      } else if (b.photoType === "SITE") {
+        photoBadgeText = langMode === "GU" ? "📷 પ્રત્યક્ષ સ્થળ ફોટો" : (langMode === "EN" ? "📷 Actual Site Photo" : "📷 Actual Site / પ્રત્યક્ષ સ્થળ");
+      } else if (b.photoType === "TIRTHA") {
+        photoBadgeText = langMode === "GU" ? "🛕 પવિત્ર તીર્થ દર્શન" : (langMode === "EN" ? "🛕 Sacred Tirtha View" : "🛕 Sacred Tirtha / તીર્થ દર્શન");
+      } else {
+        photoBadgeText = langMode === "GU" ? "🎨 ગુપ્ત બેઠક ચિત્ર" : (langMode === "EN" ? "🎨 Gupt Baithak Art" : "🎨 Gupt Art / ગુપ્ત ચિત્ર");
+      }
+
+      const titleHTML = langMode === "GU"
+        ? `<h2 class="font-guj-serif text-lg sm:text-xl font-bold text-[#6B1018] mt-2 leading-snug">${b.nameGu}</h2>`
+        : langMode === "EN"
+          ? `<h2 class="font-display text-base sm:text-lg font-extrabold text-[#6B1018] mt-2 leading-snug">${b.nameEn}</h2>`
+          : `<h2 class="font-guj-serif text-base sm:text-lg font-bold text-[#6B1018] mt-2 leading-tight">${b.nameGu}</h2>
+             <p class="font-display text-xs sm:text-[13px] font-bold text-[#165B6D] mt-0.5 leading-snug">${b.nameEn}</p>`;
+
+      const renderField = (icon, labelEn, labelGu, valEn, valGu, boxStyle) => {
+        const heading = langMode === "GU" ? labelGu : (langMode === "EN" ? labelEn : `${labelEn} • ${labelGu}`);
+        let body = "";
+        if (langMode === "GU") {
+          body = `<p class="font-guj text-stone-900 mt-0.5 text-xs leading-relaxed">${valGu}</p>`;
+        } else if (langMode === "EN") {
+          body = `<p class="font-serif-body text-stone-800 mt-0.5 text-xs leading-snug">${valEn}</p>`;
+        } else {
+          body = `
+            <p class="font-guj text-stone-900 mt-0.5 text-[12px] leading-snug font-medium">${valGu}</p>
+            <p class="font-serif-body text-stone-700 mt-1 text-[11px] leading-snug border-t border-amber-300/50 pt-1">${valEn}</p>
+          `;
+        }
+        return `
+          <div class="${boxStyle} rounded-xl p-2.5">
+            <p class="text-[10px] font-bold uppercase tracking-wider text-[#6B1018] flex items-center gap-1 font-guj">
+              <span>${icon}</span> ${heading}
+            </p>
+            ${body}
+          </div>
+        `;
+      };
+
+      const contactText = langMode === "GU"
+        ? b.contactGu
+        : langMode === "EN"
+          ? b.contactEn
+          : `${b.contactGu} | ${b.contactEn}`;
+
+      const coordsLabel = formatCoords(b.lat, b.lng);
+      const miniMapEmbedUrl = `https://maps.google.com/maps?q=${b.lat},${b.lng}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
+      const miniMapBoxHTML = !isPrint ? `
+        <div class="baithak-map-box no-print-map rounded-xl overflow-hidden border border-amber-400/90 shadow-sm bg-stone-200">
+          <div class="bg-[#FFF4D9] px-2.5 py-1.5 border-b border-amber-300/80 flex items-center justify-between gap-2">
+            <span class="text-[10px] font-bold text-[#6B1018] flex items-center gap-1 font-mono">
+              🗺️ ${coordsLabel}
+            </span>
+            <button type="button" onclick="openMapModal(${b.id})"
+              class="px-2 py-0.5 rounded-md bg-[#165B6D] hover:bg-[#1E758C] text-amber-50 text-[10px] font-bold shadow-sm transition cursor-pointer">
+              ⤢ Expand Map
+            </button>
+          </div>
+          <div class="w-full h-[145px] relative">
+            <iframe
+              title="Map for ${b.nameEn}"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              class="w-full h-full border-0"
+              src="${miniMapEmbedUrl}">
+            </iframe>
+          </div>
+        </div>
+      ` : "";
+
+      return `
+        <div class="flex flex-col justify-between p-3.5 sm:p-4 pl-5 sm:pl-6">
+          <div>
+            ${isPrint ? `
+              <div class="flex items-center justify-center gap-1.5 pb-1 mb-1 border-b border-amber-300/60 text-[9px] font-bold text-[#6B1018] font-guj">
+                <span>• ✦ •</span>
+                <span>॥ શ્રી વલ્લભાधीशો વિજયતે ॥</span>
+                <svg viewBox="0 0 32 32" class="w-4 h-4 inline-block" aria-hidden="true">
+                  <path d="M9 5 C9 17, 11 23, 16 26 C21 23, 23 17, 23 5 L20 5 C20 15, 18.5 20, 16 22 C13.5 20, 12 15, 12 5 Z" fill="#D95D1E"/>
+                  <circle cx="16" cy="15" r="2.6" fill="#B91C1C"/>
+                  <circle cx="6" cy="15" r="1.3" fill="#B45309"/>
+                  <circle cx="26" cy="15" r="1.3" fill="#B45309"/>
+                </svg>
+                <span>શ્રી મહાપ્રભુજીની ૮૪ બેઠકજી</span>
+                <span>• ✦ •</span>
+              </div>
+            ` : ""}
+            <div class="flex items-center justify-between gap-1.5 pb-1.5 border-b border-amber-400/70">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span class="px-2.5 py-0.5 rounded-lg bg-gradient-to-r from-[#6B1018] to-[#9A2523] text-amber-200 font-display font-bold text-xs shadow-sm flex-shrink-0 inline-flex items-center gap-1">
+                  <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 inline-block" aria-hidden="true">
+                    <path d="M6 3 C6 13, 8 18, 12 20 C16 18, 18 13, 18 3 L15.5 3 C15.5 11.5, 14 15.5, 12 17 C10 15.5, 8.5 11.5, 8.5 3 Z" fill="#FDE047"/>
+                    <circle cx="12" cy="11.5" r="2.1" fill="#EF4444"/>
+                    <circle cx="3.5" cy="11.5" r="1.1" fill="#FBBF24"/>
+                    <circle cx="20.5" cy="11.5" r="1.1" fill="#FBBF24"/>
+                  </svg>
+                  #${numStr}
+                </span>
+                <span class="text-[10px] font-semibold text-[#165B6D] truncate font-guj">
+                  ${langMode === "EN" ? b.regionEn : b.regionGu}
+                </span>
+              </div>
+              <span class="px-2 py-0.5 rounded-full border text-[10px] font-bold ${badgeClass} whitespace-nowrap font-guj flex-shrink-0">
+                ${badgeLabel}
+              </span>
+            </div>
+
+            ${titleHTML}
+
+            <div class="mt-2 rounded-xl overflow-hidden border-2 border-amber-500/80 shadow-md bg-amber-100 relative">
+              <div class="h-32 sm:h-36 w-full relative overflow-hidden bg-[#FDF6E7]">
+                <img
+                  src="${activeImgSrc}"
+                  alt="${b.nameEn}"
+                  loading="lazy"
+                  onerror="handlePhotoError(this, '${b.scene}', ${b.id})"
+                  class="w-full h-full object-cover object-center"
+                />
+              </div>
+
+              <span class="absolute top-2 left-2 px-2 py-0.5 rounded-md border text-[9px] font-bold shadow font-guj ${photoBadgeColor}">
+                ${photoBadgeText}
+              </span>
+
+              ${!isPrint ? `
+                <button type="button" onclick="triggerPhotoUpload(${b.id})"
+                  class="no-print absolute top-2 right-2 px-2 py-0.5 rounded-md bg-black/75 hover:bg-[#6B1018] text-amber-100 border border-amber-300/60 text-[9px] font-semibold shadow transition font-guj cursor-pointer">
+                  📷 Photo
+                </button>
+              ` : ""}
+            </div>
+          </div>
+
+          <div class="mt-2.5 space-y-2">
+            ${renderField("📍", "Location", "પવિત્ર સ્થળ / સરનામું", b.locEn, b.locGu, "bg-amber-50/95 border border-amber-300/80")}
+            ${miniMapBoxHTML}
+            ${renderField("🪔", "Spiritual Importance & Lila", "મહિમા અને દિવ્ય લીલા", b.impEn, b.impGu, "bg-white/95 border border-amber-200")}
+            ${renderField("✨", "Special Highlights", "વિશેષતા", b.specEn, b.specGu, "bg-orange-50/85 border border-orange-200")}
+          </div>
+
+          <div class="mt-2.5 pt-1.5 flex items-center justify-between gap-2 bg-[#FFF4D9] px-2.5 py-2 rounded-xl border border-amber-400/80">
+            <div class="text-[10.5px] text-stone-900 leading-snug font-guj">
+              <span class="font-bold text-[#6B1018]">📞 સંપર્ક / Contact:</span>
+              <span>${contactText}</span>
+            </div>
+            ${!isPrint ? `
+              <button type="button" onclick="copyBaithakDetails(${b.id})" title="Copy Card Text"
+                class="no-print px-2.5 py-1 rounded-lg bg-[#165B6D] hover:bg-[#1E758C] text-amber-50 text-[10px] font-bold flex-shrink-0 transition cursor-pointer">
+                Copy
+              </button>
+            ` : `
+              <span class="text-[9.5px] font-display font-bold text-[#6B1018] flex-shrink-0">${numStr}/84</span>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    // ==================== GLOBAL FUNCTIONS & EVENT WIRING ====================
+    function showToast(msg) {
+      const box = document.getElementById("toast-box");
+      const textEl = document.getElementById("toast-text");
+      if (!box || !textEl) return;
+      textEl.textContent = msg;
+      box.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => box.classList.add("hidden"), 2800);
+    }
+
+    window.triggerPhotoUpload = function (id) {
+      pendingUploadId = id;
+      const input = document.getElementById("custom-photo-input");
+      if (!input) return;
+      input.value = "";
+      input.click();
+    };
+
+    window.copyBaithakDetails = function (id) {
+      const b = BAITHAKS_DATA.find(item => item.id === id);
+      if (!b) return;
+      const text = [
+        `BAITHAK #${String(b.id).padStart(2, "0")} — ${b.nameGu} | ${b.nameEn}`,
+        `Status: ${b.status}`,
+        `સ્થળ / Location: ${b.locGu} | ${b.locEn}`,
+        `મહિમા / Importance: ${b.impGu} | ${b.impEn}`,
+        `વિશેષતા / Special: ${b.specGu} | ${b.specEn}`,
+        `સંપર્ક / Contact: ${b.contactGu}`
+      ].join("\n");
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      showToast(`Copied Baithak #${String(b.id).padStart(2, "0")}!`);
+    };
+
+    window.openMapModal = function (id) {
+      const b = BAITHAKS_DATA.find(item => item.id === id);
+      if (!b) return;
+      activeMapBaithak = b;
+      modalZoomLevel = 16;
+      const numStr = String(b.id).padStart(2, "0");
+      document.getElementById("map-modal-num").textContent = `#${numStr}`;
+      document.getElementById("map-modal-title-gu").textContent = b.nameGu;
+      document.getElementById("map-modal-title-en").textContent = b.nameEn;
+      document.getElementById("map-modal-coords").textContent = formatCoords(b.lat, b.lng);
+      document.getElementById("map-modal-gmaps-link").href =
+        `https://www.google.com/maps/search/?api=1&query=${b.lat},${b.lng}`;
+      updateModalMapFrame();
+      document.getElementById("map-modal").classList.remove("hidden");
+    };
+
+    function updateModalMapFrame() {
+      if (!activeMapBaithak) return;
+      document.getElementById("map-modal-zoom-label").textContent = `${modalZoomLevel}x`;
+      document.getElementById("map-modal-iframe").src =
+        `https://maps.google.com/maps?q=${activeMapBaithak.lat},${activeMapBaithak.lng}&t=&z=${modalZoomLevel}&ie=UTF8&iwloc=&output=embed`;
+    }
+
+    function renderCurrentView(direction = null) {
+      const cardDisplay = document.getElementById("card-display");
+      const flipStage = document.getElementById("flip-stage");
+      const pageIndicator = document.getElementById("page-indicator");
+      const regionIndicator = document.getElementById("region-indicator");
+      const btnPrev = document.getElementById("btn-prev");
+      const btnNext = document.getElementById("btn-next");
+      const jumpSelect = document.getElementById("jump-select");
+
+      if (!cardDisplay) return;
+
+      if (direction === "next") {
+        flipStage.classList.remove("card-slide-next", "card-slide-prev");
+        void flipStage.offsetWidth;
+        flipStage.classList.add("card-slide-next");
+      } else if (direction === "prev") {
+        flipStage.classList.remove("card-slide-next", "card-slide-prev");
+        void flipStage.offsetWidth;
+        flipStage.classList.add("card-slide-prev");
+      }
+
+      if (currentPage === 0) {
+        cardDisplay.innerHTML = renderCoverCard();
+        pageIndicator.textContent = "Cover";
+        regionIndicator.textContent = "૮૪ બેઠકજી";
+        btnPrev.disabled = true;
+        btnNext.disabled = filteredList.length === 0;
+        jumpSelect.value = "0";
+        return;
+      }
+
+      const b = BAITHAKS_DATA.find(item => item.id === currentPage) || BAITHAKS_DATA[0];
+      cardDisplay.innerHTML = renderBaithakCard(b, false);
+      pageIndicator.textContent = `${String(b.id).padStart(2, "0")} / 84`;
+      regionIndicator.textContent = langMode === "EN" ? b.regionEn : b.regionGu;
+      jumpSelect.value = String(b.id);
+
+      const idxInFilter = filteredList.findIndex(item => item.id === b.id);
+      btnPrev.disabled = false;
+      btnNext.disabled = idxInFilter !== -1 && idxInFilter === filteredList.length - 1;
+    }
+
+    window.goToPage = function (pageId, direction = null) {
+      currentPage = Math.max(0, Math.min(84, Number(pageId)));
+      renderCurrentView(direction);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    window.selectFromModal = function (id) {
+      document.getElementById("index-modal").classList.add("hidden");
+      goToPage(id, "next");
+    };
+
+    function nextPage() {
+      if (currentPage === 0) {
+        if (filteredList.length > 0) goToPage(filteredList[0].id, "next");
+        return;
+      }
+      const idx = filteredList.findIndex(item => item.id === currentPage);
+      if (idx !== -1 && idx + 1 < filteredList.length) {
+        goToPage(filteredList[idx + 1].id, "next");
+      } else if (idx === -1 && currentPage < 84) {
+        goToPage(currentPage + 1, "next");
+      }
+    }
+
+    function prevPage() {
+      if (currentPage === 0) return;
+      const idx = filteredList.findIndex(item => item.id === currentPage);
+      if (idx > 0) {
+        goToPage(filteredList[idx - 1].id, "prev");
+      } else {
+        goToPage(0, "prev");
+      }
+    }
+
+    function initApp() {
+      try {
+        const jumpSelect = document.getElementById("jump-select");
+        jumpSelect.innerHTML = `<option value="0">📖 Book Cover / મુખપૃષ્ઠ</option>`;
+        BAITHAKS_DATA.forEach(b => {
+          const opt = document.createElement("option");
+          opt.value = String(b.id);
+          opt.textContent = `#${String(b.id).padStart(2, "0")} — ${b.nameGu} (${b.nameEn.split("—")[0].trim()})`;
+          jumpSelect.appendChild(opt);
+        });
+
+        const indexGrid = document.getElementById("index-grid");
+        indexGrid.innerHTML = BAITHAKS_DATA.map(b => `
+          <button type="button" onclick="selectFromModal(${b.id})"
+            class="text-left p-2.5 rounded-xl bg-white hover:bg-amber-100 border border-amber-300 transition flex items-start gap-2.5 shadow-sm cursor-pointer">
+            <span class="px-2 py-0.5 rounded-md bg-[#6B1018] text-amber-200 font-display font-bold text-xs flex-shrink-0">
+              #${String(b.id).padStart(2, "0")}
+            </span>
+            <div class="min-w-0">
+              <p class="font-guj-serif font-bold text-xs text-[#6B1018] truncate">${b.nameGu}</p>
+              <p class="font-semibold text-[11px] text-stone-800 truncate">${b.nameEn}</p>
+              <p class="text-[10px] text-stone-600 truncate font-guj">${b.locGu}</p>
+            </div>
+          </button>
+        `).join("");
+
+        // Language Buttons
+        document.querySelectorAll(".lang-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            document.querySelectorAll(".lang-btn").forEach(b => {
+              b.className = "lang-btn px-2.5 py-1.5 rounded-lg text-xs font-bold text-amber-200 hover:text-white font-guj transition cursor-pointer";
+            });
+            btn.className = "lang-btn px-2.5 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-red-950 shadow font-guj transition cursor-pointer";
+            langMode = btn.dataset.lang;
+            renderCurrentView();
+            const label = langMode === "BOTH" ? "EN + ગુજરાતી" : (langMode === "GU" ? "ગુજરાતી" : "English");
+            showToast(`Language: ${label}`);
+          });
+        });
+
+        // Region Buttons
+        document.querySelectorAll(".region-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            document.querySelectorAll(".region-btn").forEach(b => {
+              b.className = "region-btn px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold bg-red-950/90 text-amber-200 border border-amber-500/35 hover:bg-red-900 cursor-pointer";
+            });
+            btn.className = "region-btn px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-bold bg-amber-500 text-red-950 shadow cursor-pointer";
+
+            activeRegion = btn.dataset.region;
+            filteredList = activeRegion === "ALL"
+              ? [...BAITHAKS_DATA]
+              : BAITHAKS_DATA.filter(b => b.region === activeRegion);
+
+            if (filteredList.length > 0) {
+              goToPage(filteredList[0].id, "next");
+              showToast(`Region: ${btn.textContent.trim()}`);
+            }
+          });
+        });
+
+        // Dropdown & Search
+        jumpSelect.addEventListener("change", (e) => goToPage(Number(e.target.value), "next"));
+
+        const searchInput = document.getElementById("search-input");
+        searchInput.addEventListener("input", (e) => {
+          const q = e.target.value.trim().toLowerCase();
+          if (!q) return;
+          const numMatch = parseInt(q.replace("#", ""), 10);
+          if (!isNaN(numMatch) && numMatch >= 1 && numMatch <= 84) {
+            goToPage(numMatch);
+            return;
+          }
+          const found = BAITHAKS_DATA.find(b =>
+            b.nameEn.toLowerCase().includes(q) ||
+            b.nameGu.includes(q) ||
+            b.locEn.toLowerCase().includes(q) ||
+            b.locGu.includes(q)
+          );
+          if (found) goToPage(found.id);
+        });
+
+        // Navigation Buttons
+        document.getElementById("btn-next").addEventListener("click", nextPage);
+        document.getElementById("btn-prev").addEventListener("click", prevPage);
+        document.getElementById("btn-cover").addEventListener("click", () => goToPage(0, "prev"));
+
+        // Modals
+        const indexModal = document.getElementById("index-modal");
+        document.getElementById("btn-index-modal").addEventListener("click", () => indexModal.classList.remove("hidden"));
+        document.getElementById("btn-close-modal").addEventListener("click", () => indexModal.classList.add("hidden"));
+
+        const mapModal = document.getElementById("map-modal");
+        document.getElementById("btn-close-map-modal").addEventListener("click", () => {
+          mapModal.classList.add("hidden");
+          document.getElementById("map-modal-iframe").src = "";
+        });
+        document.getElementById("btn-zoom-in").addEventListener("click", () => {
+          modalZoomLevel = Math.min(20, modalZoomLevel + 2);
+          updateModalMapFrame();
+        });
+        document.getElementById("btn-zoom-out").addEventListener("click", () => {
+          modalZoomLevel = Math.max(5, modalZoomLevel - 2);
+          updateModalMapFrame();
+        });
+        document.getElementById("btn-copy-coords").addEventListener("click", () => {
+          if (!activeMapBaithak) return;
+          const coordStr = `${activeMapBaithak.lat}, ${activeMapBaithak.lng}`;
+          const ta = document.createElement("textarea");
+          ta.value = coordStr;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          showToast(`Copied GPS: ${coordStr}`);
+        });
+
+        // Photo Upload
+        document.getElementById("custom-photo-input").addEventListener("change", (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file || !pendingUploadId) return;
+          const reader = new FileReader();
+          reader.onload = function (ev) {
+            customPhotos[pendingUploadId] = ev.target.result;
+            try {
+              localStorage.setItem("pushti_84_custom_photos", JSON.stringify(customPhotos));
+            } catch (err) {}
+            renderCurrentView();
+            showToast(`Photo updated for Baithak #${String(pendingUploadId).padStart(2, "0")}!`);
+          };
+          reader.readAsDataURL(file);
+        });
+
+        // Print / Save PDF
+        document.getElementById("btn-print-pdf").addEventListener("click", () => {
+          const printContainer = document.getElementById("print-all-container");
+          printContainer.innerHTML = BAITHAKS_DATA.map(b => `
+            <section class="print-page-card">
+              ${renderBaithakCard(b, true)}
+            </section>
+          `).join("");
+          showToast("Preparing all 84 pocket flip-book pages for PDF...");
+          setTimeout(() => window.print(), 350);
+        });
+
+        // Keyboard & Swipe
+        document.addEventListener("keydown", (e) => {
+          if (document.activeElement === searchInput) return;
+          if (e.key === "ArrowRight") nextPage();
+          if (e.key === "ArrowLeft") prevPage();
+        });
+
+        let touchStartX = 0;
+        const flipStage = document.getElementById("flip-stage");
+        flipStage.addEventListener("touchstart", (e) => {
+          touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+        flipStage.addEventListener("touchend", (e) => {
+          const deltaX = e.changedTouches[0].screenX - touchStartX;
+          if (Math.abs(deltaX) > 45) {
+            if (deltaX < 0) nextPage();
+            else prevPage();
+          }
+        }, { passive: true });
+
+        // Render initial Baithak #01 card immediately
+        renderCurrentView();
+      } catch (err) {
+        const banner = document.getElementById("error-banner");
+        if (banner) {
+          banner.classList.remove("hidden");
+          banner.textContent = "Initialization error: " + err.message;
+        }
+      }
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
