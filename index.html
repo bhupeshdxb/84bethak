@@ -43,7 +43,10 @@
       font-family: 'Cinzel Decorative', 'Cinzel', 'Noto Serif Gujarati', serif;
     }
 
-    .font-hindi {\n      font-family: 'Noto Sans Devanagari', sans-serif;\n    }\n    .font-guj {
+    .font-hindi {
+      font-family: 'Noto Sans Devanagari', sans-serif;
+    }
+    .font-guj {
       font-family: 'Noto Sans Gujarati', sans-serif;
     }
 
@@ -801,7 +804,7 @@
      * Traditional Pushtimarg Sequence (#01 to #84) with Verified GPS Coordinates
      * =========================================================================
      */
-    // Original Hindi incident descriptions transcribed from the user's 84 Baithak booklet (pages 1–10).
+    // Original Vraj Bhasha descriptions transcribed from the user's 84 Baithak booklet (pages 1–10); preserve source wording.
     // Keep these source descriptions separate from the bilingual explanatory summaries.
     const INCIDENT_HI = {
       1: "यहाँ पर श्रावण शुक्ल 11 की अर्ध रात्रि में प्रभुजी को दैवी जीवों के उद्धारार्थ ब्रह्म सम्बन्ध की आज्ञा की है। “ब्रह्म सम्बन्ध करणात् सर्वेषां देह जीवयोः।” श्री महाप्रभुजी ने श्रीजी को पवित्रा धरा कर मिश्री भोग धराया है, श्री की आज्ञानुसार सर्व प्रथम ब्रह्म सम्बन्ध प.भ. दामोदरदासजी हरसानी को हुआ है। श्री यमुना तट पर छोंकर वृक्ष के नीचे प्रभु श्रीवल्लभ विराजित हैं।",
@@ -2079,8 +2082,8 @@
               ` : ""}
             </div>
             ${INCIDENT_HI[b.id] ? `
-              <section class="mt-2 rounded-xl border border-amber-300/80 bg-[#FFF9E9] px-3 py-2.5 text-right" lang="hi" dir="auto">
-                <h4 class="mb-1 text-[11px] font-bold text-[#6B1018] text-left">मूल घटना-विवरण</h4>
+              <section class="mt-2 rounded-xl border border-amber-300/80 bg-[#FFF9E9] px-3 py-2.5 text-left" lang="hi" dir="ltr">
+                <h4 class="mb-1 text-[11px] font-bold text-[#6B1018] text-left">मूल लीला-वर्णन</h4>
                 <p class="font-hindi text-[13px] leading-7 text-stone-800">${INCIDENT_HI[b.id]}</p>
               </section>
             ` : ""}
