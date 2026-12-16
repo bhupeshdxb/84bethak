@@ -1,9 +1,10 @@
-const CACHE_VERSION = "84-baithak-v4";
+const CACHE_VERSION = "84-baithak-v5";
 const APP_SHELL = [
   "/",
   "/index.html",
   "/manifest.webmanifest",
-  "/icons/84-baithak.svg"
+  "/icons/84-baithak.svg",
+  "/icons/apple-touch-icon.png"
 ];
 const EXTERNAL_ASSET_HOSTS = new Set([
   "cdn.tailwindcss.com",
