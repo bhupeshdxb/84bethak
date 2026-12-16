@@ -1935,7 +1935,9 @@
       const numStr = String(b.id).padStart(2, "0");
       const isPragat = b.status === "Pragat";
       const hasCustom = Boolean(customPhotos[b.id]);
-      const activeImgSrc = hasCustom ? customPhotos[b.id] : b.photoUrl;
+      const hasIncidentIllustration = b.id >= 1 && b.id <= 10;
+      const incidentIllustrationSrc = hasIncidentIllustration ? `images/incidents/${b.id}.webp` : null;
+      const activeImgSrc = hasCustom ? customPhotos[b.id] : (incidentIllustrationSrc || b.photoUrl);
 
       const badgeClass = isPragat
         ? "bg-emerald-100 text-emerald-950 border-emerald-500"
@@ -1951,6 +1953,8 @@
       if (hasCustom) {
         photoBadgeText = langMode === "GU" ? "📸 આપનો યાત્રા ફોટો" : "📸 Your Yatra Photo";
         photoBadgeColor = "bg-emerald-800/95 text-amber-100 border-emerald-300/60";
+      } else if (!hasCustom && hasIncidentIllustration) {
+        photoBadgeText = langMode === "GU" ? "🎨 લીલા-ચિત્ર" : (langMode === "EN" ? "🎨 Incident Illustration" : "🎨 Incident Illustration / લીલા-ચિત્ર");
       } else if (b.photoType === "SITE") {
         photoBadgeText = langMode === "GU" ? "📷 પ્રત્યક્ષ સ્થળ ફોટો" : (langMode === "EN" ? "📷 Actual Site Photo" : "📷 Actual Site / પ્રત્યક્ષ સ્થળ");
       } else if (b.photoType === "TIRTHA") {
