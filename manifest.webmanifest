@@ -1,0 +1,22 @@
+{
+  "id": "/",
+  "name": "84 Baithaks of Shri Mahaprabhu Vallabhacharya",
+  "short_name": "84 Baithak",
+  "description": "Explore the 84 Baithaks in Gujarati and English.",
+  "lang": "gu",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#43080E",
+  "theme_color": "#6B1018",
+  "categories": ["education", "books", "lifestyle"],
+  "icons": [
+    {
+      "src": "/icons/84-baithak.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
