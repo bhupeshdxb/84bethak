@@ -449,6 +449,48 @@
       }
     }
 
+  
+
+    /* Discreet portfolio attribution */
+    .initiative-footer {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 0.9rem 1rem 1.1rem;
+      margin-top: auto;
+      border-top: 1px solid rgba(213, 173, 88, 0.32);
+      background: rgba(255, 254, 250, 0.58);
+    }
+
+    .initiative-footer a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.42rem;
+      color: #756B62;
+      font-family: Georgia, "Noto Serif", serif;
+      font-size: 11px;
+      line-height: 1.4;
+      letter-spacing: 0.015em;
+      text-decoration: none;
+      transition: color 160ms ease, opacity 160ms ease;
+    }
+
+    .initiative-footer a:hover {
+      color: #741B2B;
+    }
+
+    .initiative-footer svg {
+      width: 25px;
+      height: 17px;
+      flex: 0 0 auto;
+    }
+
+    @media print {
+      .initiative-footer { display: none !important; }
+    }
+
   </style>
 </head>
 <body class="bg-pushti-pattern selection:bg-amber-200 selection:text-red-950">
@@ -683,6 +725,24 @@
         </div>
       </div>
     </div>
+
+    <footer class="initiative-footer no-print" aria-label="Portfolio attribution">
+      <a href="https://bhupeshm.portfolio.vercel.app/" target="_blank" rel="noopener noreferrer"
+        aria-label="An Initiative by Bhupesh Mehta — visit portfolio">
+        <svg viewBox="0 0 120 80" role="img" aria-hidden="true">
+          <g fill="none" stroke="#741B2B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 58 L10 31 Q30 24 58 38 L58 66 Q31 51 10 58Z"/>
+            <path d="M110 58 L110 31 Q90 24 62 38 L62 66 Q89 51 110 58Z"/>
+            <path d="M58 38 L58 66"/>
+            <path d="M18 36 Q34 34 51 43"/>
+            <path d="M102 36 Q86 34 69 43"/>
+          </g>
+          <path d="M62 57 C67 42 73 29 84 17 C91 9 101 5 111 4 C108 15 103 26 95 34 C85 44 74 51 62 57Z" fill="#c4943f"/>
+          <path d="M63 55 C74 43 85 31 98 17" fill="none" stroke="#741B2B" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span>An Initiative by Bhupesh Mehta</span>
+      </a>
+    </footer>
   </div>
 
   <!-- ===================================================================
