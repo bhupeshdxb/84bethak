@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <meta name="theme-color" content="#6B1018" />
+  <meta name="theme-color" content="#F7F6F0" />
   <meta name="description" content="Explore the 84 Baithaks of Shri Mahaprabhu Vallabhacharya in Gujarati and English." />
   <link rel="manifest" href="/manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="/icons/84-baithak.svg" />
@@ -175,6 +175,280 @@
         break-after: auto;
       }
     }
+  
+
+    /* Warm Ivory theme — approved visual direction */
+    :root {
+      --theme-bg: #F7F6F0;
+      --theme-surface: #FFFEFA;
+      --theme-surface-soft: #F2EEE5;
+      --theme-maroon: #741B2B;
+      --theme-maroon-dark: #4B101B;
+      --theme-gold: #D5AD58;
+      --theme-gold-soft: #E9D8B5;
+      --theme-teal: #165B6D;
+      --theme-text: #332A25;
+      --theme-muted: #756B62;
+    }
+
+    body {
+      background: radial-gradient(ellipse at 50% 0%, #FFFEFB 0%, var(--theme-bg) 72%, #F0ECE3 100%) !important;
+      color: var(--theme-text) !important;
+    }
+
+    .bg-pushti-pattern {
+      background-image:
+        radial-gradient(rgba(213, 173, 88, 0.075) 0.8px, transparent 0.8px),
+        radial-gradient(rgba(22, 91, 109, 0.035) 0.8px, transparent 0.8px) !important;
+      background-size: 32px 32px !important;
+      background-position: 0 0, 16px 16px !important;
+    }
+
+    #interactive-app > header {
+      background: #FBFAF6 !important;
+      border-color: var(--theme-gold-soft) !important;
+      box-shadow: 0 3px 14px rgba(72, 50, 25, 0.07) !important;
+    }
+
+    #interactive-app > header > div:first-child {
+      background: #FBFAF6 !important;
+    }
+
+    #interactive-app > header p.text-amber-300 {
+      color: var(--theme-maroon) !important;
+    }
+
+    #interactive-app > header h1 {
+      color: var(--theme-maroon-dark) !important;
+    }
+
+    #interactive-app > header h1 span {
+      color: var(--theme-maroon) !important;
+    }
+
+    #interactive-app > header .inline-flex[role="group"] {
+      background: #F0ECE3 !important;
+      border-color: var(--theme-gold-soft) !important;
+      box-shadow: none !important;
+    }
+
+    #interactive-app > header .lang-btn {
+      color: var(--theme-maroon) !important;
+    }
+
+    #interactive-app > header .lang-btn.bg-amber-500 {
+      background: #F3C65E !important;
+      color: #3C2414 !important;
+      box-shadow: 0 1px 3px rgba(70, 42, 16, 0.12) !important;
+    }
+
+    #interactive-app > header #btn-cover {
+      background: #F5EFE2 !important;
+      color: var(--theme-maroon) !important;
+      border-color: var(--theme-gold-soft) !important;
+    }
+
+    #interactive-app > header #btn-index-modal {
+      background: var(--theme-teal) !important;
+      color: #FFFFFF !important;
+      border-color: #B6D0D2 !important;
+    }
+
+    #interactive-app > header #btn-print-pdf {
+      background: #F3C65E !important;
+      color: #3C2414 !important;
+      border-color: #E5B64C !important;
+    }
+
+    #interactive-app > header > div:nth-child(2) {
+      background: #F0ECE3 !important;
+      border-color: var(--theme-gold-soft) !important;
+    }
+
+    #region-filters .region-btn {
+      background: #FFFEFA !important;
+      color: var(--theme-maroon) !important;
+      border-color: #DDC99F !important;
+      box-shadow: none !important;
+    }
+
+    #region-filters .region-btn.bg-amber-500 {
+      background: var(--theme-maroon) !important;
+      color: #FFFFFF !important;
+      border-color: var(--theme-maroon) !important;
+      box-shadow: 0 2px 5px rgba(75, 16, 27, 0.14) !important;
+    }
+
+    #search-input, #jump-select {
+      background: #FFFEFA !important;
+      color: var(--theme-text) !important;
+      border-color: #D9C7A4 !important;
+    }
+
+    #search-input::placeholder {
+      color: #8A8076 !important;
+    }
+
+    #flip-stage + p {
+      color: var(--theme-muted) !important;
+    }
+
+    .baithak-card {
+      background: linear-gradient(180deg, #FFFEFA 0%, #F8F3E9 100%) !important;
+      border-color: var(--theme-gold) !important;
+      box-shadow:
+        0 14px 32px rgba(63, 43, 22, 0.13),
+        0 0 0 1px rgba(213, 173, 88, 0.24),
+        inset 0 0 18px rgba(213, 173, 88, 0.08) !important;
+    }
+
+    .baithak-card::before {
+      width: 7px !important;
+      background: linear-gradient(90deg, rgba(116, 27, 43, 0.10), rgba(213, 173, 88, 0.08), transparent) !important;
+    }
+
+    .paper-stack-shadow {
+      box-shadow: 0 14px 32px rgba(63, 43, 22, 0.13) !important;
+    }
+
+    #card-display [class*="bg-gradient-to-r"][class*="from-[#6B1018]"] {
+      background: linear-gradient(90deg, #741B2B, #9B3440) !important;
+    }
+
+    #card-display [class*="bg-[#FFF4D9]"] {
+      background: #F7F0E3 !important;
+      border-color: #E5D3AD !important;
+    }
+
+    #card-display [class*="border-amber-400"] {
+      border-color: #E4CF9F !important;
+    }
+
+    #card-display [class*="text-[#6B1018]"] {
+      color: var(--theme-maroon) !important;
+    }
+
+    #card-display [class*="text-[#165B6D]"] {
+      color: var(--theme-teal) !important;
+    }
+
+    #card-display [class*="bg-[#165B6D]"] {
+      background: var(--theme-teal) !important;
+    }
+
+    #card-display [class*="bg-amber-50"] {
+      background: #FBF7EE !important;
+    }
+
+    #card-display [class*="bg-white/95"] {
+      background: #FFFEFA !important;
+    }
+
+    #card-display [class*="bg-orange-50"] {
+      background: #FBF2E8 !important;
+    }
+
+    #interactive-app > nav[aria-label="Flip-Book Navigation"] {
+      background: rgba(250, 248, 242, 0.97) !important;
+      border-color: #E4D3B0 !important;
+      box-shadow: 0 -4px 16px rgba(61, 43, 25, 0.08) !important;
+    }
+
+    #btn-prev {
+      background: linear-gradient(180deg, #842638, #641827) !important;
+      color: #FFFFFF !important;
+      border-color: #A85B62 !important;
+      box-shadow: 0 2px 6px rgba(75, 16, 27, 0.12) !important;
+    }
+
+    #btn-next {
+      background: linear-gradient(180deg, #F5CD72, #E8B64D) !important;
+      color: #402A16 !important;
+      border-color: #E4BD68 !important;
+      box-shadow: 0 2px 6px rgba(75, 55, 25, 0.10) !important;
+    }
+
+    #page-indicator {
+      background: #FFFEFA !important;
+      color: var(--theme-maroon) !important;
+      border-color: #DDC99F !important;
+    }
+
+    #region-indicator {
+      color: #78654C !important;
+    }
+
+    #toast-box {
+      background: #FFFEFA !important;
+      color: var(--theme-text) !important;
+      border-color: var(--theme-gold) !important;
+      box-shadow: 0 8px 24px rgba(45, 31, 18, 0.16) !important;
+    }
+
+    #index-modal > div,
+    #map-modal > div {
+      background: #FFFEFA !important;
+      border-color: var(--theme-gold) !important;
+    }
+
+    #index-modal > div > div:first-child,
+    #map-modal > div > div:first-child {
+      background: #F3EEE5 !important;
+      border-color: var(--theme-gold-soft) !important;
+    }
+
+    #index-modal h2,
+    #map-modal h3,
+    #map-modal-title-gu {
+      color: var(--theme-maroon) !important;
+    }
+
+    #index-modal p,
+    #map-modal-title-en {
+      color: #62574D !important;
+    }
+
+    #index-modal button.bg-red-950,
+    #map-modal button.bg-red-950 {
+      background: var(--theme-maroon) !important;
+      color: #FFFFFF !important;
+    }
+
+    #index-grid {
+      background: #F7F4ED !important;
+    }
+
+    #index-grid button {
+      background: #FFFEFA !important;
+      border-color: #E5D6B8 !important;
+    }
+
+    #index-grid button p.text-\[\#6B1018\] {
+      color: var(--theme-maroon) !important;
+    }
+
+    #index-grid button span.bg-\[\#6B1018\] {
+      background: var(--theme-maroon) !important;
+      color: #FFFFFF !important;
+    }
+
+    button:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 2px solid #B98A35 !important;
+      outline-offset: 2px !important;
+    }
+
+    @media (max-width: 640px) {
+      #interactive-app > header > div:first-child {
+        padding-top: 0.7rem !important;
+        padding-bottom: 0.7rem !important;
+      }
+
+      #interactive-app > nav[aria-label="Flip-Book Navigation"] {
+        padding-top: 0.55rem !important;
+        padding-bottom: 0.55rem !important;
+      }
+    }
+
   </style>
 </head>
 <body class="bg-pushti-pattern selection:bg-amber-200 selection:text-red-950">
