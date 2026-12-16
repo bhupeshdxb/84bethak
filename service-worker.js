@@ -1,4 +1,4 @@
-const CACHE_VERSION = "84-baithak-v3";
+const CACHE_VERSION = "84-baithak-v4";
 const APP_SHELL = [
   "/",
   "/index.html",
