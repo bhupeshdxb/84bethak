@@ -1,29 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>84 Baithak Pushtimarg Tilak</title>
   <defs>
-    <radialGradient id="bg" cx="50%" cy="45%" r="75%">
-      <stop offset="0" stop-color="#4b080f"/>
-      <stop offset="1" stop-color="#31050a"/>
-    </radialGradient>
-    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#ffe27a"/>
-      <stop offset="1" stop-color="#d99a22"/>
+    <linearGradient id="gold-ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffd64a"/>
+      <stop offset=".48" stop-color="#f7a900"/>
+      <stop offset="1" stop-color="#e87513"/>
+    </linearGradient>
+    <linearGradient id="tilak" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff2a3"/>
+      <stop offset="1" stop-color="#f6c84c"/>
     </linearGradient>
   </defs>
-  <rect width="512" height="512" rx="112" fill="#43080e"/>
-  <circle cx="256" cy="256" r="202" fill="url(#bg)" stroke="url(#gold)" stroke-width="13"/>
-  <circle cx="256" cy="256" r="184" fill="none" stroke="#9e6818" stroke-width="2" opacity=".55"/>
-  <!-- Vaishnav tilak mark from the supplied 84 Baithak logo -->
-  <path d="M205 153 L205 266 C205 329 232 365 256 365 C280 365 307 329 307 266 L307 153"
-        fill="none" stroke="#ffe9a0" stroke-width="25" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M256 116 L256 150" stroke="#f6c64d" stroke-width="17" stroke-linecap="round"/>
-  <circle cx="256" cy="257" r="25" fill="#b51f32" stroke="#f5c64f" stroke-width="8"/>
-  <g fill="#f4c54b">
-    <circle cx="150" cy="218" r="10"/>
-    <circle cx="362" cy="218" r="10"/>
-    <circle cx="153" cy="294" r="9"/>
-    <circle cx="359" cy="294" r="9"/>
-    <circle cx="181" cy="354" r="8"/>
-    <circle cx="331" cy="354" r="8"/>
+  <rect width="512" height="512" fill="#640e17"/>
+  <circle cx="256" cy="256" r="180" fill="#360006" stroke="url(#gold-ring)" stroke-width="13"/>
+  <circle cx="256" cy="256" r="171" fill="none" stroke="#a95b13" stroke-width="2" opacity=".75"/>
+  <g fill="#f7bd24">
+    <circle cx="256" cy="112" r="7"/><circle cx="194" cy="127" r="6"/><circle cx="318" cy="127" r="6"/>
+    <circle cx="154" cy="176" r="6"/><circle cx="358" cy="176" r="6"/><circle cx="135" cy="244" r="6"/>
+    <circle cx="377" cy="244" r="6"/><circle cx="154" cy="315" r="6"/><circle cx="358" cy="315" r="6"/>
+    <circle cx="194" cy="366" r="6"/><circle cx="318" cy="366" r="6"/>
+    <circle cx="256" cy="399" r="6"/>
   </g>
-  <path d="M256 393 L245 414 L267 414 Z" fill="#b51f32"/>
+  <g fill="none" stroke="url(#tilak)" stroke-width="17" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M211 153 C211 217 220 281 256 313 C292 281 301 217 301 153"/>
+    <path d="M256 169 L256 265"/>
+  </g>
+  <path d="M256 335 C235 315 204 292 204 264 C204 243 220 228 239 235 C247 238 252 247 256 256 C260 247 265 238 273 235 C292 228 308 243 308 264 C308 292 277 315 256 335Z" fill="#e99a16"/>
+  <path d="M256 320 C237 299 226 281 226 264" fill="none" stroke="#ffd65a" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+  <circle cx="256" cy="351" r="10" fill="#ed4d4c" stroke="#f7c642" stroke-width="4"/>
+  <circle cx="256" cy="399" r="9" fill="#ed4d4c" stroke="#f7c642" stroke-width="3"/>
 </svg>
