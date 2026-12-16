@@ -501,6 +501,166 @@
       .initiative-footer { display: none !important; }
     }
 
+
+    /* Optional Liquid Glass appearance. Classic remains the unchanged default. */
+    .appearance-switch {
+      background: #F0ECE3;
+      border: 1px solid var(--theme-gold-soft);
+      box-shadow: inset 0 1px 2px rgba(40, 25, 12, 0.08);
+    }
+    .appearance-btn { color: #5C4A3C; background: transparent; }
+    .appearance-btn[aria-pressed="true"] { background: #741B2B; color: #FFFFFF; box-shadow: 0 1px 4px rgba(40, 20, 10, 0.18); }
+
+    body[data-appearance="glass"] {
+      background:
+        radial-gradient(ellipse at 18% 8%, rgba(81, 139, 105, .38), transparent 34%),
+        radial-gradient(ellipse at 88% 78%, rgba(177, 135, 53, .22), transparent 32%),
+        linear-gradient(145deg, #06271F 0%, #073B2D 48%, #031C17 100%) !important;
+      color: #F8F2DF !important;
+    }
+    body[data-appearance="glass"] .bg-pushti-pattern {
+      background-image:
+        radial-gradient(rgba(220, 190, 112, .11) .8px, transparent .8px),
+        radial-gradient(rgba(160, 207, 177, .07) .8px, transparent .8px) !important;
+      background-size: 34px 34px !important;
+    }
+    body[data-appearance="glass"] #interactive-app > header,
+    body[data-appearance="glass"] #interactive-app > header > div:first-child,
+    body[data-appearance="glass"] #interactive-app > header > div:nth-child(2) {
+      background: rgba(8, 48, 37, .62) !important;
+      border-color: rgba(222, 211, 174, .34) !important;
+      box-shadow: 0 12px 34px rgba(0, 0, 0, .20), inset 0 1px 0 rgba(255,255,255,.16) !important;
+      -webkit-backdrop-filter: blur(22px) saturate(145%);
+      backdrop-filter: blur(22px) saturate(145%);
+    }
+    body[data-appearance="glass"] #interactive-app > header h1,
+    body[data-appearance="glass"] #interactive-app > header p,
+    body[data-appearance="glass"] #interactive-app > header h1 span { color: #F8EBC7 !important; }
+    body[data-appearance="glass"] #interactive-app > header .inline-flex[role="group"],
+    body[data-appearance="glass"] .appearance-switch,
+    body[data-appearance="glass"] #region-filters .region-btn,
+    body[data-appearance="glass"] #search-input,
+    body[data-appearance="glass"] #jump-select {
+      background: rgba(236, 245, 235, .13) !important;
+      color: #FFF8E7 !important;
+      border: 1px solid rgba(226, 231, 204, .38) !important;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 5px 18px rgba(0,0,0,.12) !important;
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      backdrop-filter: blur(18px) saturate(140%);
+    }
+    body[data-appearance="glass"] .appearance-btn { color: #F8EBC7 !important; }
+    body[data-appearance="glass"] .appearance-btn[aria-pressed="true"],
+    body[data-appearance="glass"] #region-filters .region-btn.bg-amber-500 {
+      background: rgba(221, 177, 82, .92) !important;
+      color: #263126 !important;
+      border-color: rgba(255, 232, 174, .75) !important;
+    }
+    body[data-appearance="glass"] #interactive-app > header .lang-btn { color: #F8EBC7 !important; }
+    body[data-appearance="glass"] #interactive-app > header .lang-btn.bg-amber-500 {
+      background: rgba(221, 177, 82, .92) !important;
+      color: #263126 !important;
+    }
+    body[data-appearance="glass"] #interactive-app > header #btn-cover,
+    body[data-appearance="glass"] #interactive-app > header #btn-index-modal,
+    body[data-appearance="glass"] #interactive-app > header #btn-print-pdf {
+      background: rgba(239, 245, 231, .14) !important;
+      color: #FFF4D7 !important;
+      border-color: rgba(226, 231, 204, .4) !important;
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+    }
+    body[data-appearance="glass"] #flip-stage + p { color: rgba(250, 242, 218, .82) !important; }
+    body[data-appearance="glass"] .baithak-card,
+    body[data-appearance="glass"] #card-display {
+      background: rgba(13, 67, 49, .62) !important;
+      color: #FFF5DC !important;
+      border: 1px solid rgba(226, 221, 184, .52) !important;
+      box-shadow: 0 22px 52px rgba(0,0,0,.34), inset 0 1px 0 rgba(255,255,255,.22) !important;
+      -webkit-backdrop-filter: blur(24px) saturate(145%);
+      backdrop-filter: blur(24px) saturate(145%);
+    }
+    body[data-appearance="glass"] .baithak-card::before { opacity: .18 !important; }
+    body[data-appearance="glass"] #card-display [class*="bg-gradient-to-r"],
+    body[data-appearance="glass"] #card-display [class*="bg-gradient-to-b"] {
+      background: linear-gradient(135deg, rgba(8, 50, 37, .88), rgba(20, 82, 58, .72)) !important;
+      color: #FFF2D2 !important;
+    }
+    body[data-appearance="glass"] #card-display [class*="bg-white"],
+    body[data-appearance="glass"] #card-display [class*="bg-amber-50"],
+    body[data-appearance="glass"] #card-display [class*="bg-orange-50"],
+    body[data-appearance="glass"] #card-display [class*="bg-[#FFF4D9]"] {
+      background: rgba(255, 248, 226, .90) !important;
+      color: #3B2A1B !important;
+      border-color: rgba(229, 205, 150, .72) !important;
+    }
+    body[data-appearance="glass"] #card-display [class*="text-[#6B1018]"],
+    body[data-appearance="glass"] #card-display [class*="text-[#741B2B]"] {
+      color: #A34B16 !important;
+    }
+    body[data-appearance="glass"] #card-display [class*="text-stone"],
+    body[data-appearance="glass"] #card-display [class*="text-gray"],
+    body[data-appearance="glass"] #card-display [class*="text-[#332A25]"] {
+      color: #44372B !important;
+    }
+    body[data-appearance="glass"] #interactive-app > nav[aria-label="Flip-Book Navigation"] {
+      background: rgba(4, 37, 29, .78) !important;
+      border-color: rgba(226, 221, 184, .42) !important;
+      box-shadow: 0 -10px 30px rgba(0,0,0,.24) !important;
+      -webkit-backdrop-filter: blur(24px) saturate(150%);
+      backdrop-filter: blur(24px) saturate(150%);
+    }
+    body[data-appearance="glass"] #btn-prev,
+    body[data-appearance="glass"] #btn-next,
+    body[data-appearance="glass"] #page-indicator {
+      background: rgba(232, 239, 222, .14) !important;
+      color: #FFF1CD !important;
+      border-color: rgba(226, 221, 184, .45) !important;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.16) !important;
+    }
+    body[data-appearance="glass"] #toast-box,
+    body[data-appearance="glass"] #index-modal > div,
+    body[data-appearance="glass"] #map-modal > div {
+      background: rgba(7, 48, 36, .94) !important;
+      color: #FFF3D6 !important;
+      border-color: rgba(226, 221, 184, .5) !important;
+      -webkit-backdrop-filter: blur(22px);
+      backdrop-filter: blur(22px);
+    }
+    body[data-appearance="glass"] #index-modal > div > div:first-child,
+    body[data-appearance="glass"] #map-modal > div > div:first-child {
+      background: rgba(18, 77, 55, .94) !important;
+      border-color: rgba(226, 221, 184, .4) !important;
+    }
+    body[data-appearance="glass"] #index-modal h2,
+    body[data-appearance="glass"] #map-modal h3,
+    body[data-appearance="glass"] #map-modal-title-gu { color: #F5DFA8 !important; }
+    body[data-appearance="glass"] #index-grid { background: rgba(5, 37, 29, .72) !important; }
+    body[data-appearance="glass"] #index-grid button {
+      background: rgba(238, 242, 222, .12) !important;
+      color: #FFF3D6 !important;
+      border-color: rgba(226, 221, 184, .35) !important;
+    }
+    body[data-appearance="glass"] .initiative-footer {
+      background: rgba(4, 37, 29, .52) !important;
+      border-color: rgba(226, 221, 184, .24) !important;
+    }
+    body[data-appearance="glass"] .initiative-footer a { color: #E7DFC7 !important; }
+    body[data-appearance="glass"] button:focus-visible,
+    body[data-appearance="glass"] input:focus-visible,
+    body[data-appearance="glass"] select:focus-visible {
+      outline-color: #E7C36E !important;
+    }
+    @media (prefers-reduced-transparency: reduce) {
+      body[data-appearance="glass"] #interactive-app > header,
+      body[data-appearance="glass"] #interactive-app > nav[aria-label="Flip-Book Navigation"],
+      body[data-appearance="glass"] .baithak-card,
+      body[data-appearance="glass"] #card-display {
+        -webkit-backdrop-filter: none !important;
+        backdrop-filter: none !important;
+        background-color: rgba(7, 48, 36, .96) !important;
+      }
+    }
+
   </style>
 </head>
 <body class="bg-pushti-pattern selection:bg-amber-200 selection:text-red-950">
@@ -566,6 +726,11 @@
             <button type="button" data-lang="EN" class="lang-btn px-2.5 py-1.5 rounded-lg text-xs font-bold text-amber-200 hover:text-white transition cursor-pointer">
               English
             </button>
+          </div>
+
+          <div class="appearance-switch inline-flex items-center rounded-xl p-1 gap-1" role="group" aria-label="Appearance">
+            <button type="button" data-appearance-choice="classic" class="appearance-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition" aria-pressed="true">Classic</button>
+            <button type="button" data-appearance-choice="glass" class="appearance-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition" aria-pressed="false">Glass</button>
           </div>
 
           <button id="btn-cover" type="button"
@@ -2453,6 +2618,32 @@
         });
       });
     }
+  </script>
+
+  <script>
+    // Appearance preference is independent of language, page position and saved photos.
+    (function () {
+      const key = "pushti_84_appearance";
+      const buttons = Array.from(document.querySelectorAll("[data-appearance-choice]"));
+      function applyAppearance(value) {
+        const appearance = value === "glass" ? "glass" : "classic";
+        document.body.dataset.appearance = appearance;
+        buttons.forEach((button) => {
+          const selected = button.dataset.appearanceChoice === appearance;
+          button.setAttribute("aria-pressed", selected ? "true" : "false");
+        });
+      }
+      let saved = "classic";
+      try { saved = localStorage.getItem(key) || "classic"; } catch (error) {}
+      applyAppearance(saved);
+      buttons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const next = button.dataset.appearanceChoice === "glass" ? "glass" : "classic";
+          applyAppearance(next);
+          try { localStorage.setItem(key, next); } catch (error) {}
+        });
+      });
+    })();
   </script>
 </body>
 </html>
