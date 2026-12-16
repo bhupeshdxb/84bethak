@@ -10,13 +10,17 @@
   "orientation": "portrait",
   "background_color": "#640e17",
   "theme_color": "#640e17",
-  "categories": ["education", "books", "lifestyle"],
+  "categories": [
+    "education",
+    "books",
+    "lifestyle"
+  ],
   "icons": [
     {
-      "src": "/icons/84-baithak.svg",
-      "sizes": "512x512",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "src": "/icons/apple-touch-icon.png?v=1",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }
