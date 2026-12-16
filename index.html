@@ -10,6 +10,7 @@
   <link rel="icon" type="image/png" sizes="180x180" href="/icons/apple-touch-icon.png?v=1" />
   <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png?v=1" />
   <title>84 Baithaks of Mahaprabhu Shri Vallabhacharya — Bilingual Flip-Book</title>
+  <script src="data/incident-descriptions-11-22.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -2085,10 +2086,10 @@
                 </button>
               ` : ""}
             </div>
-            ${INCIDENT_HI[b.id] ? `
+            ${(INCIDENT_HI[b.id] || (window.INCIDENT_HI_EXTRA && window.INCIDENT_HI_EXTRA[b.id])) ? `
               <section class="mt-2 rounded-xl border border-amber-300/80 bg-[#FFF9E9] px-3 py-2.5 text-left" lang="hi" dir="ltr">
                 <h4 class="mb-1 text-[11px] font-bold text-[#6B1018] text-left">मूल लीला-वर्णन</h4>
-                <p class="font-hindi text-[13px] leading-7 text-stone-800">${INCIDENT_HI[b.id]}</p>
+                <p class="font-hindi text-[13px] leading-7 text-stone-800">${INCIDENT_HI[b.id] || window.INCIDENT_HI_EXTRA[b.id]}</p>
               </section>
             ` : ""}
           </div>
