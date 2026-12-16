@@ -3,6 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#6B1018" />
+  <meta name="description" content="Explore the 84 Baithaks of Shri Mahaprabhu Vallabhacharya in Gujarati and English." />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="/icons/84-baithak.svg" />
+  <link rel="apple-touch-icon" href="/icons/84-baithak.svg" />
   <title>84 Baithaks of Mahaprabhu Shri Vallabhacharya — Bilingual Flip-Book</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -2067,6 +2072,17 @@
       document.addEventListener("DOMContentLoaded", initApp);
     } else {
       initApp();
+    }
+  </script>
+
+  <script>
+    // Register the service worker only on secure origins (HTTPS or localhost).
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("/service-worker.js").catch((error) => {
+          console.warn("84 Baithak offline support could not be registered:", error);
+        });
+      });
     }
   </script>
 </body>
