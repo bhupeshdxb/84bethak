@@ -1935,7 +1935,7 @@
       const numStr = String(b.id).padStart(2, "0");
       const isPragat = b.status === "Pragat";
       const hasCustom = Boolean(customPhotos[b.id]);
-      const hasIncidentIllustration = b.id >= 1 && b.id <= 10;
+      const hasIncidentIllustration = b.id >= 1 && b.id <= 84;
       const incidentIllustrationSrc = hasIncidentIllustration ? `images/incidents/${b.id}.webp` : null;
       const activeImgSrc = hasCustom ? customPhotos[b.id] : (incidentIllustrationSrc || b.photoUrl);
 
