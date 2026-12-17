@@ -461,6 +461,15 @@
         padding-top: 0.55rem !important;
         padding-bottom: 0.55rem !important;
       }
+
+      #page-indicator-wrap {
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+      }
+
+      #page-indicator.intro-page-indicator {
+        font-size: 11px !important;
+      }
     }
 
   
@@ -820,7 +829,7 @@
           <span>◀</span> Prev • પાછળ
         </button>
 
-        <div class="px-3 py-1.5 rounded-xl bg-[#43080E] border border-amber-500/45 text-center min-w-[112px] shadow-inner">
+        <div id="page-indicator-wrap" class="px-3 py-1.5 rounded-xl bg-[#43080E] border border-amber-500/45 text-center min-w-[112px] shadow-inner">
           <span id="page-indicator" class="font-display text-xs sm:text-sm font-bold text-amber-300 block leading-tight">01 / 84</span>
           <span id="region-indicator" class="text-[10px] text-amber-200/85 font-guj block truncate max-w-[110px]">વ્રજ મંડળ</span>
         </div>
@@ -2489,6 +2498,8 @@
       if (currentPage === -1) {
         cardDisplay.innerHTML = renderCoverCard();
         pageIndicator.textContent = "Cover • મુખપૃષ્ઠ";
+        pageIndicator.classList.remove("intro-page-indicator");
+        regionIndicator.classList.remove("hidden");
         regionIndicator.textContent = "૮૪ બેઠકજી";
         btnPrev.disabled = true;
         btnNext.disabled = false;
@@ -2498,7 +2509,9 @@
       if (currentPage === 0) {
         cardDisplay.innerHTML = renderIntroCard();
         pageIndicator.textContent = "Intro • દર્શન મહિમા";
-        regionIndicator.textContent = "દર્શન મહિમા";
+        pageIndicator.classList.add("intro-page-indicator");
+        regionIndicator.textContent = "";
+        regionIndicator.classList.add("hidden");
         btnPrev.disabled = false;
         btnNext.disabled = filteredList.length === 0;
         jumpSelect.value = "0";
@@ -2508,6 +2521,8 @@
       const b = BAITHAKS_DATA.find(item => item.id === currentPage) || BAITHAKS_DATA[0];
       cardDisplay.innerHTML = renderBaithakCard(b, false);
       pageIndicator.textContent = `${String(b.id).padStart(2, "0")} / 84`;
+      pageIndicator.classList.remove("intro-page-indicator");
+      regionIndicator.classList.remove("hidden");
       regionIndicator.textContent = langMode === "EN" ? b.regionEn : b.regionGu;
       jumpSelect.value = String(b.id);
 
