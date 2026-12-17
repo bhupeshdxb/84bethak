@@ -2711,9 +2711,12 @@
           if (!touch) return;
           const wasControlTap = touchStartedOnControl || isInteractiveTarget(e.target);
           touchStartedOnControl = false;
-          if (wasControlTap) return;
+          // Cover and Intro use their explicit navigation buttons only.
+          // Do not let incidental finger movement on the Intro card send users
+          // back to the Cover; swipe navigation is reserved for Baithak pages.
+          if (wasControlTap || currentPage <= 0) return;
           const deltaX = touch.screenX - touchStartX;
-          if (Math.abs(deltaX) > 45) {
+          if (Math.abs(deltaX) > 70) {
             if (deltaX < 0) nextPage();
             else prevPage();
           }
