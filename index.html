@@ -17,6 +17,8 @@
   <script src="data/incident-descriptions-71-84.js"></script>
   <script src="data/incident-descriptions-11-22.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Gujarati:wght@400;500;600;700&family=Noto+Serif+Gujarati:wght@600;700&display=swap" rel="stylesheet" />
@@ -2172,28 +2174,24 @@
 
       const coordsLabel = formatCoords(b.lat, b.lng);
       const miniMapEmbedUrl = `https://maps.google.com/maps?q=${b.lat},${b.lng}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
-      const miniMapBoxHTML = !isPrint ? `
+      const miniMapBoxHTML = isPrint ? `
+        <div class="rounded-xl border border-amber-400/90 bg-[#FFF4D9] px-3 py-2 text-left">
+          <p class="text-[10px] font-bold uppercase tracking-wide text-[#6B1018]">🗺️ MAP / LOCATION</p>
+          <p class="text-[11px] text-stone-900 mt-1">${coordsLabel}</p>
+          <p class="text-[10px] text-[#165B6D] mt-1">${b.locEn}</p>
+          <p class="text-[9px] text-stone-600 mt-1">Google Maps: https://maps.google.com/?q=${b.lat},${b.lng}</p>
+        </div>
+      ` : `
         <div class="baithak-map-box no-print-map rounded-xl overflow-hidden border border-amber-400/90 shadow-sm bg-stone-200">
           <div class="bg-[#FFF4D9] px-2.5 py-1.5 border-b border-amber-300/80 flex items-center justify-between gap-2">
-            <span class="text-[10px] font-bold text-[#6B1018] flex items-center gap-1 font-mono">
-              🗺️ ${coordsLabel}
-            </span>
-            <button type="button" onclick="openMapModal(${b.id})"
-              class="px-2 py-0.5 rounded-md bg-[#165B6D] hover:bg-[#1E758C] text-amber-50 text-[10px] font-bold shadow-sm transition cursor-pointer">
-              ⤢ Expand Map
-            </button>
+            <span class="text-[10px] font-bold text-[#6B1018] flex items-center gap-1 font-mono">🗺️ ${coordsLabel}</span>
+            <button type="button" onclick="openMapModal(${b.id})" class="px-2 py-0.5 rounded-md bg-[#165B6D] hover:bg-[#1E758C] text-amber-50 text-[10px] font-bold shadow-sm transition cursor-pointer">⤢ Expand Map</button>
           </div>
           <div class="w-full h-[145px] relative">
-            <iframe
-              title="Map for ${b.nameEn}"
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade"
-              class="w-full h-full border-0"
-              src="${miniMapEmbedUrl}">
-            </iframe>
+            <iframe title="Map for ${b.nameEn}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="w-full h-full border-0" src="${miniMapEmbedUrl}"></iframe>
           </div>
         </div>
-      ` : "";
+      `;
 
       return `
         <div class="flex flex-col justify-between p-3.5 sm:p-4 pl-5 sm:pl-6">
@@ -2289,33 +2287,65 @@
       `;
     }
 
-    // Inline button handler avoids dependence on later event-listener wiring.
-    window.shareSelectedBaithak = function () {
+    // Prepare a real PDF file on first tap; second tap shares it from a fresh
+    // iOS user gesture so the native share sheet receives application/pdf.
+    let preparedBaithakPdf = null;
+    let preparedBaithakPdfName = "";
+    window.shareSelectedBaithak = async function () {
+      const button = document.getElementById("btn-share-baithak");
       try {
+        if (preparedBaithakPdf) {
+          const file = new File([preparedBaithakPdf], preparedBaithakPdfName, { type: "application/pdf" });
+          if (navigator.share && (!navigator.canShare || navigator.canShare({ files: [file] }))) {
+            await navigator.share({ files: [file], title: preparedBaithakPdfName });
+          } else {
+            const url = URL.createObjectURL(preparedBaithakPdf);
+            const a = document.createElement("a");
+            a.href = url; a.download = preparedBaithakPdfName;
+            document.body.appendChild(a); a.click(); a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 30000);
+            showToast("PDF downloaded. Open it from Files to share on WhatsApp.");
+          }
+          return;
+        }
         const b = BAITHAKS_DATA.find(item => Number(item.id) === Number(currentPage));
-        if (!b) {
-          showToast("Select a Baithak before sharing.");
+        if (!b) { showToast("Select a Baithak before sharing."); return; }
+        if (!window.html2canvas || !window.jspdf?.jsPDF) {
+          showToast("PDF tools are still loading. Please reload and try again.");
           return;
         }
-        const printContainer = document.getElementById("print-all-container");
-        if (!printContainer) {
-          showToast("PDF area is unavailable. Please reload the page.");
-          return;
-        }
-        printContainer.innerHTML = `
-          <section class="print-page-card">
-            ${renderBaithakCard(b, true)}
-          </section>
-        `;
-        if (typeof window.print !== "function") {
-          showToast("Printing is not supported in this browser. Open this page in Safari.");
-          return;
-        }
-        // Must remain synchronous within the tap for iOS Safari.
-        window.print();
+        if (button) { button.disabled = true; button.textContent = "Preparing PDF…"; }
+        const stage = document.createElement("div");
+        stage.style.cssText = "position:fixed;left:-10000px;top:0;width:794px;background:#FDF6E7;z-index:-1;";
+        stage.innerHTML = `<div id="baithak-pdf-card" style="width:794px;background:#FDF6E7;color:#292524;font-family:Arial,sans-serif;padding:22px;box-sizing:border-box;border:3px solid #B8860B;border-radius:18px;">${renderBaithakCard(b, true)}</div>`;
+        document.body.appendChild(stage);
+        const card = stage.querySelector("#baithak-pdf-card");
+        card.querySelectorAll("img").forEach(img => { img.loading = "eager"; });
+        await Promise.all(Array.from(card.querySelectorAll("img")).map(img => {
+          if (img.complete) return Promise.resolve();
+          return new Promise(resolve => { img.onload = resolve; img.onerror = resolve; setTimeout(resolve, 8000); });
+        }));
+        if (document.fonts?.ready) await document.fonts.ready;
+        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        const canvas = await html2canvas(card, { scale: 2, useCORS: true, allowTaint: false, backgroundColor: "#FDF6E7", width: 794, windowWidth: 794, logging: false });
+        stage.remove();
+        const pdf = new window.jspdf.jsPDF({ orientation: "portrait", unit: "mm", format: "a4", compress: true });
+        const pageW = 210, pageH = 297, margin = 7;
+        const ratio = Math.min((pageW - margin * 2) / canvas.width, (pageH - margin * 2) / canvas.height);
+        const drawW = canvas.width * ratio, drawH = canvas.height * ratio;
+        const x = (pageW - drawW) / 2, y = (pageH - drawH) / 2;
+        pdf.addImage(canvas.toDataURL("image/jpeg", 0.94), "JPEG", x, y, drawW, drawH, undefined, "FAST");
+        pdf.link(x, y + drawH - 12, drawW, 10, { url: `https://www.google.com/maps?q=${b.lat},${b.lng}` });
+        preparedBaithakPdf = pdf.output("blob");
+        preparedBaithakPdfName = `84-Baithak-${String(b.id).padStart(2, "0")}.pdf`;
+        if (button) button.textContent = "Share PDF";
+        showToast("PDF ready. Tap Share PDF once more to send it to WhatsApp or save it.");
       } catch (error) {
-        console.error("84Bethak PDF share failed:", error);
-        showToast("Could not prepare this Baithak PDF. Please reload and try again.");
+        console.error("84Bethak PDF creation/share failed:", error);
+        showToast("Could not create the PDF. Please try again in Safari.");
+        preparedBaithakPdf = null;
+      } finally {
+        if (button) { button.disabled = false; if (button.textContent === "Preparing PDF…") button.textContent = "Share PDF"; }
       }
     };
 
