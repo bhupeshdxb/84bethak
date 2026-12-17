@@ -1922,7 +1922,7 @@
     ];
 
     // ==================== CLEAN SINGLE STATE INITIALIZATION ====================
-    let currentPage = 1; // -1 = Cover, 0 = Intro, 1–84 = Baithaks
+    let currentPage = -1; // -1 = Cover, 0 = Intro, 1–84 = Baithaks
     let activeRegion = "ALL";
     let langMode = "BOTH"; // 'BOTH' | 'GU' | 'EN'
     let filteredList = [...BAITHAKS_DATA];
@@ -2725,7 +2725,7 @@
           touchStartedOnControl = false;
         }, { passive: true });
 
-        // Render initial Baithak #01 card immediately
+        // Open the book at the Cover; readers proceed to Darshan Mahima, then Baithak #01.
         renderCurrentView();
       } catch (err) {
         const banner = document.getElementById("error-banner");
