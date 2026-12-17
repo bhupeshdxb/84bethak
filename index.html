@@ -2303,8 +2303,9 @@
           ${renderBaithakCard(b, true)}
         </section>
       `;
-      showToast(`Preparing Baithak #${String(b.id).padStart(2, "0")} PDF...`);
-      setTimeout(() => window.print(), 350);
+      // iOS Safari requires print() to be called synchronously from the
+      // user's tap; a timer can lose the user-activation permission.
+      window.print();
     }
 
     // ==================== GLOBAL FUNCTIONS & EVENT WIRING ====================
