@@ -2695,16 +2695,31 @@
         });
 
         let touchStartX = 0;
+        let touchStartedOnControl = false;
         const flipStage = document.getElementById("flip-stage");
+        const isInteractiveTarget = (target) => Boolean(
+          target && target.closest("button, a, input, select, textarea, [role='button']")
+        );
         flipStage.addEventListener("touchstart", (e) => {
-          touchStartX = e.changedTouches[0].screenX;
+          const touch = e.changedTouches[0];
+          if (!touch) return;
+          touchStartX = touch.screenX;
+          touchStartedOnControl = isInteractiveTarget(e.target);
         }, { passive: true });
         flipStage.addEventListener("touchend", (e) => {
-          const deltaX = e.changedTouches[0].screenX - touchStartX;
+          const touch = e.changedTouches[0];
+          if (!touch) return;
+          const wasControlTap = touchStartedOnControl || isInteractiveTarget(e.target);
+          touchStartedOnControl = false;
+          if (wasControlTap) return;
+          const deltaX = touch.screenX - touchStartX;
           if (Math.abs(deltaX) > 45) {
             if (deltaX < 0) nextPage();
             else prevPage();
           }
+        }, { passive: true });
+        flipStage.addEventListener("touchcancel", () => {
+          touchStartedOnControl = false;
         }, { passive: true });
 
         // Render initial Baithak #01 card immediately
