@@ -168,7 +168,7 @@
         page-break-inside: avoid;
         break-inside: avoid;
         width: 100%;
-        min-height: 192mm;
+        min-height: 0;
         border: 2.5px solid #B8860B;
         border-radius: 12px;
         padding: 8px 10px;
@@ -177,7 +177,7 @@
         print-color-adjust: exact;
         display: flex;
         flex-direction: column;
-        justify-content: space-between;
+        justify-content: flex-start;
       }
 
       .print-page-card:last-child {
@@ -743,7 +743,7 @@
           </button>
           <button id="btn-share-baithak" type="button"
             class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-red-950 font-bold text-xs transition flex items-center gap-1 shadow-lg cursor-pointer">
-            <span>↗</span> Share
+            <span>↗</span> Share PDF
           </button>
         </div>
       </div>
@@ -2289,75 +2289,22 @@
       `;
     }
 
-    async function shareSelectedBaithak() {
+    function shareSelectedBaithak() {
       const b = BAITHAKS_DATA.find(item => item.id === currentPage);
-      if (!b) { showToast("Please select a Baithak first."); return; }
-      const num = String(b.id).padStart(2, "0");
-      const description = INCIDENT_HI[b.id] || (window.INCIDENT_HI_EXTRA && window.INCIDENT_HI_EXTRA[b.id]) || "";
-      const imageSrc = customPhotos[b.id] || `images/incidents/${b.id}.webp`;
-      const canvas = document.createElement("canvas");
-      canvas.width = 1080; canvas.height = 1500;
-      const ctx = canvas.getContext("2d");
-      if (!ctx) { showToast("Unable to prepare the share card."); return; }
-      ctx.fillStyle = "#F7F2E7"; ctx.fillRect(0, 0, 1080, 1500);
-      ctx.strokeStyle = "#C59B27"; ctx.lineWidth = 12; ctx.strokeRect(28, 28, 1024, 1444);
-      ctx.fillStyle = "#741B2B"; ctx.fillRect(40, 40, 1000, 190);
-      ctx.textAlign = "center"; ctx.fillStyle = "#F8EBC7";
-      ctx.font = "bold 34px Inter, sans-serif"; ctx.fillText("84 BAITHAK • SHRI MAHAPRABHUJI", 540, 92);
-      ctx.font = "bold 48px 'Noto Sans Gujarati', sans-serif"; ctx.fillText(`બેઠકજી #${num}`, 540, 158);
-      await document.fonts.ready;
-      ctx.fillStyle = "#332A25"; ctx.font = "bold 38px 'Noto Sans Gujarati', sans-serif";
-      drawShareText(ctx, b.nameGu, 540, 285, 920, 52, 2, "center");
-      ctx.font = "30px Inter, sans-serif"; drawShareText(ctx, b.nameEn, 540, 390, 920, 42, 2, "center");
-      try {
-        const img = new Image(); img.src = imageSrc;
-        await new Promise((resolve, reject) => { img.onload = resolve; img.onerror = reject; });
-        const scale = Math.min(900 / img.width, 470 / img.height);
-        const w = img.width * scale, h = img.height * scale;
-        ctx.save(); ctx.beginPath(); ctx.roundRect((1080-w)/2, 455+(470-h)/2, w, h, 20); ctx.clip();
-        ctx.drawImage(img, (1080-w)/2, 455+(470-h)/2, w, h); ctx.restore();
-      } catch (error) {
-        ctx.fillStyle = "#E9D8B5"; ctx.fillRect(90, 455, 900, 470);
-        ctx.fillStyle = "#741B2B"; ctx.font = "30px Inter, sans-serif";
-        ctx.fillText("84 Baithaks of Shri Mahaprabhuji", 540, 700);
+      if (!b) {
+        showToast("Please select a Baithak first.");
+        return;
       }
-      let y = 990; ctx.textAlign = "left"; ctx.fillStyle = "#741B2B";
-      ctx.font = "bold 34px 'Noto Sans Gujarati', sans-serif"; ctx.fillText("સ્થળ / Location", 90, y);
-      y += 48; ctx.fillStyle = "#332A25"; ctx.font = "27px 'Noto Sans Gujarati', sans-serif";
-      y = drawShareText(ctx, `${b.locGu} | ${b.locEn}`, 90, y, 900, 38, 3);
-      if (description) {
-        y += 24; ctx.fillStyle = "#741B2B"; ctx.font = "bold 31px 'Noto Sans Devanagari', sans-serif";
-        ctx.fillText("मूल लीला-वर्णन", 90, y); y += 48;
-        ctx.fillStyle = "#332A25"; ctx.font = "27px 'Noto Sans Devanagari', sans-serif";
-        drawShareText(ctx, description, 90, y, 900, 39, 7);
-      }
-      ctx.fillStyle = "#756B62"; ctx.textAlign = "center"; ctx.font = "23px Inter, sans-serif";
-      ctx.fillText("Explore all 84 Baithaks • 84bethak.vercel.app", 540, 1410);
-      const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
-      if (!blob) { showToast("Could not create the share image."); return; }
-      const file = new File([blob], `84-Baithak-${num}.png`, { type: "image/png" });
-      const shareText = `Baithak #${num} — ${b.nameEn}\n${b.locEn}\nhttps://84bethak.vercel.app`;
-      if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
-        try { await navigator.share({ title: `Baithak #${num}`, text: shareText, files: [file] }); }
-        catch (error) { if (error.name !== "AbortError") showToast("Sharing is unavailable."); }
-      } else {
-        const url = URL.createObjectURL(blob), a = document.createElement("a");
-        a.href = url; a.download = `84-Baithak-${num}.png`; a.click(); URL.revokeObjectURL(url);
-        showToast("Single Baithak card saved. Attach it in WhatsApp.");
-      }
-    }
-
-    function drawShareText(ctx, value, x, y, maxWidth, lineHeight, maxLines, align = "left") {
-      const words = String(value || "").split(/\\s+/); let line = "", lines = [];
-      for (const word of words) {
-        const test = line ? line + " " + word : word;
-        if (ctx.measureText(test).width > maxWidth && line) { lines.push(line); line = word; }
-        else line = test;
-      }
-      if (line) lines.push(line);
-      ctx.textAlign = align;
-      lines.slice(0, maxLines).forEach((item, index) => ctx.fillText(item, x, y + index * lineHeight));
-      return y + Math.min(lines.length, maxLines) * lineHeight;
+      // Reuse the complete, selectable Baithak content. The native print sheet
+      // on iOS provides Share (PDF), Save to Files, WhatsApp, and other targets.
+      const printContainer = document.getElementById("print-all-container");
+      printContainer.innerHTML = `
+        <section class="print-page-card">
+          ${renderBaithakCard(b, true)}
+        </section>
+      `;
+      showToast(`Preparing Baithak #${String(b.id).padStart(2, "0")} PDF...`);
+      setTimeout(() => window.print(), 350);
     }
 
     // ==================== GLOBAL FUNCTIONS & EVENT WIRING ====================
