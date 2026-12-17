@@ -741,7 +741,7 @@
             class="px-2.5 py-1.5 rounded-xl bg-[#165B6D] hover:bg-[#1C7187] text-amber-50 border border-amber-400/50 text-xs font-semibold transition flex items-center gap-1 shadow cursor-pointer">
             <span>🗂️</span> All 84
           </button>
-          <button id="btn-share-baithak" type="button"
+          <button id="btn-share-baithak" type="button" onclick="shareSelectedBaithak()"
             class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-red-950 font-bold text-xs transition flex items-center gap-1 shadow-lg cursor-pointer">
             <span>↗</span> Share PDF
           </button>
@@ -2289,24 +2289,35 @@
       `;
     }
 
-    function shareSelectedBaithak() {
-      const b = BAITHAKS_DATA.find(item => item.id === currentPage);
-      if (!b) {
-        showToast("Please select a Baithak first.");
-        return;
+    // Inline button handler avoids dependence on later event-listener wiring.
+    window.shareSelectedBaithak = function () {
+      try {
+        const b = BAITHAKS_DATA.find(item => Number(item.id) === Number(currentPage));
+        if (!b) {
+          showToast("Select a Baithak before sharing.");
+          return;
+        }
+        const printContainer = document.getElementById("print-all-container");
+        if (!printContainer) {
+          showToast("PDF area is unavailable. Please reload the page.");
+          return;
+        }
+        printContainer.innerHTML = `
+          <section class="print-page-card">
+            ${renderBaithakCard(b, true)}
+          </section>
+        `;
+        if (typeof window.print !== "function") {
+          showToast("Printing is not supported in this browser. Open this page in Safari.");
+          return;
+        }
+        // Must remain synchronous within the tap for iOS Safari.
+        window.print();
+      } catch (error) {
+        console.error("84Bethak PDF share failed:", error);
+        showToast("Could not prepare this Baithak PDF. Please reload and try again.");
       }
-      // Reuse the complete, selectable Baithak content. The native print sheet
-      // on iOS provides Share (PDF), Save to Files, WhatsApp, and other targets.
-      const printContainer = document.getElementById("print-all-container");
-      printContainer.innerHTML = `
-        <section class="print-page-card">
-          ${renderBaithakCard(b, true)}
-        </section>
-      `;
-      // iOS Safari requires print() to be called synchronously from the
-      // user's tap; a timer can lose the user-activation permission.
-      window.print();
-    }
+    };
 
     // ==================== GLOBAL FUNCTIONS & EVENT WIRING ====================
     function showToast(msg) {
