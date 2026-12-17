@@ -264,7 +264,7 @@
       border-color: #B6D0D2 !important;
     }
 
-    #interactive-app > header #btn-print-pdf {
+    #interactive-app > header #btn-share-baithak {
       background: #F3C65E !important;
       color: #3C2414 !important;
       border-color: #E5B64C !important;
@@ -562,7 +562,7 @@
     }
     body[data-appearance="glass"] #interactive-app > header #btn-cover,
     body[data-appearance="glass"] #interactive-app > header #btn-index-modal,
-    body[data-appearance="glass"] #interactive-app > header #btn-print-pdf {
+    body[data-appearance="glass"] #interactive-app > header #btn-share-baithak {
       background: rgba(239, 245, 231, .14) !important;
       color: #FFF4D7 !important;
       border-color: rgba(226, 231, 204, .4) !important;
@@ -741,9 +741,9 @@
             class="px-2.5 py-1.5 rounded-xl bg-[#165B6D] hover:bg-[#1C7187] text-amber-50 border border-amber-400/50 text-xs font-semibold transition flex items-center gap-1 shadow cursor-pointer">
             <span>🗂️</span> All 84
           </button>
-          <button id="btn-print-pdf" type="button"
+          <button id="btn-share-baithak" type="button"
             class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-red-950 font-bold text-xs transition flex items-center gap-1 shadow-lg cursor-pointer">
-            <span>🖨️</span> PDF
+            <span>↗</span> Share
           </button>
         </div>
       </div>
@@ -2289,6 +2289,77 @@
       `;
     }
 
+    async function shareSelectedBaithak() {
+      const b = BAITHAKS_DATA.find(item => item.id === currentPage);
+      if (!b) { showToast("Please select a Baithak first."); return; }
+      const num = String(b.id).padStart(2, "0");
+      const description = INCIDENT_HI[b.id] || (window.INCIDENT_HI_EXTRA && window.INCIDENT_HI_EXTRA[b.id]) || "";
+      const imageSrc = customPhotos[b.id] || `images/incidents/${b.id}.webp`;
+      const canvas = document.createElement("canvas");
+      canvas.width = 1080; canvas.height = 1500;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) { showToast("Unable to prepare the share card."); return; }
+      ctx.fillStyle = "#F7F2E7"; ctx.fillRect(0, 0, 1080, 1500);
+      ctx.strokeStyle = "#C59B27"; ctx.lineWidth = 12; ctx.strokeRect(28, 28, 1024, 1444);
+      ctx.fillStyle = "#741B2B"; ctx.fillRect(40, 40, 1000, 190);
+      ctx.textAlign = "center"; ctx.fillStyle = "#F8EBC7";
+      ctx.font = "bold 34px Inter, sans-serif"; ctx.fillText("84 BAITHAK • SHRI MAHAPRABHUJI", 540, 92);
+      ctx.font = "bold 48px 'Noto Sans Gujarati', sans-serif"; ctx.fillText(`બેઠકજી #${num}`, 540, 158);
+      await document.fonts.ready;
+      ctx.fillStyle = "#332A25"; ctx.font = "bold 38px 'Noto Sans Gujarati', sans-serif";
+      drawShareText(ctx, b.nameGu, 540, 285, 920, 52, 2, "center");
+      ctx.font = "30px Inter, sans-serif"; drawShareText(ctx, b.nameEn, 540, 390, 920, 42, 2, "center");
+      try {
+        const img = new Image(); img.src = imageSrc;
+        await new Promise((resolve, reject) => { img.onload = resolve; img.onerror = reject; });
+        const scale = Math.min(900 / img.width, 470 / img.height);
+        const w = img.width * scale, h = img.height * scale;
+        ctx.save(); ctx.beginPath(); ctx.roundRect((1080-w)/2, 455+(470-h)/2, w, h, 20); ctx.clip();
+        ctx.drawImage(img, (1080-w)/2, 455+(470-h)/2, w, h); ctx.restore();
+      } catch (error) {
+        ctx.fillStyle = "#E9D8B5"; ctx.fillRect(90, 455, 900, 470);
+        ctx.fillStyle = "#741B2B"; ctx.font = "30px Inter, sans-serif";
+        ctx.fillText("84 Baithaks of Shri Mahaprabhuji", 540, 700);
+      }
+      let y = 990; ctx.textAlign = "left"; ctx.fillStyle = "#741B2B";
+      ctx.font = "bold 34px 'Noto Sans Gujarati', sans-serif"; ctx.fillText("સ્થળ / Location", 90, y);
+      y += 48; ctx.fillStyle = "#332A25"; ctx.font = "27px 'Noto Sans Gujarati', sans-serif";
+      y = drawShareText(ctx, `${b.locGu} | ${b.locEn}`, 90, y, 900, 38, 3);
+      if (description) {
+        y += 24; ctx.fillStyle = "#741B2B"; ctx.font = "bold 31px 'Noto Sans Devanagari', sans-serif";
+        ctx.fillText("मूल लीला-वर्णन", 90, y); y += 48;
+        ctx.fillStyle = "#332A25"; ctx.font = "27px 'Noto Sans Devanagari', sans-serif";
+        drawShareText(ctx, description, 90, y, 900, 39, 7);
+      }
+      ctx.fillStyle = "#756B62"; ctx.textAlign = "center"; ctx.font = "23px Inter, sans-serif";
+      ctx.fillText("Explore all 84 Baithaks • 84bethak.vercel.app", 540, 1410);
+      const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+      if (!blob) { showToast("Could not create the share image."); return; }
+      const file = new File([blob], `84-Baithak-${num}.png`, { type: "image/png" });
+      const shareText = `Baithak #${num} — ${b.nameEn}\n${b.locEn}\nhttps://84bethak.vercel.app`;
+      if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+        try { await navigator.share({ title: `Baithak #${num}`, text: shareText, files: [file] }); }
+        catch (error) { if (error.name !== "AbortError") showToast("Sharing is unavailable."); }
+      } else {
+        const url = URL.createObjectURL(blob), a = document.createElement("a");
+        a.href = url; a.download = `84-Baithak-${num}.png`; a.click(); URL.revokeObjectURL(url);
+        showToast("Single Baithak card saved. Attach it in WhatsApp.");
+      }
+    }
+
+    function drawShareText(ctx, value, x, y, maxWidth, lineHeight, maxLines, align = "left") {
+      const words = String(value || "").split(/\\s+/); let line = "", lines = [];
+      for (const word of words) {
+        const test = line ? line + " " + word : word;
+        if (ctx.measureText(test).width > maxWidth && line) { lines.push(line); line = word; }
+        else line = test;
+      }
+      if (line) lines.push(line);
+      ctx.textAlign = align;
+      lines.slice(0, maxLines).forEach((item, index) => ctx.fillText(item, x, y + index * lineHeight));
+      return y + Math.min(lines.length, maxLines) * lineHeight;
+    }
+
     // ==================== GLOBAL FUNCTIONS & EVENT WIRING ====================
     function showToast(msg) {
       const box = document.getElementById("toast-box");
@@ -2559,17 +2630,8 @@
           reader.readAsDataURL(file);
         });
 
-        // Print / Save PDF
-        document.getElementById("btn-print-pdf").addEventListener("click", () => {
-          const printContainer = document.getElementById("print-all-container");
-          printContainer.innerHTML = BAITHAKS_DATA.map(b => `
-            <section class="print-page-card">
-              ${renderBaithakCard(b, true)}
-            </section>
-          `).join("");
-          showToast("Preparing all 84 pocket flip-book pages for PDF...");
-          setTimeout(() => window.print(), 350);
-        });
+        // Share a single image card for the currently selected Baithak.
+        document.getElementById("btn-share-baithak").addEventListener("click", shareSelectedBaithak);
 
         // Keyboard & Swipe
         document.addEventListener("keydown", (e) => {
