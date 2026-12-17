@@ -164,6 +164,8 @@
         display: block !important;
       }
 
+      .print-page-card button { display: none !important; }
+
       .print-page-card {
         page-break-after: always;
         break-after: page;
@@ -1920,7 +1922,7 @@
     ];
 
     // ==================== CLEAN SINGLE STATE INITIALIZATION ====================
-    let currentPage = 1; // Opens directly on Baithak #01 (Cover is 0)
+    let currentPage = 1; // -1 = Cover, 0 = Intro, 1–84 = Baithaks
     let activeRegion = "ALL";
     let langMode = "BOTH"; // 'BOTH' | 'GU' | 'EN'
     let filteredList = [...BAITHAKS_DATA];
@@ -2095,13 +2097,45 @@
           </div>
 
           <div class="mt-4">
-            <button type="button" onclick="goToPage(1, 'next')"
+            <button type="button" onclick="goToPage(0, 'next')"
               class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-400 via-amber-500 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-red-950 font-bold text-xs sm:text-sm tracking-wide shadow-lg transition font-guj cursor-pointer">
-              FLIP-BOOK ખોલો • OPEN BAITHAK #01 →
+              આગળ વધો • CONTINUE TO DARSHAN MAHIMA →
             </button>
           </div>
         </div>
       `;
+    }
+
+
+    function renderIntroCard() {
+      const gu = langMode !== "EN";
+      const en = langMode !== "GU";
+      function block(title, guText, enText) {
+        return '<section class="rounded-xl border border-[#DCC58F] bg-white/65 px-3 py-2 sm:px-4 sm:py-2.5">' +
+          '<h3 class="font-guj-serif text-[13px] sm:text-sm font-bold text-[#741B2B] leading-snug">' + title + '</h3>' +
+          (gu ? '<p class="font-guj text-[11px] sm:text-xs leading-relaxed text-[#332A25] mt-1">' + guText + '</p>' : '') +
+          (en ? '<p class="font-serif-body text-[10.5px] sm:text-[11px] leading-relaxed text-[#51443A] mt-1">' + enText + '</p>' : '') +
+          '</section>';
+      }
+      return '<article class="intro-page baithak-card paper-stack-shadow relative overflow-hidden rounded-2xl mx-auto w-full max-w-3xl">' +
+        '<div class="p-3 sm:p-5 bg-gradient-to-b from-[#FFFEFA] via-[#FDF6E7] to-[#F8EEDB]">' +
+          '<header class="text-center border-b-2 border-[#C59B27] pb-2 mb-2">' +
+            '<div class="flex items-center justify-center gap-1.5 mb-1.5 text-[#C59B27]" aria-hidden="true">— • ✦ • —</div>' +
+            '<div class="mx-auto mb-1 w-12 h-12 rounded-full bg-gradient-to-br from-amber-300 to-amber-600 p-0.5 shadow-md"><div class="w-full h-full rounded-full bg-[#43080E] border border-amber-200 flex items-center justify-center">' +
+              '<svg viewBox="0 0 100 100" class="w-10 h-10" role="img" aria-label="Pushtimarg Urdhva Pundra Tilak"><g fill="#FDE68A"><circle cx="50" cy="8" r="3"/><circle cx="24" cy="22" r="2.5"/><circle cx="76" cy="22" r="2.5"/><circle cx="15" cy="50" r="2.5"/><circle cx="85" cy="50" r="2.5"/><circle cx="30" cy="82" r="2.5"/><circle cx="70" cy="82" r="2.5"/></g><path d="M32 17 C32 52 38 68 50 76 C62 68 68 52 68 17 L59 17 C59 47 55 60 50 66 C45 60 41 47 41 17Z" fill="#FEF08A"/><circle cx="50" cy="46" r="7" fill="#EF4444" stroke="#FDE68A" stroke-width="2"/><circle cx="50" cy="91" r="3" fill="#EF4444" stroke="#FDE68A"/></svg>' +
+            '</div></div>' +
+            '<p class="font-guj-serif text-[11px] sm:text-xs font-bold text-[#741B2B]">॥ શ્રી વલ્લભાધીશની વિજયતે ॥</p>' +
+            '<h2 class="font-guj-serif text-lg sm:text-xl font-bold text-[#741B2B] leading-snug mt-1">શ્રી મહાપ્રભુજીની ૮૪ બેઠકજી દર્શન મહિમા</h2>' +
+            '<p class="font-display text-[10px] sm:text-xs font-bold tracking-wide text-[#165B6D] mt-1">Glory of the 84 Baithakjis of Shri Mahaprabhuji</p>' +
+          '</header>' +
+          '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">' +
+            block('બેઠકજી (Baithakji):','જગદ્ગુરુ શ્રીમદ્ વલ્લભાચાર્યજીએ ત્રણ વાર પગપાળા પૃથ્વી પરિક્રમા કરી જ્યાં શ્રીમદ્ ભાગવત સપ્તાહ પારાયણ અને જીવોનો ઉદ્ધાર કર્યો, તે પવિત્ર સ્થાનો ‘બેઠકજી’ કહેવાય છે.','The sacred seats where Shri Vallabhacharya paused during his three barefoot pilgrimages to recite Shrimad Bhagavatam and uplift devotees.') +
+            block('દર્શનનું મહત્વ (Significance):','પુષ્ટિમાર્ગમાં બેઠકજીને શ્રી મહાપ્રભુજીના સાક્ષાત્ સ્વરૂપ સમાન પૂજવામાં આવે છે. અહીંના દર્શનથી પ્રભુની કૃપા (પુષ્ટિ), અખંડ ભક્તિ, ચિત્તની શાંતિ અને બ્રહ્મસંબંધનું સ્મરણ દૃઢ થાય છે.','Revered as the living presence of Shri Mahaprabhuji; darshan awakens divine grace (Pushti), steadfast devotion, inner peace, and remembrance of Brahmasambandh.') +
+            block('પ્રગટ અને ગુપ્ત (Pragat & Gupt):','આમાં આશરે ૬૦ ‘પ્રગટ’ બેઠકજી પ્રત્યક્ષ દર્શન-સેવા માટે બિરાજે છે, જ્યારે બાકીની ‘ગુપ્ત’ બેઠકજી વન, નદી કે પર્વત ક્ષેત્રોમાં ભાવ અને સ્મરણ દ્વારા વંદનીય છે.','About 60 are Pragat (open shrines for direct darshan and seva), while the remaining Gupt sites are revered through contemplation and devotion.') +
+            block('દર્શન ભાવ (Bhava for Darshan):','પ્રત્યક્ષ યાત્રા હોય કે ઘરે બેઠા માનસી દર્શન—દરેક બેઠકજીને અત્યંત નમ્ર ભાવે “શ્રી કૃષ્ણઃ શરણં મમ” ના સ્મરણ સાથે વંદન કરીએ.','Whether in person or through Manasi Darshan from home, offer salutations in humility with “Shri Krishnah Sharanam Mama.”') +
+          '</div>' +
+          '<footer class="text-center border-t border-[#DCC58F] mt-2 pt-2"><p class="font-guj-serif text-xs sm:text-sm font-bold text-[#741B2B]">॥ જય શ્રી કૃષ્ણ • Jai Shri Krishna ॥</p></footer>' +
+        '</div></article>';
     }
 
     function renderBaithakCard(b, isPrint = false) {
@@ -2349,6 +2383,26 @@
       }
     };
 
+    // Build the complete print sequence only when the browser starts printing.
+    // Cover and Intro are separate unnumbered pages; Baithak numbering remains 01–84.
+    function prepareAllPagesForPrint() {
+      const container = document.getElementById("print-all-container");
+      if (!container) return;
+      const pages = [
+        '<section class="print-page-card">' + renderCoverCard() + '</section>',
+        '<section class="print-page-card">' + renderIntroCard() + '</section>'
+      ];
+      BAITHAKS_DATA.forEach((baithak) => {
+        pages.push('<section class="print-page-card">' + renderBaithakCard(baithak, true) + '</section>');
+      });
+      container.innerHTML = pages.join("");
+    }
+    window.addEventListener("beforeprint", prepareAllPagesForPrint);
+    window.addEventListener("afterprint", () => {
+      const container = document.getElementById("print-all-container");
+      if (container) container.innerHTML = "";
+    });
+
     // ==================== GLOBAL FUNCTIONS & EVENT WIRING ====================
     function showToast(msg) {
       const box = document.getElementById("toast-box");
@@ -2432,11 +2486,20 @@
         flipStage.classList.add("card-slide-prev");
       }
 
-      if (currentPage === 0) {
+      if (currentPage === -1) {
         cardDisplay.innerHTML = renderCoverCard();
-        pageIndicator.textContent = "Cover";
+        pageIndicator.textContent = "Cover • મુખપૃષ્ઠ";
         regionIndicator.textContent = "૮૪ બેઠકજી";
         btnPrev.disabled = true;
+        btnNext.disabled = false;
+        jumpSelect.value = "-1";
+        return;
+      }
+      if (currentPage === 0) {
+        cardDisplay.innerHTML = renderIntroCard();
+        pageIndicator.textContent = "Intro • દર્શન મહિમા";
+        regionIndicator.textContent = "દર્શન મહિમા";
+        btnPrev.disabled = false;
         btnNext.disabled = filteredList.length === 0;
         jumpSelect.value = "0";
         return;
@@ -2454,7 +2517,7 @@
     }
 
     window.goToPage = function (pageId, direction = null) {
-      currentPage = Math.max(0, Math.min(84, Number(pageId)));
+      currentPage = Math.max(-1, Math.min(84, Number(pageId)));
       renderCurrentView(direction);
       window.scrollTo({ top: 0, behavior: "smooth" });
     };
@@ -2465,6 +2528,7 @@
     };
 
     function nextPage() {
+      if (currentPage === -1) { goToPage(0, "next"); return; }
       if (currentPage === 0) {
         if (filteredList.length > 0) goToPage(filteredList[0].id, "next");
         return;
@@ -2478,7 +2542,8 @@
     }
 
     function prevPage() {
-      if (currentPage === 0) return;
+      if (currentPage === -1) return;
+      if (currentPage === 0) { goToPage(-1, "prev"); return; }
       const idx = filteredList.findIndex(item => item.id === currentPage);
       if (idx > 0) {
         goToPage(filteredList[idx - 1].id, "prev");
@@ -2490,7 +2555,7 @@
     function initApp() {
       try {
         const jumpSelect = document.getElementById("jump-select");
-        jumpSelect.innerHTML = `<option value="0">📖 Book Cover / મુખપૃષ્ઠ</option>`;
+        jumpSelect.innerHTML = `<option value="-1">📖 Book Cover / મુખપૃષ્ઠ</option><option value="0">દર્શન મહિમા / Intro</option>`;
         BAITHAKS_DATA.forEach(b => {
           const opt = document.createElement("option");
           opt.value = String(b.id);
@@ -2571,7 +2636,7 @@
         // Navigation Buttons
         document.getElementById("btn-next").addEventListener("click", nextPage);
         document.getElementById("btn-prev").addEventListener("click", prevPage);
-        document.getElementById("btn-cover").addEventListener("click", () => goToPage(0, "prev"));
+        document.getElementById("btn-cover").addEventListener("click", () => goToPage(-1, "prev"));
 
         // Modals
         const indexModal = document.getElementById("index-modal");
