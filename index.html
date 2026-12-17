@@ -168,7 +168,7 @@
         page-break-inside: avoid;
         break-inside: avoid;
         width: 100%;
-        min-height: 192mm;
+        min-height: 0;
         border: 2.5px solid #B8860B;
         border-radius: 12px;
         padding: 8px 10px;
@@ -177,7 +177,7 @@
         print-color-adjust: exact;
         display: flex;
         flex-direction: column;
-        justify-content: space-between;
+        justify-content: flex-start;
       }
 
       .print-page-card:last-child {
@@ -264,7 +264,7 @@
       border-color: #B6D0D2 !important;
     }
 
-    #interactive-app > header #btn-print-pdf {
+    #interactive-app > header #btn-share-baithak {
       background: #F3C65E !important;
       color: #3C2414 !important;
       border-color: #E5B64C !important;
@@ -562,7 +562,7 @@
     }
     body[data-appearance="glass"] #interactive-app > header #btn-cover,
     body[data-appearance="glass"] #interactive-app > header #btn-index-modal,
-    body[data-appearance="glass"] #interactive-app > header #btn-print-pdf {
+    body[data-appearance="glass"] #interactive-app > header #btn-share-baithak {
       background: rgba(239, 245, 231, .14) !important;
       color: #FFF4D7 !important;
       border-color: rgba(226, 231, 204, .4) !important;
@@ -741,9 +741,9 @@
             class="px-2.5 py-1.5 rounded-xl bg-[#165B6D] hover:bg-[#1C7187] text-amber-50 border border-amber-400/50 text-xs font-semibold transition flex items-center gap-1 shadow cursor-pointer">
             <span>🗂️</span> All 84
           </button>
-          <button id="btn-print-pdf" type="button"
+          <button id="btn-share-baithak" type="button"
             class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-red-950 font-bold text-xs transition flex items-center gap-1 shadow-lg cursor-pointer">
-            <span>🖨️</span> PDF
+            <span>↗</span> Share PDF
           </button>
         </div>
       </div>
@@ -2289,6 +2289,24 @@
       `;
     }
 
+    function shareSelectedBaithak() {
+      const b = BAITHAKS_DATA.find(item => item.id === currentPage);
+      if (!b) {
+        showToast("Please select a Baithak first.");
+        return;
+      }
+      // Reuse the complete, selectable Baithak content. The native print sheet
+      // on iOS provides Share (PDF), Save to Files, WhatsApp, and other targets.
+      const printContainer = document.getElementById("print-all-container");
+      printContainer.innerHTML = `
+        <section class="print-page-card">
+          ${renderBaithakCard(b, true)}
+        </section>
+      `;
+      showToast(`Preparing Baithak #${String(b.id).padStart(2, "0")} PDF...`);
+      setTimeout(() => window.print(), 350);
+    }
+
     // ==================== GLOBAL FUNCTIONS & EVENT WIRING ====================
     function showToast(msg) {
       const box = document.getElementById("toast-box");
@@ -2559,17 +2577,8 @@
           reader.readAsDataURL(file);
         });
 
-        // Print / Save PDF
-        document.getElementById("btn-print-pdf").addEventListener("click", () => {
-          const printContainer = document.getElementById("print-all-container");
-          printContainer.innerHTML = BAITHAKS_DATA.map(b => `
-            <section class="print-page-card">
-              ${renderBaithakCard(b, true)}
-            </section>
-          `).join("");
-          showToast("Preparing all 84 pocket flip-book pages for PDF...");
-          setTimeout(() => window.print(), 350);
-        });
+        // Share a single image card for the currently selected Baithak.
+        document.getElementById("btn-share-baithak").addEventListener("click", shareSelectedBaithak);
 
         // Keyboard & Swipe
         document.addEventListener("keydown", (e) => {
