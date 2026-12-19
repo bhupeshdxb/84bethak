@@ -597,8 +597,21 @@
     body[data-appearance="night"] #interactive-app > nav[aria-label="Flip-Book Navigation"] { background:rgba(25,22,25,.97) !important; border-color:#78623D !important; }
     body[data-appearance="night"] .appearance-switch,
     body[data-appearance="night"] .reading-size-switch { background:#302A30 !important; border-color:#78623D !important; }
+    /* Night-mode control labels must override inherited Tailwind text utilities. */
     body[data-appearance="night"] .appearance-btn,
-    body[data-appearance="night"] .reading-size-btn { color:#E9D8B5; }
+    body[data-appearance="night"] .reading-size-btn {
+      color: #F7E8C4 !important;
+      background: transparent !important;
+      opacity: 1 !important;
+    }
+    body[data-appearance="night"] .appearance-btn[aria-pressed="true"] {
+      color: #FFFFFF !important;
+      background: #8A3545 !important;
+    }
+    body[data-appearance="night"] .reading-size-btn:disabled {
+      color: #B9A98D !important;
+      opacity: .55 !important;
+    }
     body[data-appearance="night"] .appearance-btn[aria-pressed="true"] { background:#8A3545; color:#FFF8E8; }
     body[data-appearance="night"] #intro-disclosure-link { color:#F4DFA7 !important; background:#353035 !important; }
     body[data-appearance="night"] #intro-disclosure-link-wrap + p { color:#F4DFA7 !important; }
