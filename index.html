@@ -578,6 +578,17 @@
     body[data-appearance="night"] #card-display [class*="bg-orange-50"],
     body[data-appearance="night"] #card-display [class*="bg-white"],
     body[data-appearance="night"] #card-display [class*="bg-stone-50"] { background:#353035 !important; color:#F2E9D8 !important; border-color:#78623D !important; }
+    /* Keep the Intro page's parchment header readable in Night mode. */
+    body[data-appearance="night"] #card-display .intro-page > div {
+      background: linear-gradient(to bottom, #FFFEFA, #FDF6E7 55%, #F8EEDB) !important;
+    }
+    body[data-appearance="night"] #card-display .intro-page header p.font-guj-serif,
+    body[data-appearance="night"] #card-display .intro-page header h2 {
+      color: #741B2B !important;
+    }
+    body[data-appearance="night"] #card-display .intro-page header p.font-display {
+      color: #165B6D !important;
+    }
     body[data-appearance="night"] #card-display p,
     body[data-appearance="night"] #card-display li,
     body[data-appearance="night"] #card-display h2,
