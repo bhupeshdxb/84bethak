@@ -563,6 +563,43 @@
     .appearance-btn { color: #5C4A3C; background: transparent; }
     .appearance-btn[aria-pressed="true"] { background: #741B2B; color: #FFFFFF; box-shadow: 0 1px 4px rgba(40, 20, 10, 0.18); }
 
+    /* Night mode and adjustable reading text. */
+    .reading-size-switch { background: #F0ECE3; border: 1px solid var(--theme-gold-soft); }
+    .reading-size-btn { color: #5C4A3C; background: transparent; border-radius: .5rem; min-width: 2.25rem; }
+    .reading-size-btn:focus-visible { outline: 2px solid #C59B27; outline-offset: 2px; }
+    body[data-appearance="night"] { background: linear-gradient(145deg,#171619,#292329 55%,#111214) !important; color:#F2E9D8 !important; }
+    body[data-appearance="night"] .bg-pushti-pattern { background-image: radial-gradient(rgba(213,173,88,.07) .8px,transparent .8px) !important; }
+    body[data-appearance="night"] #interactive-app > header,
+    body[data-appearance="night"] #interactive-app > header > div:first-child { background:#211B20 !important; border-color:rgba(213,173,88,.35) !important; }
+    body[data-appearance="night"] .baithak-card,
+    body[data-appearance="night"] #card-display { background:#292529 !important; color:#F2E9D8 !important; border-color:#A98745 !important; }
+    body[data-appearance="night"] #card-display section,
+    body[data-appearance="night"] #card-display [class*="bg-amber-50"],
+    body[data-appearance="night"] #card-display [class*="bg-orange-50"],
+    body[data-appearance="night"] #card-display [class*="bg-white"],
+    body[data-appearance="night"] #card-display [class*="bg-stone-50"] { background:#353035 !important; color:#F2E9D8 !important; border-color:#78623D !important; }
+    body[data-appearance="night"] #card-display p,
+    body[data-appearance="night"] #card-display li,
+    body[data-appearance="night"] #card-display h2,
+    body[data-appearance="night"] #card-display h3,
+    body[data-appearance="night"] #card-display h4 { color:#F2E9D8 !important; }
+    body[data-appearance="night"] #interactive-app > nav[aria-label="Flip-Book Navigation"] { background:rgba(25,22,25,.97) !important; border-color:#78623D !important; }
+    body[data-appearance="night"] .appearance-switch,
+    body[data-appearance="night"] .reading-size-switch { background:#302A30 !important; border-color:#78623D !important; }
+    body[data-appearance="night"] .appearance-btn,
+    body[data-appearance="night"] .reading-size-btn { color:#E9D8B5; }
+    body[data-appearance="night"] .appearance-btn[aria-pressed="true"] { background:#8A3545; color:#FFF8E8; }
+    body[data-appearance="night"] #intro-disclosure-link { color:#F4DFA7 !important; background:#353035 !important; }
+    body[data-appearance="night"] #intro-disclosure-link-wrap + p { color:#F4DFA7 !important; }
+    body[data-appearance="night"] #search-input,
+    body[data-appearance="night"] #jump-select { background:#302A30 !important; color:#F2E9D8 !important; border-color:#78623D !important; }
+    body[data-appearance="night"] .initiative-footer { background:#211D20 !important; border-color:#78623D !important; }
+    body[data-appearance="night"] .initiative-footer a { color:#D8C8A9 !important; }
+    body[data-font-scale="small"] #card-display p, body[data-font-scale="small"] #card-display li { font-size:calc(1em * .92) !important; }
+    body[data-font-scale="normal"] #card-display p, body[data-font-scale="normal"] #card-display li { font-size:1em !important; }
+    body[data-font-scale="large"] #card-display p, body[data-font-scale="large"] #card-display li { font-size:calc(1em * 1.12) !important; }
+    body[data-font-scale="xlarge"] #card-display p, body[data-font-scale="xlarge"] #card-display li { font-size:calc(1em * 1.24) !important; }
+
     body[data-appearance="glass"] {
       background:
         radial-gradient(ellipse at 18% 8%, rgba(81, 139, 105, .38), transparent 34%),
@@ -783,6 +820,11 @@
           <div class="appearance-switch inline-flex items-center rounded-xl p-1 gap-1" role="group" aria-label="Appearance">
             <button type="button" data-appearance-choice="classic" class="appearance-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition" aria-pressed="true">Classic</button>
             <button type="button" data-appearance-choice="glass" class="appearance-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition" aria-pressed="false">Glass</button>
+            <button type="button" data-appearance-choice="night" class="appearance-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition" aria-pressed="false">☾ Night</button>
+          </div>
+          <div class="reading-size-switch inline-flex items-center rounded-xl p-1 gap-1" role="group" aria-label="Reading text size">
+            <button type="button" id="btn-font-smaller" class="reading-size-btn px-2.5 py-1.5 rounded-lg text-xs font-bold" aria-label="Decrease reading text size">A−</button>
+            <button type="button" id="btn-font-larger" class="reading-size-btn px-2.5 py-1.5 rounded-lg text-xs font-bold" aria-label="Increase reading text size">A+</button>
           </div>
 
           <button id="btn-cover" type="button"
@@ -2836,27 +2878,46 @@
   </script>
 
   <script>
-    // Appearance preference is independent of language, page position and saved photos.
+    // Appearance and reading-size preferences are independent and device-local.
     (function () {
       const key = "pushti_84_appearance";
       const buttons = Array.from(document.querySelectorAll("[data-appearance-choice]"));
       function applyAppearance(value) {
-        const appearance = value === "glass" ? "glass" : "classic";
+        const appearance = ["classic", "glass", "night"].includes(value) ? value : "classic";
         document.body.dataset.appearance = appearance;
-        buttons.forEach((button) => {
-          const selected = button.dataset.appearanceChoice === appearance;
-          button.setAttribute("aria-pressed", selected ? "true" : "false");
-        });
+        buttons.forEach((button) => button.setAttribute("aria-pressed", button.dataset.appearanceChoice === appearance ? "true" : "false"));
       }
       let saved = "classic";
       try { saved = localStorage.getItem(key) || "classic"; } catch (error) {}
       applyAppearance(saved);
-      buttons.forEach((button) => {
-        button.addEventListener("click", () => {
-          const next = button.dataset.appearanceChoice === "glass" ? "glass" : "classic";
-          applyAppearance(next);
-          try { localStorage.setItem(key, next); } catch (error) {}
-        });
+      buttons.forEach((button) => button.addEventListener("click", () => {
+        const next = button.dataset.appearanceChoice;
+        applyAppearance(next);
+        try { localStorage.setItem(key, next); } catch (error) {}
+      }));
+
+      const sizeKey = "pushti_84_reading_size";
+      const sizes = ["small", "normal", "large", "xlarge"];
+      let size = "normal";
+      try { size = localStorage.getItem(sizeKey) || "normal"; } catch (error) {}
+      if (!sizes.includes(size)) size = "normal";
+      function applySize(next) {
+        size = next;
+        document.body.dataset.fontScale = size;
+        const index = sizes.indexOf(size);
+        document.getElementById("btn-font-smaller").disabled = index === 0;
+        document.getElementById("btn-font-larger").disabled = index === sizes.length - 1;
+        document.getElementById("btn-font-smaller").style.opacity = index === 0 ? ".45" : "1";
+        document.getElementById("btn-font-larger").style.opacity = index === sizes.length - 1 ? ".45" : "1";
+      }
+      applySize(size);
+      document.getElementById("btn-font-smaller").addEventListener("click", () => {
+        applySize(sizes[Math.max(0, sizes.indexOf(size) - 1)]);
+        try { localStorage.setItem(sizeKey, size); } catch (error) {}
+      });
+      document.getElementById("btn-font-larger").addEventListener("click", () => {
+        applySize(sizes[Math.min(sizes.length - 1, sizes.indexOf(size) + 1)]);
+        try { localStorage.setItem(sizeKey, size); } catch (error) {}
       });
     })();
   </script>
