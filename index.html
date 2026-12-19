@@ -774,6 +774,37 @@
       }
     }
 
+
+    /* Final Night-mode header control contrast overrides. */
+    body[data-appearance="night"] #interactive-app > header .appearance-switch,
+    body[data-appearance="night"] #interactive-app > header .reading-size-switch {
+      background: #302A30 !important;
+      background-color: #302A30 !important;
+      border: 1px solid #A98745 !important;
+    }
+    body[data-appearance="night"] #interactive-app > header .appearance-switch .appearance-btn,
+    body[data-appearance="night"] #interactive-app > header .reading-size-switch .reading-size-btn {
+      color: #FFE9B8 !important;
+      -webkit-text-fill-color: #FFE9B8 !important;
+      opacity: 1 !important;
+      text-shadow: 0 1px 2px #171216 !important;
+    }
+    body[data-appearance="night"] #interactive-app > header .appearance-switch .appearance-btn[aria-pressed="true"] {
+      background: #8A3545 !important;
+      color: #FFFFFF !important;
+      -webkit-text-fill-color: #FFFFFF !important;
+    }
+    body[data-appearance="night"] #interactive-app > header .reading-size-switch .reading-size-btn:disabled {
+      color: #C8B58F !important;
+      -webkit-text-fill-color: #C8B58F !important;
+      opacity: .65 !important;
+    }
+    body[data-appearance="night"] #interactive-app > header .flex.items-center.gap-2\.5 > div:last-child p,
+    body[data-appearance="night"] #interactive-app > header .flex.items-center.gap-2\.5 > div:last-child h1,
+    body[data-appearance="night"] #interactive-app > header .flex.items-center.gap-2\.5 > div:last-child h1 span {
+      color: #F8EBC7 !important;
+      -webkit-text-fill-color: #F8EBC7 !important;
+    }
   </style>
 </head>
 <body class="bg-pushti-pattern selection:bg-amber-200 selection:text-red-950">
