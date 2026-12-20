@@ -3262,5 +3262,146 @@
       });
     })();
   </script>
+
+  <!-- Private editor: database RLS remains the actual security boundary. -->
+  <button id="bethak-admin-open" type="button" aria-label="Open private Baithak admin"
+    style="position:fixed;right:12px;bottom:105px;z-index:80;border:1px solid #b88a2a;background:#6b1018;color:#fff4cf;border-radius:999px;padding:8px 12px;font:600 12px sans-serif;box-shadow:0 3px 12px #0002">Admin</button>
+  <div id="bethak-admin-modal" class="hidden" role="dialog" aria-modal="true" aria-labelledby="bethak-admin-title"
+    style="position:fixed;inset:0;z-index:200;background:#160b0bd9;overflow:auto;padding:18px;align-items:center;justify-content:center">
+    <section style="width:min(100%,620px);margin:auto;background:#fffaf0;color:#43131b;border:2px solid #c49a3a;border-radius:18px;padding:20px;box-shadow:0 18px 60px #0008">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+        <h2 id="bethak-admin-title" style="font-size:21px;font-weight:800">84 Baithak — Admin</h2>
+        <button id="bethak-admin-close" type="button" style="font-size:26px;padding:0 8px" aria-label="Close">×</button>
+      </div>
+      <p style="font-size:13px;color:#66514b;margin:4px 0 16px">Private editing access</p>
+      <div id="bethak-admin-login">
+        <label style="display:block;font-weight:700;margin:10px 0 5px" for="bethak-admin-email">Email</label>
+        <input id="bethak-admin-email" type="email" autocomplete="username" value="bhupeshm@gmail.com"
+          style="box-sizing:border-box;width:100%;padding:11px;border:1px solid #c9b98e;border-radius:9px;background:white">
+        <label style="display:block;font-weight:700;margin:12px 0 5px" for="bethak-admin-password">Password</label>
+        <input id="bethak-admin-password" type="password" autocomplete="current-password"
+          style="box-sizing:border-box;width:100%;padding:11px;border:1px solid #c9b98e;border-radius:9px;background:white">
+        <button id="bethak-admin-login-btn" type="button" style="margin-top:14px;background:#6b1018;color:white;padding:10px 18px;border-radius:9px;font-weight:700">Sign in</button>
+      </div>
+      <div id="bethak-admin-editor" class="hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin:8px 0 14px">
+          <span id="bethak-admin-session" style="font-size:12px;color:#66514b"></span>
+          <button id="bethak-admin-logout" type="button" style="text-decoration:underline">Sign out</button>
+        </div>
+        <label style="display:block;font-weight:700;margin:10px 0 5px" for="bethak-admin-number">Baithak number</label>
+        <select id="bethak-admin-number" style="box-sizing:border-box;width:100%;padding:11px;border:1px solid #c9b98e;border-radius:9px;background:white"></select>
+        <label style="display:block;font-weight:700;margin:10px 0 5px" for="bethak-admin-address">Address (English)</label>
+        <textarea id="bethak-admin-address" rows="3" style="box-sizing:border-box;width:100%;padding:10px;border:1px solid #c9b98e;border-radius:9px;background:white"></textarea>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <div><label style="display:block;font-weight:700;margin:10px 0 5px" for="bethak-admin-lat">Latitude</label><input id="bethak-admin-lat" type="number" step="any" style="box-sizing:border-box;width:100%;padding:10px;border:1px solid #c9b98e;border-radius:9px;background:white"></div>
+          <div><label style="display:block;font-weight:700;margin:10px 0 5px" for="bethak-admin-lng">Longitude</label><input id="bethak-admin-lng" type="number" step="any" style="box-sizing:border-box;width:100%;padding:10px;border:1px solid #c9b98e;border-radius:9px;background:white"></div>
+        </div>
+        <label style="display:block;font-weight:700;margin:10px 0 5px" for="bethak-admin-contact">Contact person</label>
+        <input id="bethak-admin-contact" type="text" style="box-sizing:border-box;width:100%;padding:10px;border:1px solid #c9b98e;border-radius:9px;background:white">
+        <label style="display:block;font-weight:700;margin:10px 0 5px" for="bethak-admin-phone">Phone</label>
+        <input id="bethak-admin-phone" type="text" style="box-sizing:border-box;width:100%;padding:10px;border:1px solid #c9b98e;border-radius:9px;background:white">
+        <button id="bethak-admin-save" type="button" style="margin-top:16px;background:#6b1018;color:white;padding:11px 20px;border-radius:9px;font-weight:800">Save Baithak details</button>
+      </div>
+      <p id="bethak-admin-message" role="status" aria-live="polite" style="font-size:13px;margin:14px 0 0;color:#66514b"></p>
+    </section>
+  </div>
+  <script>
+    (function () {
+      const SUPABASE_URL = "https://rjgektkqfeymklvkhdmp.supabase.co";
+      const PUBLIC_KEY = "sb_publishable__1WT2V4a0Ie9WAmCTARZvQ_9NZUdn96";
+      const ADMIN_EMAIL = "bhupeshm@gmail.com";
+      const el = id => document.getElementById("bethak-admin-" + id);
+      const modal = el("modal");
+      let accessToken = "";
+      let currentRows = [];
+      const message = text => { el("message").textContent = text; };
+      const headers = () => ({ apikey: PUBLIC_KEY, Authorization: "Bearer " + accessToken, "Content-Type": "application/json" });
+      function open() { modal.classList.remove("hidden"); modal.style.display = "flex"; }
+      function close() { modal.classList.add("hidden"); modal.style.display = "none"; }
+      function showEditor(email) {
+        el("login").classList.add("hidden");
+        el("editor").classList.remove("hidden");
+        el("session").textContent = "Signed in as " + email;
+      }
+      function populateSelect() {
+        const select = el("number");
+        select.innerHTML = "";
+        (window.BAITHAKS_DISPLAY_ORDER || []).forEach(item => {
+          const option = document.createElement("option");
+          option.value = String(item.displayNo);
+          option.textContent = "#" + String(item.displayNo).padStart(2, "0") + " — " + item.nameEn;
+          select.appendChild(option);
+        });
+      }
+      async function loadRow() {
+        const number = el("number").value;
+        const response = await fetch(SUPABASE_URL + "/rest/v1/bethak_details?select=bethak_no,address,latitude,longitude,contact_person,phone&bethak_no=eq." + encodeURIComponent(number), { headers: headers(), cache: "no-store" });
+        if (!response.ok) throw new Error("Could not load record (HTTP " + response.status + "). Check the admin RLS SELECT policy.");
+        const rows = await response.json();
+        const row = rows[0] || {};
+        el("address").value = row.address || "";
+        el("lat").value = row.latitude ?? "";
+        el("lng").value = row.longitude ?? "";
+        el("contact").value = row.contact_person || "";
+        el("phone").value = row.phone || "";
+        message(rows.length ? "Record loaded." : "No database row exists for this number yet.");
+      }
+      el("open").addEventListener("click", open);
+      el("close").addEventListener("click", close);
+      el("login-btn").addEventListener("click", async () => {
+        const email = el("email").value.trim().toLowerCase();
+        if (email !== ADMIN_EMAIL) { message("This email is not authorised."); return; }
+        const password = el("password").value;
+        if (!password) { message("Enter your Supabase Auth password."); return; }
+        el("login-btn").disabled = true;
+        try {
+          const response = await fetch(SUPABASE_URL + "/auth/v1/token?grant_type=password", {
+            method: "POST", headers: { apikey: PUBLIC_KEY, "Content-Type": "application/json" },
+            body: JSON.stringify({ email, password })
+          });
+          const result = await response.json();
+          if (!response.ok || !result.access_token) throw new Error(result.msg || result.message || "Sign-in failed.");
+          if ((result.user?.email || "").toLowerCase() !== ADMIN_EMAIL) throw new Error("This account is not authorised.");
+          accessToken = result.access_token;
+          showEditor(email);
+          populateSelect();
+          await loadRow();
+        } catch (error) { message(error.message); }
+        finally { el("login-btn").disabled = false; }
+      });
+      el("number").addEventListener("change", () => loadRow().catch(error => message(error.message)));
+      el("save").addEventListener("click", async () => {
+        if (!accessToken) { message("Please sign in again."); return; }
+        const number = Number(el("number").value);
+        const latText = el("lat").value.trim(), lngText = el("lng").value.trim();
+        const latitude = latText === "" ? null : Number(latText);
+        const longitude = lngText === "" ? null : Number(lngText);
+        if ((latitude === null) !== (longitude === null)) { message("Enter both latitude and longitude, or leave both blank."); return; }
+        if (latitude !== null && (!Number.isFinite(latitude) || latitude < -90 || latitude > 90 || !Number.isFinite(longitude) || longitude < -180 || longitude > 180)) { message("Please enter valid coordinates."); return; }
+        const payload = { address: el("address").value.trim(), latitude, longitude, contact_person: el("contact").value.trim(), phone: el("phone").value.trim() };
+        el("save").disabled = true;
+        try {
+          const response = await fetch(SUPABASE_URL + "/rest/v1/bethak_details?bethak_no=eq." + number, {
+            method: "PATCH", headers: { ...headers(), Prefer: "return=representation" }, body: JSON.stringify(payload)
+          });
+          if (!response.ok) { const detail = await response.text(); throw new Error("Save failed (HTTP " + response.status + "): " + detail); }
+          const saved = await response.json();
+          if (!saved.length) throw new Error("No row was updated. Confirm this Baithak exists in bethak_details.");
+          message("Saved Baithak #" + number + ". Refresh the public page to see the changes.");
+        } catch (error) { message(error.message); }
+        finally { el("save").disabled = false; }
+      });
+      el("logout").addEventListener("click", async () => {
+        try { await fetch(SUPABASE_URL + "/auth/v1/logout", { method: "POST", headers: headers() }); } catch (error) {}
+        accessToken = "";
+        el("editor").classList.add("hidden");
+        el("login").classList.remove("hidden");
+        el("password").value = "";
+        message("Signed out.");
+      });
+      modal.style.display = "none";
+    })();
+  </script>
+
 </body>
 </html>
