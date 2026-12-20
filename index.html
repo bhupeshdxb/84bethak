@@ -3349,7 +3349,7 @@
         message(rows.length ? "Record loaded. Existing site address and map details are prefilled where the database is blank." : "No database row exists for this number yet.");
       }
       // The editor is available only at /admin; no public-page launcher is shown.
-      if (window.location.pathname.replace(/\\/+$/, "") === "/admin") open();
+      if (window.location.pathname === "/admin" || window.location.pathname === "/admin/") open();
       el("close").addEventListener("click", close);
       el("login-btn").addEventListener("click", async () => {
         const email = el("email").value.trim().toLowerCase();
