@@ -2959,6 +2959,8 @@
           const reader = new FileReader();
           reader.onload = function (ev) {
             customPhotos[pendingUploadId] = ev.target.result;
+            const uploadedSlides = getBaithakPhotoSlides({ id: pendingUploadId });
+            activeBaithakPhotoIndexes[pendingUploadId] = uploadedSlides.length - 1;
             try {
               localStorage.setItem("pushti_84_custom_photos", JSON.stringify(customPhotos));
             } catch (err) {}
