@@ -144,34 +144,33 @@
       body.handbook-printing #print-all-container { display: none !important; }
       body.handbook-printing #print-handbook-container { display: block !important; }
       body.handbook-printing .handbook-print-page {
-        box-sizing: border-box; width: 100%; min-height: 190mm; padding: 5mm;
+        box-sizing: border-box; width: 100%; min-height: 0; padding: 2mm; margin: 0;
         background: #fff !important; color: #29231f !important;
         border: 1px solid #d5ad58; page-break-after: always; break-after: page;
-        page-break-inside: avoid; break-inside: avoid;
+        page-break-inside: auto; break-inside: auto; font-size: 7pt; line-height: 1.16;
         -webkit-print-color-adjust: exact; print-color-adjust: exact;
       }
       body.handbook-printing .handbook-print-page:last-child { page-break-after: auto; break-after: auto; }
       body.handbook-printing .handbook-print-page h1,
       body.handbook-printing .handbook-print-page h2 { color: #741b2b !important; }
-      body.handbook-printing .handbook-photo-grid {
-        display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; margin: 3mm 0;
-      }
-      body.handbook-printing .handbook-photo-grid img {
-        width: 100%; height: 43mm; object-fit: cover; border: 1px solid #d5ad58; border-radius: 2mm;
-      }
-      body.handbook-printing .handbook-photo-grid img:first-child { grid-column: 1 / -1; height: 58mm; }
-      body.handbook-printing .handbook-section { border: 1px solid #e6d5ae; border-radius: 2mm; padding: 2.5mm; margin-top: 2.5mm; }
-      body.handbook-printing .handbook-contact { margin-top: 3mm; padding: 3mm; border: 1px solid #d5ad58; background: #fffaf0 !important; }
-      body.handbook-printing .handbook-write-line { border-bottom: 1px solid #777; height: 8mm; margin-top: 2mm; }
-      body.handbook-printing .handbook-map { border: 1px solid #d5ad58; padding: 2.5mm; margin-top: 2.5mm; }
-      body.handbook-printing .handbook-print-page p { margin-top: 1mm; }
+      body.handbook-printing .handbook-photo-grid { display:block; margin:1.5mm 0; }
+      body.handbook-printing .handbook-photo-grid img { display:block; width:100%; height:27mm; object-fit:contain; border:1px solid #d5ad58; border-radius:1mm; }
+      body.handbook-printing .handbook-cover-print .mt-4 { display:none !important; }
+      body.handbook-printing .handbook-qr-row { display:flex; align-items:center; gap:3mm; margin-top:1mm; font-size:6.5pt; }
+      body.handbook-printing .handbook-address-qr { width:20mm; height:20mm; object-fit:contain; border:0; }
+      body.handbook-printing .handbook-section, body.handbook-printing .handbook-map { padding:1.2mm; margin-top:1.2mm; border-radius:1mm; }
+      body.handbook-printing .handbook-contact { margin-top:1mm; padding:1mm; }
+      body.handbook-printing .handbook-write-line { height:3mm; margin-top:0.5mm; }
+      body.handbook-printing .handbook-print-page h1 { font-size:10.5pt !important; margin:0.8mm 0 0 !important; }
+      body.handbook-printing .handbook-print-page h2 { font-size:7.5pt !important; }
+      body.handbook-printing .handbook-print-page p { margin:0.7mm 0; line-height:1.2; }
+      body.handbook-printing .handbook-print-page hr { margin:1mm 0 !important; }
+      body.handbook-printing .handbook-map { border:1px solid #d5ad58; }
+      body.handbook-printing .handbook-print-page p { margin-top:0.7mm; }
     }
 
     @media print {
-      @page {
-        size: A5 portrait;
-        margin: 6mm;
-      }
+      @page { size: A5 portrait; margin:4mm; }
 
       html, body {
         background: #FFFFFF !important;
@@ -998,7 +997,8 @@
 
     <!-- Bilingual Note & Disclosure overlay; does not add a flip-book page. -->
     <div id="disclosure-modal" class="hidden no-print fixed inset-0 z-[70] bg-black/55 backdrop-blur-sm items-center justify-center p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="disclosure-modal-title"><div class="w-full max-w-2xl max-h-[86vh] overflow-y-auto rounded-2xl border-2 border-[#D5AD58] bg-[#FFFEFA] shadow-2xl"><div class="sticky top-0 z-10 flex items-center justify-between gap-3 px-4 py-3 border-b border-[#E9D8B5] bg-[#F7F0E3]"><h2 id="disclosure-modal-title" class="font-guj-serif text-base sm:text-lg font-bold text-[#741B2B]">॥ નમ્ર નોંધ અને સ્પષ્ટતા ॥</h2><button id="btn-close-disclosure" type="button" class="shrink-0 rounded-lg bg-[#741B2B] px-3 py-2 text-xs font-bold text-white">✕ <span id="disclosure-close-label">બંધ કરો</span></button></div><div class="p-3 sm:p-5 space-y-3">
-      <section class="rounded-xl border border-[#E9D8B5] bg-[#FFFCF5] p-3"><h3 class="font-guj-serif text-sm font-bold text-[#741B2B] mb-1">બેઠકજીના ક્રમ અંગે (About Numbering)</h3><p class="disclosure-gu font-guj text-xs leading-relaxed text-[#332A25]">વિવિધ પ્રાચીન ગ્રંથો, વાર્તા સાહિત્ય અને યાત્રા-માર્ગદર્શિકાઓમાં ૮૪ બેઠકજીનો ક્રમ (નંબર) ભૌગોલિક સુવિધા અથવા પરિક્રમાના માર્ગ મુજબ થોડો અલગ-અલગ જોવા મળે છે. આ ડિજિટલ પુસ્તિકામાં એક પ્રચલિત પરંપરાગત ક્રમને અનુસરવામાં આવ્યો છે, પરંતુ દરેક બેઠકજીનો મહિમા અને પવિત્રતા સમાન છે.</p><p class="disclosure-en font-serif-body text-xs leading-relaxed text-[#51443A]">Across traditional texts, Varta literature, and pilgrimage guides, the numbering sequence of the 84 Baithakjis varies slightly depending on geographical grouping or the route of parikrama. This digital booklet follows one widely used order; every sacred Baithakji holds equal spiritual reverence.</p></section>
+      <section class="rounded-xl border border-[#E9D8B5] bg-[#FFFCF5] p-3"><h3 class="font-guj-serif text-sm font-bold text-[#741B2B] mb-1">બેઠકજીના ક્રમ અંગે (About Numbering)</h3><p class="disclosure-gu font-guj text-xs leading-relaxed text-[#332A25]">વિવિધ પ્રાચીન ગ્રંથો, વાર્તા સાહિત્ય અને યાત્રા-માર્ગદર્શિકાઓમાં ૮૪ બેઠકજીનો ક્રમ (નંબર) ભૌગોલિક સુવિધા અથવા પરિક્રમાના માર્ગ મુજબ થોડો અલગ-અલગ જોવા મળે છે. આ ડિજિટલ પુસ્તિકામાં એક પ્રચલિત પરંપરાગત ક્રમને અનુસરવામાં આવ્યો છે, પરંતુ દરેક બેઠકજીનો મહિમા અને પવિત્રતા સમાન છે.</p><p class="disclosure-en font-serif-body text-xs leading-relaxed text-[#51443A]">Across traditional texts, Varta literature, and pilgrimage guides, the numbering sequence of the 84 Baithakjis varies slightly depending on geographical grouping or the route of parikrama. This digital booklet follows one widely used order; every sacred Baithakji holds equal spiritual reverence.</p><section class="rounded-xl border border-[#E9D8B5] bg-[#FFFCF5] p-3"><h3 class="font-guj-serif text-sm font-bold text-[#741B2B] mb-1">સંપર્ક નંબર અંગે • Contact Telephone Numbers</h3><p class="disclosure-gu font-guj text-xs leading-relaxed text-[#332A25]">પૂરક સરનામા સંદર્ભમાં આપેલા સંપર્ક નંબર અહીં જેમ મળ્યા તેમ પુનઃપ્રસ્તુત કર્યા છે. સમય જતાં તેમાં ફેરફાર થયો હોઈ શકે છે અને દરેક નંબર હાલ કાર્યરત છે તેની ખાતરી આપી શકાતી નથી. સંપર્ક કરતાં પહેલાં કૃપા કરીને નંબરની ચકાસણી કરશો.</p><p class="disclosure-en text-xs leading-relaxed text-[#332A25]">Contact telephone numbers have been reproduced as supplied in the supplementary address reference. They may have changed over time, and we cannot guarantee that every number is current or active. Please verify the details before relying on them.</p></section>
+      </section>
       <section class="rounded-xl border border-[#E9D8B5] bg-[#FFFCF5] p-3"><h3 class="font-guj-serif text-sm font-bold text-[#741B2B] mb-1">પ્રગટ અને ગુપ્ત સ્થાનો (Pragat &amp; Gupt Sites)</h3><p class="disclosure-gu font-guj text-xs leading-relaxed text-[#332A25]">અહીં દર્શાવેલા સ્થાન, નકશા અને ટૂંકી કથાઓ ભક્તોની સુવિધા અને માનસી દર્શન માટે સંકલિત કરવામાં આવ્યા છે. કેટલીક ગુપ્ત બેઠકજી વન, નદી કે પર્વત ક્ષેત્રોમાં હોવાથી તેમના સ્થાનમાં સ્થાનિક માન્યતા મુજબ નજીવો તફાવત હોઈ શકે છે.</p><p class="disclosure-en font-serif-body text-xs leading-relaxed text-[#51443A]">Locations, maps, and brief stories are compiled to assist devotees in yatra planning and Manasi Darshan. For certain Gupt (unmanifested) sites in forests, rivers, or hills, exact spots may vary slightly per local tradition.</p></section>
       <section class="rounded-xl border border-[#E9D8B5] bg-[#FFFCF5] p-3"><h3 class="font-guj-serif text-sm font-bold text-[#741B2B] mb-1">નમ્ર વિનંતી (Humble Request)</h3><p class="disclosure-gu font-guj text-xs leading-relaxed text-[#332A25]">આ સંકલનમાં જાણતા-અજાણતા કોઈ ભૂલ કે ક્ષતિ રહી ગઈ હોય તો શ્રી મહાપ્રભુજી તથા સર્વ વૈષ્ણવજનો ક્ષમા કરશો. પ્રત્યક્ષ યાત્રા પહેલાં સ્થાનિક વૈષ્ણવો અથવા હવેલીમાંથી સમય અને માર્ગની ખાતરી કરી લેવી.</p><p class="disclosure-en font-serif-body text-xs leading-relaxed text-[#51443A]">Should any inadvertent error appear in this compilation, we humbly seek forgiveness from Shri Mahaprabhuji and all Vaishnavas. Before traveling in person, please confirm local timings and routes with nearby havelis or devotees.</p></section>
       <p class="text-center border-t border-[#E9D8B5] pt-3 font-guj-serif text-xs sm:text-sm font-bold text-[#741B2B]">॥ શ્રી કૃષ્ણઃ શરણં મમ • Shri Krishnah Sharanam Mama ॥</p></div></div></div>
@@ -1188,7 +1188,7 @@
 
     const BAITHAKS_DATA = [
       {
-        id: 1, lat: 27.4342, lng: 77.7214, region: "BRAJ", regionEn: "Braj Mandal (1–22)", regionGu: "વ્રજ મંડળ (૧–૨૨)",
+        id: 1, displayNo: 1, lat: 27.4342, lng: 77.7214, region: "BRAJ", regionEn: "Braj Mandal (1–22)", regionGu: "વ્રજ મંડળ (૧–૨૨)",
         status: "Pragat", photoType: "SITE", photoUrl: PHOTOS.gokulGhat, scene: "ghat",
         nameEn: "Shrimad Gokul — Shri Govind Ghat", nameGu: "શ્રીમદ્ ગોકુલ — શ્રી ગોવિંદઘાટની બેઠકજી",
         locEn: "Govind Ghat, Gokul, Dist. Mathura, Uttar Pradesh – 281303", locGu: "ગોવિંદઘાટ, ગોકુલ, જિ. મથુરા, ઉત્તર પ્રદેશ – ૨૮૧૩૦૩",
@@ -1199,7 +1199,7 @@
         contactEn: "Sureshbhai Mukhiyaji: +91 93587 06176 | Amitbhai: +91 96756 13532", contactGu: "સુરેશભાઈ મુખિયાજી: +91 93587 06176 | અમિતભાઈ: +91 96756 13532"
       },
       {
-        id: 2, lat: 27.4368, lng: 77.7235, region: "BRAJ", regionEn: "Braj Mandal (1–22)", regionGu: "વ્રજ મંડળ (૧–૨૨)",
+        id: 2, displayNo: 2, lat: 27.4368, lng: 77.7235, region: "BRAJ", regionEn: "Braj Mandal (1–22)", regionGu: "વ્રજ મંડળ (૧–૨૨)",
         status: "Pragat", photoType: "TIRTHA", photoUrl: PHOTOS.gokulGhat, scene: "temple",
         nameEn: "Gokul — Shri Badi Bhitar Baithakji", nameGu: "શ્રી ગોકુલ — શ્રી બડી ભીતર બેઠકજી",
         locEn: "Near Shri Navneet Priyaji Haveli, Gokul, Dist. Mathura, UP", locGu: "શ્રી નવનીતપ્રિયાજી હવેલી પાસે, ગોકુલ, જિ. મથુરા, ઉ.પ્ર.",
@@ -1210,7 +1210,7 @@
         contactEn: "Gokul Haveli Mukhiyaji Office (Inquire at Govind Ghat Mandir)", contactGu: "ગોકુલ હવેલી મુખિયાજી કાર્યાલય (ગોવિંદઘાટ મંદિર ખાતે સંપર્ક)"
       },
       {
-        id: 3, lat: 27.4375, lng: 77.7241, region: "BRAJ", regionEn: "Braj Mandal (1–22)", regionGu: "વ્રજ મંડળ (૧–૨૨)",
+        id: 3, displayNo: 3, lat: 27.4375, lng: 77.7241, region: "BRAJ", regionEn: "Braj Mandal (1–22)", regionGu: "વ્રજ મંડળ (૧–૨૨)",
         status: "Pragat", photoType: "TIRTHA", photoUrl: PHOTOS.gokulGhat, scene: "temple",
         nameEn: "Gokul — Shri Shayya Mandir / Dwarikadhish Baithak", nameGu: "શ્રી ગોકુલ — શ્રી શય્યા મંદિર / દ્વારિકાધીશ બેઠકજી",
         locEn: "Gokul Town, Dist. Mathura, Uttar Pradesh", locGu: "ગોકુલ નગર, જિ. મથુરા, ઉત્તર પ્રદેશ",
@@ -1221,7 +1221,7 @@
         contactEn: "Local Haveli Mukhiyaji Office, Gokul", contactGu: "સ્થાનિક હવેલી મુખિયાજી કાર્યાલય, ગોકુલ"
       },
       {
-        id: 4, lat: 27.5844, lng: 77.7056, region: "BRAJ", regionEn: "Braj Mandal (1–22)", regionGu: "વ્રજ મંડળ (૧–૨૨)",
+        id: 4, displayNo: 4, lat: 27.5844, lng: 77.7056, region: "BRAJ", regionEn: "Braj Mandal (1–22)", regionGu: "વ્રજ મંડળ (૧–૨૨)",
         status: "Pragat", photoType: "TIRTHA", photoUrl: PHOTOS.vrindavan, scene: "grove",
         nameEn: "Shri Vrindavan — Bansivat Baithakji", nameGu: "શ્રી વૃંદાવન — શ્રી બંસીવટની બેઠકજી",
         locEn: "Bansivat, Yamuna Bank, Vrindavan, Dist. Mathura, UP – 281121", locGu: "બંસીવટ, યમુના કિનારે, વૃંદાવન, જિ. મથુરા, ઉ.પ્ર. – ૨૮૧૧૨૧",
@@ -1232,7 +1232,7 @@
         contactEn: "Vrindavan Bansivat Baithakji Mukhiyaji (Bansivat, Vrindavan)", contactGu: "વૃંદાવન બંસીવટ બેઠકજી મુખિયાજી (બંસીવટ, વૃંદાવન)"
       },
       {
-        id: 5, lat: 27.5048, lng: 77.6845, region: "BRAJ", regionEn: "Braj Mandal (1–22)", regionGu: "વ્રજ મંડળ (૧–૨૨)",
+        id: 5, displayNo: 5, lat: 27.5048, lng: 77.6845, region: "BRAJ", regionEn: "Braj Mandal (1–22)", regionGu: "વ્રજ મંડળ (૧–૨૨)",
         status: "Pragat", photoType: "SITE", photoUrl: PHOTOS.vishramGhat, scene: "ghat",
         nameEn: "Shri Mathura — Vishram Ghat Baithakji", nameGu: "શ્રી મથુરા — શ્રી વિશ્રામઘાટની બેઠકજી",
         locEn: "Vishram Ghat, Yamuna Bank, Mathura, Uttar Pradesh – 281001", locGu: "વિશ્રામઘાટ, યમુના કિનારે, મથુરા, ઉત્તર પ્રદેશ – ૨૮૧૦૦૧",
@@ -1243,7 +1243,7 @@
         contactEn: "Mathura Vishram Ghat Baithakji Mukhiyaji (Vishram Ghat, Mathura)", contactGu: "મથુરા વિશ્રામઘાટ બેઠકજી મુખિયાજી (વિશ્રામઘાટ, મથુરા)"
       },
       {
-        id: 6, lat: 27.4931, lng: 77.6258, region: "BRAJ", regionEn: "Braj Mandal (1–22)", regionGu: "વ્રજ મંડળ (૧–૨૨)",
+        id: 6, displayNo: 6, lat: 27.4931, lng: 77.6258, region: "BRAJ", regionEn: "Braj Mandal (1–22)", regionGu: "વ્રજ મંડળ (૧–૨૨)",
         status: "Pragat", photoType: "TIRTHA", photoUrl: PHOTOS.vrindavan, scene: "grove",
         nameEn: "Shri Madhuvan (Maholi)", nameGu: "શ્રી મધુવન (મહોલી)",
         locEn: "Village Maholi, Dist. Mathura, Uttar Pradesh", locGu: "ગામ મહોલી, જિ. મથુરા, ઉત્તર પ્રદેશ",
@@ -1254,7 +1254,7 @@
         contactEn: "Madhuvan Baithakji Caretaker (Village Maholi, Mathura)", contactGu: "મધુવન બેઠકજી સેવક (ગામ મહોલી, મથુરા)"
       },
       {
-        id: 7, lat: 27.4725, lng: 77.6012, region: "BRAJ", regionEn: "Braj Mandal (1–22)", regionGu: "વ્રજ મંડળ (૧–૨૨)",
+        id: 7, displayNo: 7, lat: 27.4725, lng: 77.6012, region: "BRAJ", regionEn: "Braj Mandal (1–22)", regionGu: "વ્રજ મંડળ (૧–૨૨)",
         status: "Pragat", photoType: "TIRTHA", photoUrl: PHOTOS.kusumSarovar, scene: "river",
         nameEn: "Shri Kumudvan (Kamodvan)", nameGu: "શ્રી કુમુદવન (કામોદવન)",
         locEn: "Near Unchagaon / Radhakund–Mathura Road, Dist. Mathura, UP", locGu: "ઊંચાગામ / રાધાકુંડ-મથુરા માર્ગ પાસે, જિ. મથુરા, ઉ.પ્ર.",
@@ -1265,7 +1265,7 @@
         contactEn: "Kumudvan Baithakji Mukhiyaji (Braj Parikrama Marg, Mathura)", contactGu: "કુમુદવન બેઠકજી મુખિયાજી (વ્રજ પરિક્રમા માર્ગ, મથુરા)"
       },
       {
-        id: 8, lat: 27.5189, lng: 77.5964, region: "BRAJ", regionEn: "Braj Mandal (1–22)", regionGu: "વ્રજ મંડળ (૧–૨૨)",
+        id: 8, displayNo: 8, lat: 27.5189, lng: 77.5964, region: "BRAJ", regionEn: "Braj Mandal (1–22)", regionGu: "વ્રજ મંડળ (૧–૨૨)",
         status: "Pragat", photoType: "TIRTHA", photoUrl: PHOTOS.kusumSarovar, scene: "grove",
         nameEn: "Shri Bahulavan (Bati)", nameGu: "શ્રી બહુલાવન (બાટી)",
         locEn: "Village Bati, near Radhakund Road, Dist. Mathura, UP", locGu: "ગામ બાટી, રાધાકુંડ માર્ગ પાસે, જિ. મથુરા, ઉ.પ્ર.",
@@ -1276,7 +1276,7 @@
         contactEn: "Bahulavan Baithakji Caretaker (Village Bati, Mathura)", contactGu: "બહુલાવન બેઠકજી સેવક (ગામ બાટી, મથુરા)"
       },
       {
-        id: 9, lat: 27.5256, lng: 77.4912, region: "BRAJ", regionEn: "Braj Mandal (1–22)", regionGu: "વ્રજ મંડળ (૧–૨૨)",
+        id: 9, displayNo: 9, lat: 27.5256, lng: 77.4912, region: "BRAJ", regionEn: "Braj Mandal (1–22)", regionGu: "વ્રજ મંડળ (૧–૨૨)",
         status: "Pragat", photoType: "SITE", photoUrl: PHOTOS.radhaKund, scene: "river",
         nameEn: "Shri Radhakrishna Kund (Radhakund)", nameGu: "શ્રી રાધાકૃષ્ણ કુંડ (રાધાકુંડ)",
         locEn: "Shri Radhakund, Govardhan Parikrama Marg, Dist. Mathura, UP – 281504", locGu: "શ્રી રાધાકુંડ, ગોવર્ધન પરિક્રમા માર્ગ, જિ. મથુરા, ઉ.પ્ર. – ૨૮૧૫૦૪",
@@ -1287,18 +1287,18 @@
         contactEn: "Radhakund Baithakji Mukhiyaji (Sangam Ghat, Radhakund, Mathura)", contactGu: "રાધાકુંડ બેઠકજી મુખિયાજી (સંગમ ઘાટ, રાધાકુંડ, મથુરા)"
       },
       {
-        id: 10, lat: 27.4967, lng: 77.4658, region: "BRAJ", regionEn: "Braj Mandal (1–22)", regionGu: "વ્રજ મંડળ (૧–૨૨)",
+        id: 10, displayNo: 10, lat: 27.4967, lng: 77.4658, region: "BRAJ", regionEn: "Braj Mandal (1–22)", regionGu: "વ્રજ મંડળ (૧–૨૨)",
         status: "Pragat", photoType: "SITE", photoUrl: PHOTOS.kusumSarovar, scene: "river",
         nameEn: "Shri Govardhan — Mansi Ganga", nameGu: "શ્રી ગોવર્ધન — શ્રી માનસી ગંગાની બેઠકજી",
         locEn: "Mansi Ganga Ghat, Govardhan Town, Dist. Mathura, UP – 281502", locGu: "માનસી ગંગા ઘાટ, ગોવર્ધન, જિ. મથુરા, ઉ.પ્ર. – ૨૮૧૫૦૨",
         impEn: "Beside the sacred lake manifested from Shri Krishna's mind (Manas), Mahaprabhuji delivered a 7-day Bhagavatam discourse. From the banks of Mansiganga, he is also remembered as beginning the parikrama of Shri Girirajji.",
         impGu: "શ્રીકૃષ્ણના મનમાંથી પ્રગટ થયેલી પવિત્ર માનસી ગંગાના તટે શ્રી મહાપ્રભુજીએ સાત દિવસ ભાગવત કથા કરી. માનસી ગંગાના તટેથી શ્રી મહાપ્રભુજીએ ગિરિરાજજીની પરિક્રમાનો પ્રારંભ કર્યો હોવાનું પણ સ્મરણ થાય છે.",
-        specEn: "Located near Chakleshwar Mahadev and Haridevji Temple in Govardhan.",
-        specGu: "ગોવર્ધનમાં ચકલેશ્વર મહાદેવ અને હરિદેવજી મંદિર પાસે સ્થિત.",
+        specEn: "Nathdwara lists two Baithaks at Mansi Ganga, at Vallabh Ghat near Chakleshwar. This record represents the Mansi Ganga location; both seats should be understood within this sacred area.",
+        specGu: "નાથદ્વારા યાદીમાં માનસી ગંગા ખાતે બે બેઠકજી દર્શાવેલ છે, વલ્લભઘાટ પાસે ચકલેશ્વર નજીક. આ નોંધ માનસી ગંગા ક્ષેત્રની છે; બંને બેઠકજી આ પવિત્ર વિસ્તારમાં સમજવા.",
         contactEn: "Govardhan Mansi Ganga Baithakji Mukhiyaji (Govardhan)", contactGu: "ગોવર્ધન માનસી ગંગા બેઠકજી મુખિયાજી (ગોવર્ધન)"
       },
       {
-        id: 11, lat: 27.4812, lng: 77.4589, region: "BRAJ", regionEn: "Braj Mandal (1–22)", regionGu: "વ્રજ મંડળ (૧–૨૨)",
+        id: 11, displayNo: 11, lat: 27.4812, lng: 77.4589, region: "BRAJ", regionEn: "Braj Mandal (1–22)", regionGu: "વ્રજ મંડળ (૧–૨૨)",
         status: "Pragat", photoType: "TIRTHA", photoUrl: PHOTOS.kusumSarovar, scene: "river",
         nameEn: "Shri Chandra Sarovar (Parasoli)", nameGu: "શ્રી ચંદ્રસરોવર — પરાસોલી",
         locEn: "Village Parasoli, Govardhan Parikrama Marg, Dist. Mathura, UP", locGu: "ગામ પરાસોલી, ગોવર્ધન પરિક્રમા માર્ગ, જિ. મથુરા, ઉ.પ્ર.",
@@ -1309,7 +1309,7 @@
         contactEn: "Parasoli Chandra Sarovar Baithakji Mukhiyaji (Parasoli, Govardhan)", contactGu: "પરાસોલી ચંદ્રસરોવર બેઠકજી મુખિયાજી (પરાસોલી, ગોવર્ધન)"
       },
       {
-        id: 12, lat: 27.4721, lng: 77.4552, region: "BRAJ", regionEn: "Braj Mandal (1–22)", regionGu: "વ્રજ મંડળ (૧–૨૨)",
+        id: 12, displayNo: 12, lat: 27.4721, lng: 77.4552, region: "BRAJ", regionEn: "Braj Mandal (1–22)", regionGu: "વ્રજ મંડળ (૧–૨૨)",
         status: "Pragat", photoType: "TIRTHA", photoUrl: PHOTOS.kusumSarovar, scene: "mountain",
         nameEn: "Shri Anyor (Saddu Pande's House)", nameGu: "શ્રી આન્યોર — સદુપાંડેનું ઘર",
         locEn: "Village Anyor, Govardhan Parikrama Marg, Dist. Mathura, UP", locGu: "ગામ આન્યોર, ગોવર્ધન પરિક્રમા માર્ગ, જિ. મથુરા, ઉ.પ્ર.",
@@ -1320,7 +1320,7 @@
         contactEn: "Anyor Baithakji Mukhiyaji (Parikrama Marg, Anyor, Govardhan)", contactGu: "આન્યોર બેઠકજી મુખિયાજી (પરિક્રમા માર્ગ, આન્યોર, ગોવર્ધન)"
       },
       {
-        id: 13, lat: 27.4765, lng: 77.4578, region: "BRAJ", regionEn: "Braj Mandal (1–22)", regionGu: "વ્રજ મંડળ (૧–૨૨)",
+        id: 13, displayNo: 13, lat: 27.4765, lng: 77.4578, region: "BRAJ", regionEn: "Braj Mandal (1–22)", regionGu: "વ્રજ મંડળ (૧–૨૨)",
         status: "Pragat", photoType: "TIRTHA", photoUrl: PHOTOS.kusumSarovar, scene: "river",
         nameEn: "Shri Govind Kund (Govardhan)", nameGu: "શ્રી ગોવિંદકુંડ (ગોવર્ધન)",
         locEn: "Govind Kund, near Anyor, Govardhan, Dist. Mathura, UP", locGu: "ગોવિંદકુંડ, આન્યોર પાસે, ગોવર્ધન, જિ. મથુરા, ઉ.પ્ર.",
@@ -1331,7 +1331,7 @@
         contactEn: "Govind Kund Baithakji Mukhiyaji (Govardhan, Mathura)", contactGu: "ગોવિંદકુંડ બેઠકજી મુખિયાજી (ગોવર્ધન, મથુરા)"
       },
       {
-        id: 14, lat: 27.4889, lng: 77.4545, region: "BRAJ", regionEn: "Braj Mandal (1–22)", regionGu: "વ્રજ મંડળ (૧–૨૨)",
+        id: 14, displayNo: 14, lat: 27.4889, lng: 77.4545, region: "BRAJ", regionEn: "Braj Mandal (1–22)", regionGu: "વ્રજ મંડળ (૧–૨૨)",
         status: "Pragat", photoType: "TIRTHA", photoUrl: PHOTOS.kusumSarovar, scene: "mountain",
         nameEn: "Shri Sundar Shila (Jatipura)", nameGu: "શ્રી સુંદરશિલા — જતીપુરા",
         locEn: "Jatipura, Govardhan Parikrama Marg, Dist. Mathura, UP – 281502", locGu: "જતીપુરા, ગોવર્ધન પરિક્રમા માર્ગ, જિ. મથુરા, ઉ.પ્ર. – ૨૮૧૫૦૨",
@@ -1342,7 +1342,7 @@
         contactEn: "Jatipura Sundar Shila Baithakji Mukhiyaji (Jatipura, Govardhan)", contactGu: "જતીપુરા સુંદરશિલા બેઠકજી મુખિયાજી (જતીપુરા, ગોવર્ધન)"
       },
       {
-        id: 15, lat: 27.4895, lng: 77.4551, region: "BRAJ", regionEn: "Braj Mandal (1–22)", regionGu: "વ્રજ મંડળ (૧–૨૨)",
+        id: 15, displayNo: 15, lat: 27.4895, lng: 77.4551, region: "BRAJ", regionEn: "Braj Mandal (1–22)", regionGu: "વ્રજ મંડળ (૧–૨૨)",
         status: "Pragat", photoType: "TIRTHA", photoUrl: PHOTOS.kusumSarovar, scene: "mountain",
         nameEn: "Atop Shri Girirajji — Mukharvind / Shrinathji Mandir", nameGu: "શ્રી ગિરિરાજજી ઉપર — મુખારવિંદ / શ્રીનાથજી મંદિર બેઠકજી",
         locEn: "Summit of Shri Giriraj Govardhan, Jatipura, Dist. Mathura, UP", locGu: "શ્રી ગિરિરાજ ગોવર્ધન પર્વત ઉપર, જતીપુરા, જિ. મથુરા, ઉ.પ્ર.",
@@ -1353,7 +1353,7 @@
         contactEn: "Jatipura Baithakji Mukhiyaji (Foothills of Girirajji, Jatipura)", contactGu: "જતીપુરા બેઠકજી મુખિયાજી (ગિરિરાજ તળેટી, જતીપુરા)"
       },
       {
-        id: 16, lat: 27.6485, lng: 77.3762, region: "BRAJ", regionEn: "Braj Mandal (1–22)", regionGu: "વ્રજ મંડળ (૧–૨૨)",
+        id: 16, displayNo: 17, lat: 27.6485, lng: 77.3762, region: "BRAJ", regionEn: "Braj Mandal (1–22)", regionGu: "વ્રજ મંડળ (૧–૨૨)",
         status: "Pragat", photoType: "SITE", photoUrl: PHOTOS.barsana, scene: "grove",
         nameEn: "Shri Gahvarvan (Barsana)", nameGu: "શ્રી ગેહવરવન — બરસાના",
         locEn: "Gahvarvan Parikrama Marg, Barsana, Dist. Mathura, UP – 281405", locGu: "ગેહવરવન પરિક્રમા માર્ગ, બરસાના, જિ. મથુરા, ઉ.પ્ર. – ૨૮૧૪૦૫",
@@ -1364,7 +1364,7 @@
         contactEn: "Barsana Gahvarvan Baithakji Mukhiyaji (Barsana, Mathura)", contactGu: "બરસાના ગેહવરવન બેઠકજી મુખિયાજી (બરસાના, મથુરા)"
       },
       {
-        id: 17, lat: 27.6834, lng: 77.4012, region: "BRAJ", regionEn: "Braj Mandal (1–22)", regionGu: "વ્રજ મંડળ (૧–૨૨)",
+        id: 17, displayNo: 18, lat: 27.6834, lng: 77.4012, region: "BRAJ", regionEn: "Braj Mandal (1–22)", regionGu: "વ્રજ મંડળ (૧–૨૨)",
         status: "Pragat", photoType: "TIRTHA", photoUrl: PHOTOS.barsana, scene: "grove",
         nameEn: "Shri Sanketvan", nameGu: "શ્રી સંકેતવન",
         locEn: "Village Sanket, between Barsana & Nandgaon, Dist. Mathura, UP", locGu: "ગામ સંકેત, બરસાના અને નંદગામ વચ્ચે, જિ. મથુરા, ઉ.પ્ર.",
@@ -1375,7 +1375,7 @@
         contactEn: "Sanketvan Baithakji Mukhiyaji (Village Sanket, Nandgaon–Barsana Road)", contactGu: "સંકેતવન બેઠકજી મુખિયાજી (ગામ સંકેત, નંદગામ-બરસાના રોડ)"
       },
       {
-        id: 18, lat: 27.7125, lng: 77.3864, region: "BRAJ", regionEn: "Braj Mandal (1–22)", regionGu: "વ્રજ મંડળ (૧–૨૨)",
+        id: 18, displayNo: 19, lat: 27.7125, lng: 77.3864, region: "BRAJ", regionEn: "Braj Mandal (1–22)", regionGu: "વ્રજ મંડળ (૧–૨૨)",
         status: "Pragat", photoType: "SITE", photoUrl: PHOTOS.nandgaon, scene: "river",
         nameEn: "Shri Nandgaon (Pan Sarovar)", nameGu: "શ્રી નંદગામ (પાન સરોવર)",
         locEn: "Pan Sarovar, Nandgaon, Dist. Mathura, Uttar Pradesh – 281403", locGu: "પાન સરોવર, નંદગામ, જિ. મથુરા, ઉત્તર પ્રદેશ – ૨૮૧૪૦૩",
@@ -1386,7 +1386,7 @@
         contactEn: "Nandgaon Pan Sarovar Baithakji Mukhiyaji (Nandgaon, Mathura)", contactGu: "નંદગામ પાન સરોવર બેઠકજી મુખિયાજી (નંદગામ, મથુરા)"
       },
       {
-        id: 19, lat: 27.7712, lng: 77.4285, region: "BRAJ", regionEn: "Braj Mandal (1–22)", regionGu: "વ્રજ મંડળ (૧–૨૨)",
+        id: 19, displayNo: 20, lat: 27.7712, lng: 77.4285, region: "BRAJ", regionEn: "Braj Mandal (1–22)", regionGu: "વ્રજ મંડળ (૧–૨૨)",
         status: "Pragat", photoType: "TIRTHA", photoUrl: PHOTOS.nandgaon, scene: "grove",
         nameEn: "Shri Kokilavan", nameGu: "શ્રી કોકિલાવન",
         locEn: "Kokilavan, near Kosi Kalan, Dist. Mathura, Uttar Pradesh – 281403", locGu: "કોકિલાવન, કોસીકલાં પાસે, જિ. મથુરા, ઉત્તર પ્રદેશ – ૨૮૧૪૦૩",
@@ -1397,7 +1397,7 @@
         contactEn: "Kokilavan Baithakji Mukhiyaji (Near Kosi Kalan, Mathura)", contactGu: "કોકિલાવન બેઠકજી મુખિયાજી (કોસીકલાં પાસે, મથુરા)"
       },
       {
-        id: 20, lat: 27.6458, lng: 77.7289, region: "BRAJ", regionEn: "Braj Mandal (1–22)", regionGu: "વ્રજ મંડળ (૧–૨૨)",
+        id: 20, displayNo: 21, lat: 27.6458, lng: 77.7289, region: "BRAJ", regionEn: "Braj Mandal (1–22)", regionGu: "વ્રજ મંડળ (૧–૨૨)",
         status: "Gupt", photoType: "GUPT", photoUrl: PHOTOS.vrindavan, scene: "grove",
         nameEn: "Shri Bhandirvan (Gupt)", nameGu: "શ્રી ભાંડીરવન (ગુપ્ત બેઠકજી)",
         locEn: "Bhandirvan, near Mant, across Yamuna, Dist. Mathura, UP", locGu: "ભાંડીરવન, માંટ પાસે, યમુના પાર, જિ. મથુરા, ઉ.પ્ર.",
@@ -1408,7 +1408,7 @@
         contactEn: "Gupt Baithak — Offer pranams at Bhandir Vat shrine", contactGu: "ગુપ્ત બેઠકજી — ભાંડીર વટ સ્થાન પર વંદન કરવું"
       },
       {
-        id: 21, lat: 27.5912, lng: 77.7145, region: "BRAJ", regionEn: "Braj Mandal (1–22)", regionGu: "વ્રજ મંડળ (૧–૨૨)",
+        id: 21, displayNo: 22, lat: 27.5912, lng: 77.7145, region: "BRAJ", regionEn: "Braj Mandal (1–22)", regionGu: "વ્રજ મંડળ (૧–૨૨)",
         status: "Pragat", photoType: "TIRTHA", photoUrl: PHOTOS.vrindavan, scene: "river",
         nameEn: "Shri Mansarovar (Mat)", nameGu: "શ્રી માનસરોવર — માખન / માંટ",
         locEn: "Village Mat / Piproli, across Yamuna from Vrindavan, Dist. Mathura, UP", locGu: "ગામ માંટ / પિપરોલી, વૃંદાવન સામે યમુના પાર, જિ. મથુરા, ઉ.પ્ર.",
@@ -1419,7 +1419,7 @@
         contactEn: "Mansarovar Baithakji Mukhiyaji (Near Belvan / Mat, Mathura)", contactGu: "માનસરોવર બેઠકજી મુખિયાજી (બેલવન / માંટ પાસે, મથુરા)"
       },
       {
-        id: 22, lat: 27.6518, lng: 77.3145, region: "BRAJ", regionEn: "Braj Mandal (1–22)", regionGu: "વ્રજ મંડળ (૧–૨૨)",
+        id: 22, displayNo: 16, lat: 27.6518, lng: 77.3145, region: "BRAJ", regionEn: "Braj Mandal (1–22)", regionGu: "વ્રજ મંડળ (૧–૨૨)",
         status: "Pragat", photoType: "TIRTHA", photoUrl: PHOTOS.barsana, scene: "grove",
         nameEn: "Shri Kamavan (Kaman)", nameGu: "શ્રી કામવન (કામાં)",
         locEn: "Vimal Kund, Kaman (Kamavan), Dist. Deeg (Bharatpur), Rajasthan – 321022", locGu: "વિમલ કુંડ, કામાં (કામવન), જિ. ડીગ (ભરતપુર), રાજસ્થાન – ૩૨૧૦૨૨",
@@ -1430,7 +1430,7 @@
         contactEn: "Kamavan Baithakji Mukhiyaji (Near Vimal Kund, Kaman, Rajasthan)", contactGu: "કામવન બેઠકજી મુખિયાજી (વિમલ કુંડ પાસે, કામાં, રાજસ્થાન)"
       },
       {
-        id: 23, lat: 27.8925, lng: 78.7485, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
+        id: 23, displayNo: 23, lat: 27.8925, lng: 78.7485, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
         status: "Pragat", photoType: "TIRTHA", photoUrl: PHOTOS.haridwar, scene: "river",
         nameEn: "Shri Sukar Kshetra (Soronji)", nameGu: "શ્રી સુકરક્ષેત્ર — સોરોંજી",
         locEn: "Haripadi Ganga Ghat, Soron, Dist. Kasganj, Uttar Pradesh – 207403", locGu: "હરિપદી ગંગા ઘાટ, સોરોંજી, જિ. કાસગંજ, ઉત્તર પ્રદેશ – ૨૦૭૪૦૩",
@@ -1441,7 +1441,7 @@
         contactEn: "Soron Baithakji Mukhiyaji (Near Varaha Mandir, Soron)", contactGu: "સોરોંજી બેઠકજી મુખિયાજી (વરાહ મંદિર પાસે, સોરોંજી)"
       },
       {
-        id: 24, lat: 25.1785, lng: 80.8654, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
+        id: 24, displayNo: 24, lat: 25.1785, lng: 80.8654, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
         status: "Pragat", photoType: "SITE", photoUrl: PHOTOS.chitrakoot, scene: "mountain",
         nameEn: "Shri Chitrakoot", nameGu: "શ્રી ચિત્રકૂટ",
         locEn: "Sitapur / Kamadgiri Marg, Chitrakoot, Dist. Chitrakoot, UP / MP", locGu: "સીતાપુર / કામદગિરિ માર્ગ, ચિત્રકૂટ, જિ. ચિત્રકૂટ, ઉ.પ્ર. / મ.પ્ર.",
@@ -1452,7 +1452,7 @@
         contactEn: "Chitrakoot Baithakji Mukhiyaji (Near Ramghat, Chitrakoot)", contactGu: "ચિત્રકૂટ બેઠકજી મુખિયાજી (રામઘાટ પાસે, ચિત્રકૂટ)"
       },
       {
-        id: 25, lat: 26.7956, lng: 82.1945, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
+        id: 25, displayNo: 25, lat: 26.7956, lng: 82.1945, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
         status: "Pragat", photoType: "SITE", photoUrl: PHOTOS.ayodhya, scene: "river",
         nameEn: "Shri Ayodhya", nameGu: "શ્રી અયોધ્યા",
         locEn: "Near Saryu Ghat / Swargadwar, Ayodhya, Uttar Pradesh – 224123", locGu: "સરયૂ ઘાટ / સ્વર્ગદ્વાર પાસે, અયોધ્યા, ઉત્તર પ્રદેશ – ૨૨૪૧૨૩",
@@ -1463,7 +1463,7 @@
         contactEn: "Ayodhya Baithakji Mukhiyaji (Near Saryu Ghat, Ayodhya)", contactGu: "અયોધ્યા બેઠકજી મુખિયાજી (સરયૂ ઘાટ પાસે, અયોધ્યા)"
       },
       {
-        id: 26, lat: 27.3485, lng: 80.4825, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
+        id: 26, displayNo: 26, lat: 27.3485, lng: 80.4825, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
         status: "Pragat", photoType: "TIRTHA", photoUrl: PHOTOS.ayodhya, scene: "grove",
         nameEn: "Shri Naimisharanya", nameGu: "શ્રી નૈમિષારણ્ય",
         locEn: "Near Chakra Tirtha, Naimisharanya, Dist. Sitapur, UP – 261402", locGu: "ચક્રતીર્થ પાસે, નૈમિષારણ્ય, જિ. સીતાપુર, ઉ.પ્ર. – ૨૬૧૪૦૨",
@@ -1474,7 +1474,7 @@
         contactEn: "Naimisharanya Baithakji Mukhiyaji (Chakra Tirtha, Sitapur)", contactGu: "નૈમિષારણ્ય બેઠકજી મુખિયાજી (ચક્રતીર્થ, સીતાપુર)"
       },
       {
-        id: 27, lat: 25.3185, lng: 83.0015, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
+        id: 27, displayNo: 27, lat: 25.3185, lng: 83.0015, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
         status: "Pragat", photoType: "SITE", photoUrl: PHOTOS.kashiGhat, scene: "temple",
         nameEn: "Shri Kashi — Seth Purushottamdasji's House (Jatmalpura)", nameGu: "શ્રી કાશી — શેઠ પુરુષોત્તમદાસજીનું ઘર (જતમલપુરા)",
         locEn: "Jatmalpura / Chetganj area, Varanasi (Kashi), Uttar Pradesh", locGu: "જતમલપુરા / ચેતગંજ વિસ્તાર, વારાણસી (કાશી), ઉત્તર પ્રદેશ",
@@ -1485,7 +1485,7 @@
         contactEn: "Kashi Baithakji Office (Inquire via Hanuman Ghat Baithak, Varanasi)", contactGu: "કાશી બેઠકજી કાર્યાલય (હનુમાનઘાટ બેઠકજી, વારાણસી)"
       },
       {
-        id: 28, lat: 25.3012, lng: 83.0068, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
+        id: 28, displayNo: 28, lat: 25.3012, lng: 83.0068, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
         status: "Pragat", photoType: "SITE", photoUrl: PHOTOS.kashiGhat, scene: "ghat",
         nameEn: "Shri Kashi — Hanuman Ghat", nameGu: "શ્રી કાશી — હનુમાનઘાટની બેઠકજી",
         locEn: "Hanuman Ghat, Bhelupur, Varanasi (Kashi), Uttar Pradesh – 221001", locGu: "હનુમાનઘાટ, ભેલુપુર, વારાણસી (કાશી), ઉત્તર પ્રદેશ – ૨૨૧૦૦૧",
@@ -1496,7 +1496,7 @@
         contactEn: "Varanasi Hanuman Ghat Baithakji Office: +91 542 2275184", contactGu: "વારાણસી હનુમાનઘાટ બેઠકજી કાર્યાલય: +91 542 2275184"
       },
       {
-        id: 29, lat: 25.6985, lng: 85.1825, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
+        id: 29, displayNo: 29, lat: 25.6985, lng: 85.1825, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
         status: "Pragat", photoType: "TIRTHA", photoUrl: PHOTOS.kashiGhat, scene: "river",
         nameEn: "Shri Harihar Kshetra (Hajipur / Sonpur)", nameGu: "શ્રી હરિહરક્ષેત્ર — હાજીપુર / સોનપુર",
         locEn: "Ganga–Gandaki Sangam, Hajipur / Sonpur, Dist. Vaishali / Saran, Bihar", locGu: "ગંગા-ગંડકી સંગમ, હાજીપુર / સોનપુર, જિ. વૈશાલી / સારણ, બિહાર",
@@ -1507,18 +1507,18 @@
         contactEn: "Hajipur / Sonpur Baithakji Mukhiyaji (Near Hariharnath Mandir, Bihar)", contactGu: "હાજીપુર / સોનપુર બેઠકજી મુખિયાજી (હરિહરનાથ મંદિર પાસે, બિહાર)"
       },
       {
-        id: 30, lat: 26.7304, lng: 85.9256, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
+        id: 30, displayNo: 30, lat: null, lng: null, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
         status: "Gupt", photoType: "GUPT", photoUrl: PHOTOS.ayodhya, scene: "temple",
         nameEn: "Shri Janakpur (Gupt)", nameGu: "શ્રી જનકપુર (ગુપ્ત બેઠકજી)",
-        locEn: "Janakpur Dham, Mithila Region, Nepal", locGu: "જનકપુર ધામ, મિથિલા પ્રદેશ, નેપાળ",
+        locEn: "Vaishali, Bihar, India (Nathdwara list); precise Baithak address to be verified", locGu: "વૈશાલી, બિહાર, ભારત (નાથદ્વારા યાદી); બેઠકજીનું ચોક્કસ સરનામું ચકાસવાનું બાકી",
         impEn: "In the ancient capital of King Janaka, Mahaprabhuji conducted a 7-day Bhagavatam Parayan, inspiring Mithila's scholars with Pushti Bhakti. The Janakpur tradition also emphasizes loving surrender, in keeping with the sacred association of the city with Sitaji.",
         impGu: "રાજા જનકની પ્રાચીન નગરી જનકપુરમાં બિરાજી મહાપ્રભુજીએ સાત દિવસ ભાગવત પારાયણ કર્યું. સીતાજીની પાવન જન્મભૂમિ જનકપુર સાથે જોડાયેલી પરંપરામાં પ્રેમ અને શરણાગતિનો ભાવ પણ વિશેષ રીતે ઉજાગર થાય છે.",
-        specEn: "Gupt (Apragat) Baithak — Sacred international site in Nepal's Mithila region.",
-        specGu: "ગુપ્ત (અપ્રગટ) બેઠકજી — નેપાળના મિથિલા ક્ષેત્રમાં વંદનીય.",
+        specEn: "Gupt (Apragat) Baithak — Nathdwara list places this Baithak in Vaishali, Bihar.",
+        specGu: "ગુપ્ત (અપ્રગટ) બેઠકજી — નાથદ્વારા યાદી મુજબ વૈશાલી, બિહારમાં આવેલું.",
         contactEn: "Gupt Baithak — Offer pranams near Janaki Mandir / Dhanush Sagar", contactGu: "ગુપ્ત બેઠકજી — જાનકી મંદિર / ધનુષ સાગર પાસે વંદન કરવું"
       },
       {
-        id: 31, lat: 21.6525, lng: 88.0754, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
+        id: 31, displayNo: 31, lat: 21.6525, lng: 88.0754, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
         status: "Gupt", photoType: "GUPT", photoUrl: PHOTOS.puri, scene: "sea",
         nameEn: "Shri Gangasagar Sangam (Gupt)", nameGu: "શ્રી ગંગાસાગર સંગમ (ગુપ્ત બેઠકજી)",
         locEn: "Sagar Island (Gangasagar), Dist. South 24 Parganas, West Bengal", locGu: "સાગર દ્વીપ (ગંગાસાગર), જિ. દક્ષિણ ૨૪ પરગણા, પશ્ચિમ બંગાળ",
@@ -1529,9 +1529,9 @@
         contactEn: "Gupt Baithak — Offer pranams at Gangasagar Sangam", contactGu: "ગુપ્ત બેઠકજી — ગંગાસાગર સંગમ તટે વંદન કરવું"
       },
       {
-        id: 32, lat: 21.0312, lng: 81.9245, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
+        id: 32, displayNo: 32, lat: 21.0312, lng: 81.9245, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
         status: "Pragat", photoType: "SITE", photoUrl: PHOTOS.champaranya, scene: "temple",
-        nameEn: "Shri Champaranya — Chhattighar Baithakji", nameGu: "શ્રી ચંપારણ્ય — છઠ્ઠીઘર બેઠકજી",
+        nameEn: "Shri Champaranya — Chhatti Dhar Baithakji", nameGu: "શ્રી ચંપારણ્ય — છઠ્ઠી ધર બેઠકજી",
         locEn: "Champaran (Champaranya), Dist. Raipur, Chhattisgarh – 493885", locGu: "ચંપારણ (ચંપારણ્ય), જિ. રાયપુર, છત્તીસગઢ – ૪૯૩૮૮૫",
         impEn: "The auspicious Sixth-Day (Chhatti) purification site following the divine appearance of Shri Mahaprabhuji on Vaishakha Krishna Ekadashi, V.S. 1535.",
         impGu: "વૈશાખ વદ એકાદશી (વિ.સં. ૧૫૩૫) ના રોજ મહાપ્રભુજીના પ્રાકટ્ય બાદ છઠ્ઠી પૂજનનું પરમ પવિત્ર સ્થાન.",
@@ -1540,9 +1540,9 @@
         contactEn: "Champaranya Baithakji Trust: +91 771 2972384 / +91 94252 08484", contactGu: "ચંપારણ્ય બેઠકજી ટ્રસ્ટ: +91 771 2972384 / +91 94252 08484"
       },
       {
-        id: 33, lat: 21.0318, lng: 81.9252, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
+        id: 33, displayNo: 33, lat: 21.0318, lng: 81.9252, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
         status: "Pragat", photoType: "SITE", photoUrl: PHOTOS.champaranya, scene: "grove",
-        nameEn: "Shri Champaranya — Mool Prakatya Baithakji", nameGu: "શ્રી ચંપારણ્ય — મૂળ પ્રાકટ્ય બેઠકજી",
+        nameEn: "Shri Champaranya — Prakatya Sthal Baithakji", nameGu: "શ્રી ચંપારણ્ય — પ્રાકટ્ય સ્થળ બેઠકજી",
         locEn: "Prakatya Dham, Champaran, Dist. Raipur, Chhattisgarh – 493885", locGu: "પ્રાકટ્ય ધામ, ચંપારણ, જિ. રાયપુર, છત્તીસગઢ – ૪૯૩૮૮૫",
         impEn: "The exact sacred birthplace under a Shami/Champak tree where Shri Vallabhacharya manifested as the incarnation of Shri Krishna's Mukharavind (Agni).",
         impGu: "શ્રીકૃષ્ણના મુખારવિંદ સ્વરૂપ શ્રી મહાપ્રભુજીનું મૂળ પ્રાકટ્ય સ્થાન, જ્યાં અગ્નિદેવે કુંડ રચી બાળ સ્વરૂપની રક્ષા કરી.",
@@ -1551,7 +1551,7 @@
         contactEn: "Champaranya Prakatya Dham Trust: +91 771 2972384", contactGu: "ચંપારણ્ય પ્રાકટ્ય ધામ ટ્રસ્ટ: +91 771 2972384"
       },
       {
-        id: 34, lat: 19.8048, lng: 85.8179, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
+        id: 34, displayNo: 34, lat: 19.8048, lng: 85.8179, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
         status: "Pragat", photoType: "SITE", photoUrl: PHOTOS.puri, scene: "sea",
         nameEn: "Shri Jagannath Puri", nameGu: "શ્રી જગન્નાથપુરી",
         locEn: "Harachandi Sahi / Near Jagannath Mandir, Puri, Odisha – 752001", locGu: "હરચંડી સાહી / જગન્નાથ મંદિર પાસે, પુરી, ઓડિશા – ૭૫૨૦૦૧",
@@ -1562,7 +1562,7 @@
         contactEn: "Puri Baithakji Mukhiyaji (Harachandi Sahi, Puri, Odisha)", contactGu: "પુરી બેઠકજી મુખિયાજી (હરચંડી સાહી, પુરી, ઓડિશા)"
       },
       {
-        id: 35, lat: 17.6745, lng: 75.3342, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
+        id: 35, displayNo: 35, lat: 17.6745, lng: 75.3342, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
         status: "Pragat", photoType: "SITE", photoUrl: PHOTOS.pandharpur, scene: "river",
         nameEn: "Shri Pandharpur", nameGu: "શ્રી પંઢરપુર",
         locEn: "Near Chandrabhaga Ghat / Vitthal Mandir, Pandharpur, Maharashtra", locGu: "ચંદ્રભાગા ઘાટ / વિઠ્ઠલ મંદિર પાસે, પંઢરપુર, મહારાષ્ટ્ર",
@@ -1573,7 +1573,7 @@
         contactEn: "Pandharpur Baithakji Mukhiyaji (Near Pradakshina Marg, Pandharpur)", contactGu: "પંઢરપુર બેઠકજી મુખિયાજી (પ્રદક્ષિણા માર્ગ પાસે, પંઢરપુર)"
       },
       {
-        id: 36, lat: 20.0085, lng: 73.7924, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
+        id: 36, displayNo: 36, lat: 20.0085, lng: 73.7924, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
         status: "Pragat", photoType: "SITE", photoUrl: PHOTOS.nasik, scene: "river",
         nameEn: "Shri Nasik — Tapovan Panchavati", nameGu: "શ્રી નાસિક — તપોવન પંચવટી",
         locEn: "Panchavati, Banks of Godavari River, Nashik, Maharashtra – 422003", locGu: "પંચવટી, ગોદાવરી નદી કિનારે, નાસિક, મહારાષ્ટ્ર – ૪૨૨૦૦૩",
@@ -1584,7 +1584,7 @@
         contactEn: "Nashik Panchavati Baithakji Mukhiyaji (Near Ramkund, Nashik)", contactGu: "નાસિક પંચવટી બેઠકજી મુખિયાજી (રામકુંડ પાસે, નાસિક)"
       },
       {
-        id: 37, lat: 24.7185, lng: 80.1864, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
+        id: 37, displayNo: 37, lat: 24.7185, lng: 80.1864, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
         status: "Gupt", photoType: "GUPT", photoUrl: PHOTOS.tirumala, scene: "mountain",
         nameEn: "Shri Panna Nrusinhji — Mangalagiri (Gupt)", nameGu: "શ્રી પન્ના નૃસિંહજી — મંગલગિરી (ગુપ્ત બેઠકજી)",
         locEn: "Panna / Mangalagiri Hill Shrine, Central & South Yatra Route", locGu: "પન્ના / મંગલગિરી પર્વત તીર્થ, યાત્રા માર્ગ",
@@ -1595,7 +1595,7 @@
         contactEn: "Gupt Baithak — Offer pranams at Narasimha Temple", contactGu: "ગુપ્ત બેઠકજી — નૃસિંહ મંદિર ખાતે વંદન કરવું"
       },
       {
-        id: 38, lat: 13.6833, lng: 79.3472, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
+        id: 38, displayNo: 38, lat: 13.6833, lng: 79.3472, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
         status: "Pragat", photoType: "SITE", photoUrl: PHOTOS.tirumala, scene: "mountain",
         nameEn: "Shri Tirupati — Shri Lakshman Balaji", nameGu: "શ્રી તિરુપતિ — શ્રી લક્ષ્મણ બાલાજી બેઠકજી",
         locEn: "Tirumala Hills, Tirupati, Dist. Tirupati, Andhra Pradesh – 517504", locGu: "તિરુમાલા પર્વત, તિરુપતિ, જિ. તિરુપતિ, આંધ્ર પ્રદેશ – ૫૧૭૫૦૪",
@@ -1606,7 +1606,7 @@
         contactEn: "Tirumala Baithakji Mukhiyaji (Near Alwar Tank, Tirumala)", contactGu: "તિરુમાલા બેઠકજી મુખિયાજી (અલવર ટેન્ક પાસે, તિરુમાલા)"
       },
       {
-        id: 39, lat: 10.8625, lng: 78.6895, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
+        id: 39, displayNo: 39, lat: 10.8625, lng: 78.6895, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
         status: "Gupt", photoType: "SITE", photoUrl: PHOTOS.srirangam, scene: "temple",
         nameEn: "Shri Shrirangamji (Gupt)", nameGu: "શ્રી શ્રીરંગમજી (ગુપ્ત બેઠકજી)",
         locEn: "Srirangam, Tiruchirappalli (Trichy), Tamil Nadu – 620006", locGu: "શ્રીરંગમ, તિરુચિરાપલ્લી (ત્રિચી), તમિલનાડુ – ૬૨૦૦૦૬",
@@ -1617,7 +1617,7 @@
         contactEn: "Gupt Baithak — Offer pranams at Srirangam Ranganathaswamy Temple", contactGu: "ગુપ્ત બેઠકજી — શ્રીરંગમ મંદિર ખાતે વંદન કરવું"
       },
       {
-        id: 40, lat: 12.8194, lng: 79.7245, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
+        id: 40, displayNo: 40, lat: 12.8194, lng: 79.7245, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
         status: "Pragat", photoType: "SITE", photoUrl: PHOTOS.kanchi, scene: "temple",
         nameEn: "Shri Vishnukanchi (Kanchipuram)", nameGu: "શ્રી વિષ્ણુકાંચી — કાંચીપુરમ",
         locEn: "Little Kanchipuram (Vishnukanchi), Dist. Kanchipuram, Tamil Nadu – 631501", locGu: "વિષ્ણુકાંચી, જિ. કાંચીપુરમ, તમિલનાડુ – ૬૩૧૫૦૧",
@@ -1628,7 +1628,7 @@
         contactEn: "Kanchipuram Baithakji Mukhiyaji (Near Varadaraja Perumal Sannidhi)", contactGu: "કાંચીપુરમ બેઠકજી મુખિયાજી (વરદરાજ મંદિર પાસે)"
       },
       {
-        id: 41, lat: 9.2881, lng: 79.3174, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
+        id: 41, displayNo: 41, lat: 9.2881, lng: 79.3174, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
         status: "Gupt", photoType: "SITE", photoUrl: PHOTOS.rameshwaram, scene: "sea",
         nameEn: "Shri Setubandh Rameshwaram (Gupt)", nameGu: "શ્રી સેતુબંધ રામેશ્વરમ્ (ગુપ્ત બેઠકજી)",
         locEn: "Rameswaram Island, Dist. Ramanathapuram, Tamil Nadu – 623526", locGu: "રામેશ્વરમ દ્વીપ, જિ. રામનાથપુરમ, તમિલનાડુ – ૬૨૩૫૨૬",
@@ -1639,29 +1639,23 @@
         contactEn: "Gupt Baithak — Offer pranams at Agni Tirtham, Rameswaram", contactGu: "ગુપ્ત બેઠકજી — અગ્નિતીર્થમ, રામેશ્વરમ ખાતે વંદન કરવું"
       },
       {
-        id: 42, lat: 14.5479, lng: 74.3188, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
-        status: "Gupt", photoType: "GUPT", photoUrl: PHOTOS.varkala, scene: "sea",
-        nameEn: "Shri Gokarna Kshetra (Gupt)", nameGu: "શ્રી ગોકર્ણ ક્ષેત્ર (ગુપ્ત બેઠકજી)",
-        locEn: "Gokarna, Dist. Uttara Kannada, Karnataka – 581326", locGu: "ગોકર્ણ ક્ષેત્ર, જિ. ઉત્તર કન્નડ, કર્ણાટક – ૫૮૧૩૨૬",
-        impEn: "At the ancient seaside tirtha of Gokarna where Atmalinga is worshipped, Mahaprabhuji conducted a Bhagavatam recitation.",
-        impGu: "પવિત્ર સમુદ્ર તટે આવેલા પ્રાચીન ગોકર્ણ ક્ષેત્રમાં મહાપ્રભુજીએ શ્રીમદ્ ભાગવત પારાયણ કર્યું.",
-        specEn: "Gupt (Apragat) Baithak — Revered near Kotitirtha in Gokarna.",
-        specGu: "ગુપ્ત (અપ્રગટ) બેઠકજી — ગોકર્ણના કોટિતીર્થ પાસે વંદનીય.",
-        contactEn: "Gupt Baithak — Offer pranams at Gokarna Kotitirtha", contactGu: "ગુપ્ત બેઠકજી — ગોકર્ણ કોટિતીર્થ ખાતે વંદન કરવું"
-      },
+ id:42, displayNo:42, lat:null, lng:null, region:"CENTRAL_SOUTH", regionEn:"Central / East / South (23–52)", regionGu:"મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
+ status:"Gupt", photoType:"GUPT", placeholderOnly:true, scene:"mountain",
+ nameEn:"Shri Malyachal", nameGu:"શ્રી મલયાચલ",
+ locEn:"Malyachal Parvat; supplementary reference says near Ootacamund, approached via Coimbatore. Exact Baithak location requires verification.", locGu:"મલયાચલ પર્વત; પૂરક સંદર્ભ મુજબ ઉટાકામંડ પાસે, કોઈમ્બતુર માર્ગે. ચોક્કસ સ્થાન ચકાસવાનું બાકી.",
+ impEn:"Nathdwara list identifies this Baithak as Malyachal. No details from the unmatched Gokarna entry have been carried over.", impGu:"નાથદ્વારા યાદી મુજબ આ બેઠકજી મલયાચલ છે. અસંગત ગોકર્ણ નોંધની વિગતો અહીં લેવામાં આવી નથી.",
+ specEn:"Address transcribed from the supplementary reference; verify before travel.", specGu:"સરનામું પૂરક સંદર્ભમાંથી લીધેલું છે; યાત્રા પહેલાં ચકાસશો.", contactEn:"", contactGu:""
+},
       {
-        id: 43, lat: 13.3409, lng: 74.7421, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
-        status: "Pragat", photoType: "TIRTHA", photoUrl: PHOTOS.varkala, scene: "temple",
-        nameEn: "Shri Udupi / Lohagadh (Konkan–Kanara Coast)", nameGu: "શ્રી ઉડુપી / લોહગઢ (કોંકણ-કન્નડ તીર્થ)",
-        locEn: "Udupi / Coastal Kanara–Konkan Yatra Route, Karnataka / Goa", locGu: "ઉડુપી / કન્નડ-કોંકણ યાત્રા માર્ગ, કર્ણાટક / ગોવા",
-        impEn: "During his western coastal yatra, Shri Vallabhacharya had darshan of Lord Shri Krishna and illuminated seekers with Shrimad Bhagavatam.",
-        impGu: "પશ્ચિમ તટ યાત્રા દરમિયાન શ્રી મહાપ્રભુજીએ ભગવાન શ્રીકૃષ્ણના દર્શન કરી જીવોને ભક્તિમાર્ગનો ઉપદેશ આપ્યો.",
-        specEn: "Historic western coastal halt of Mahaprabhuji's southern yatra.",
-        specGu: "દક્ષિણ ભારત યાત્રાનું પશ્ચિમ તટીય પવિત્ર પડાવ સ્થાન.",
-        contactEn: "Coastal Baithakji Caretaker (Udupi / Konkan Yatra Route)", contactGu: "તટીય બેઠકજી સેવક (ઉડુપી / કોંકણ યાત્રા માર્ગ)"
-      },
+ id:43, displayNo:43, lat:null, lng:null, region:"CENTRAL_SOUTH", regionEn:"Central / East / South (23–52)", regionGu:"મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
+ status:"Gupt", photoType:"GUPT", placeholderOnly:true, scene:"temple",
+ nameEn:"Shri Lohagarh (Goa)", nameGu:"શ્રી લોહગઢ (ગોવા)",
+ locEn:"C/o Shri Shivanand Khedekar (Gujarati Mandir), near Harvale Waterfall and Rudreshwar Temple, Harvale / Sankhali, Goa. Supplementary reference.", locGu:"શ્રી શિવાનંદ ખેડેકર (ગુજરાતી મંદિર) મારફતે, હરવલે ધોધ અને રુદ્રેશ્વર મંદિર પાસે, હરવલે / સાંખળી, ગોવા.",
+ impEn:"Nathdwara list identifies this Baithak as Lohagarh. The old Udupi association has not been carried over.", impGu:"નાથદ્વારા યાદી મુજબ આ બેઠકજી લોહગઢ છે. જૂની ઉડુપી નોંધ અહીં લેવામાં આવી નથી.",
+ specEn:"Supplementary reference contact; verify before travel.", specGu:"પૂરક સંદર્ભ મુજબનો સંપર્ક; યાત્રા પહેલાં ચકાસશો.", contactEn:"0832-2364856 (supplementary reference)", contactGu:"૦૮૩૨-૨૩૬૪૮૫૬ (પૂરક સંદર્ભ)"
+},
       {
-        id: 44, lat: 15.3350, lng: 76.4600, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
+        id: 44, displayNo: 49, lat: 15.3350, lng: 76.4600, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
         status: "Gupt", photoType: "SITE", photoUrl: PHOTOS.hampi, scene: "temple",
         nameEn: "Shri Vidyanagar / Vijayanagar — Hampi (Gupt)", nameGu: "શ્રી વિદ્યાનગર / વિજયનગર — હમ્પી (ગુપ્ત બેઠકજી)",
         locEn: "Hampi (Vijayanagara), Dist. Vijayanagara, Karnataka – 583239", locGu: "હમ્પી (વિજયનગર), જિ. વિજયનગર, કર્ણાટક – ૫૮૩૨૩૯",
@@ -1672,7 +1666,7 @@
         contactEn: "Gupt Baithak — Offer pranams at Hampi Virupaksha / Vitthala Temple", contactGu: "ગુપ્ત બેઠકજી — હમ્પી વિરુપાક્ષ / વિઠ્ઠલ મંદિર ખાતે વંદન કરવું"
       },
       {
-        id: 45, lat: 15.3492, lng: 76.4755, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
+        id: 45, displayNo: 46, lat: 15.3492, lng: 76.4755, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
         status: "Gupt", photoType: "TIRTHA", photoUrl: PHOTOS.hampi, scene: "river",
         nameEn: "Shri Pampa Sarovar (Gupt)", nameGu: "શ્રી પંપાસરોવર (ગુપ્ત બેઠકજી)",
         locEn: "Anegundi (near Hampi), Dist. Koppal, Karnataka – 583227", locGu: "આનેગુંડી (હમ્પી પાસે), જિ. કોપ્પલ, કર્ણાટક – ૫૮૩૨૨૭",
@@ -1683,7 +1677,7 @@
         contactEn: "Gupt Baithak — Offer pranams at Pampa Sarovar, Anegundi", contactGu: "ગુપ્ત બેઠકજી — પંપાસરોવર, આનેગુંડી ખાતે વંદન કરવું"
       },
       {
-        id: 46, lat: 8.4830, lng: 76.9436, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
+        id: 46, displayNo: 47, lat: 8.4830, lng: 76.9436, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
         status: "Gupt", photoType: "SITE", photoUrl: PHOTOS.trivandrum, scene: "temple",
         nameEn: "Shri Padmanabhji — Thiruvananthapuram (Gupt)", nameGu: "શ્રી પદ્મનાભજી — તિરુવનંતપુરમ (ગુપ્ત બેઠકજી)",
         locEn: "Fort Area, Thiruvananthapuram (Trivandrum), Kerala – 695023", locGu: "ફોર્ટ વિસ્તાર, તિરુવનંતપુરમ (ત્રિવેન્દ્રમ), કેરળ – ૬૯૫૦૨૩",
@@ -1694,7 +1688,7 @@
         contactEn: "Gupt Baithak — Offer pranams at Sree Padmanabhaswamy Temple", contactGu: "ગુપ્ત બેઠકજી — શ્રી પદ્મનાભસ્વામી મંદિર ખાતે વંદન કરવું"
       },
       {
-        id: 47, lat: 8.7356, lng: 76.7032, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
+        id: 47, displayNo: 48, lat: 8.7356, lng: 76.7032, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
         status: "Pragat", photoType: "SITE", photoUrl: PHOTOS.varkala, scene: "sea",
         nameEn: "Shri Janardan Kshetra (Varkala)", nameGu: "શ્રી જનાર્દન ક્ષેત્ર — વરકલા",
         locEn: "Varkala, Dist. Thiruvananthapuram, Kerala – 695141", locGu: "વરકલા, જિ. તિરુવનંતપુરમ, કેરળ – ૬૯૫૧૪૧",
@@ -1705,7 +1699,7 @@
         contactEn: "Varkala Janardana Temple / Local Baithak Caretaker", contactGu: "વરકલા જનાર્દન મંદિર / સ્થાનિક બેઠકજી સેવક"
       },
       {
-        id: 48, lat: 8.4875, lng: 77.6845, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
+        id: 48, displayNo: 51, lat: 8.4875, lng: 77.6845, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
         status: "Gupt", photoType: "GUPT", photoUrl: PHOTOS.srirangam, scene: "mountain",
         nameEn: "Shri Totadri Parvat — Vanamamalai (Gupt)", nameGu: "શ્રી તોતાદ્રી પર્વત — વાનમામલાઈ (ગુપ્ત બેઠકજી)",
         locEn: "Nanguneri (Totadri Kshetra), Dist. Tirunelveli, Tamil Nadu – 627108", locGu: "નાંગુનેરી (તોતાદ્રી ક્ષેત્ર), જિ. તિરુનેલવેલી, તમિલનાડુ – ૬૨૭૧૦૮",
@@ -1716,7 +1710,7 @@
         contactEn: "Gupt Baithak — Offer pranams at Vanamamalai Temple, Nanguneri", contactGu: "ગુપ્ત બેઠકજી — વાનમામલાઈ મંદિર, નાંગુનેરી ખાતે વંદન કરવું"
       },
       {
-        id: 49, lat: 9.2865, lng: 79.2312, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
+        id: 49, displayNo: 52, lat: 9.2865, lng: 79.2312, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
         status: "Gupt", photoType: "GUPT", photoUrl: PHOTOS.rameshwaram, scene: "sea",
         nameEn: "Shri Darbhashayanam — Thiruppullani (Gupt)", nameGu: "શ્રી દર્ભશયનમ્ — તિરુપ્પુલ્લાણી (ગુપ્ત બેઠકજી)",
         locEn: "Thiruppullani, near Ramanathapuram, Tamil Nadu – 623532", locGu: "તિરુપ્પુલ્લાણી, રામનાથપુરમ પાસે, તમિલનાડુ – ૬૨૩૫૩૨",
@@ -1727,40 +1721,31 @@
         contactEn: "Gupt Baithak — Offer pranams at Adi Jagannatha Temple, Thiruppullani", contactGu: "ગુપ્ત બેઠકજી — આદિ જગન્નાથ મંદિર, તિરુપ્પુલ્લાણી ખાતે વંદન કરવું"
       },
       {
-        id: 50, lat: 22.6745, lng: 81.7585, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
-        status: "Gupt", photoType: "GUPT", photoUrl: PHOTOS.chitrakoot, scene: "mountain",
-        nameEn: "Shri Amarkantak — Narmada Udgam (Gupt)", nameGu: "શ્રી અમરકંટક — નર્મદા ઉદ્ગમ (ગુપ્ત બેઠકજી)",
-        locEn: "Amarkantak, Dist. Anuppur, Madhya Pradesh – 484886", locGu: "અમરકંટક, જિ. અનુપપુર, મધ્ય પ્રદેશ – ૪૮૪૮૮૬",
-        impEn: "At the sacred source of the Narmada River in the Maikal Hills, Mahaprabhuji meditated and recited Shrimad Bhagavatam.",
-        impGu: "મૈકલ પર્વતમાળામાં મા નર્મદાના પવિત્ર ઉદ્ગમ સ્થાન અમરકંટક ખાતે મહાપ્રભુજીએ ભાગવત પારાયણ કર્યું.",
-        specEn: "Gupt (Apragat) Baithak — Revered at Narmada Udgam Kund.",
-        specGu: "ગુપ્ત (અપ્રગટ) બેઠકજી — નર્મદા ઉદ્ગમ કુંડ ખાતે વંદનીય.",
-        contactEn: "Gupt Baithak — Offer pranams at Narmada Udgam Temple, Amarkantak", contactGu: "ગુપ્ત બેઠકજી — નર્મદા ઉદ્ગમ મંદિર, અમરકંટક ખાતે વંદન કરવું"
-      },
+ id:50, displayNo:50, lat:null, lng:null, region:"CENTRAL_SOUTH", regionEn:"Central / East / South (23–52)", regionGu:"મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
+ status:"Gupt", photoType:"GUPT", placeholderOnly:true, scene:"temple",
+ nameEn:"Shri Trilokbhan", nameGu:"શ્રી ત્રિલોકભાન",
+ locEn:"Tamil Nadu; the supplementary reference gives no more precise location. Exact Baithak location requires verification.", locGu:"તમિલનાડુ; પૂરક સંદર્ભમાં વધુ ચોક્કસ સ્થાન આપેલું નથી. બેઠકજીનું ચોક્કસ સ્થાન ચકાસવાનું બાકી.",
+ impEn:"Nathdwara list identifies this Baithak as Trilokbhan. No details from Amarkantak have been transferred.", impGu:"નાથદ્વારા યાદી મુજબ આ બેઠકજી ત્રિલોકભાન છે. અમરકંટકની કોઈ વિગતો અહીં સ્થાનાંતરિત કરાઈ નથી.",
+ specEn:"Supplementary location details are incomplete.", specGu:"પૂરક સરનામાની વિગતો અધૂરી છે.", contactEn:"", contactGu:""
+},
       {
-        id: 51, lat: 23.1085, lng: 79.9245, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
-        status: "Pragat", photoType: "TIRTHA", photoUrl: PHOTOS.chitrakoot, scene: "river",
-        nameEn: "Shri Jabalpur — Gwarighat (Narmada Tat)", nameGu: "શ્રી જબલપુર — ગ્વારીઘાટ (નર્મદા તટ)",
-        locEn: "Gwarighat, Banks of Narmada River, Jabalpur, Madhya Pradesh – 482008", locGu: "ગ્વારીઘાટ, નર્મદા નદી કિનારે, જબલપુર, મધ્ય પ્રદેશ – ૪૮૨૦૦૮",
-        impEn: "Along the marble ghats of the Narmada River at Gwarighat, Shri Vallabhacharya conducted a 7-day Shrimad Bhagavatam discourse.",
-        impGu: "જબલપુરના ગ્વારીઘાટ ખાતે પવિત્ર નર્મદા તટે બિરાજી મહાપ્રભુજીએ સાત દિવસ ભાગવત કથાનું રસપાન કરાવ્યું.",
-        specEn: "Major central Indian Narmada riverside Baithakji.",
-        specGu: "મધ્ય ભારતમાં નર્મદા કિનારે આવેલું પ્રસિદ્ધ બેઠકજી સ્થાન.",
-        contactEn: "Jabalpur Gwarighat Baithakji Mukhiyaji (Gwarighat, Jabalpur)", contactGu: "જબલપુર ગ્વારીઘાટ બેઠકજી મુખિયાજી (ગ્વારીઘાટ, જબલપુર)"
-      },
+ id:51, displayNo:44, lat:null, lng:null, region:"CENTRAL_SOUTH", regionEn:"Central / East / South (23–52)", regionGu:"મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
+ status:"Gupt", photoType:"GUPT", placeholderOnly:true, scene:"river",
+ nameEn:"Shri Tamraparni River", nameGu:"શ્રી તામ્રપર્ણી નદી",
+ locEn:"Riverbank, Trichinopoly (Tiruchirappalli), Tamil Nadu, as stated in the supplementary reference. Exact Baithak location requires verification.", locGu:"પૂરક સંદર્ભ મુજબ ત્રિચિનાપલ્લી (તિરુચિરાપલ્લી), તમિલનાડુમાં નદી કિનારો. ચોક્કસ સ્થાન ચકાસવાનું બાકી.",
+ impEn:"Nathdwara list identifies this Baithak with the Tamraparni River. The old Jabalpur entry has not been carried over.", impGu:"નાથદ્વારા યાદી મુજબ આ બેઠકજી તામ્રપર્ણી નદી સાથે સંકળાયેલી છે. જૂની જબલપુર નોંધ અહીં લેવામાં આવી નથી.",
+ specEn:"Approximate address only; map coordinates intentionally withheld pending verification.", specGu:"સરનામું અંદાજિત છે; ચકાસણી સુધી નકશા-નિર્દેશાંક દર્શાવાતા નથી.", contactEn:"", contactGu:""
+},
       {
-        id: 52, lat: 22.7545, lng: 77.7245, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
-        status: "Pragat", photoType: "TIRTHA", photoUrl: PHOTOS.ujjain, scene: "river",
-        nameEn: "Shri Hoshangabad (Narmadapuram — Sethani Ghat)", nameGu: "શ્રી હોશંગાબાદ (નર્મદાપુરમ — સેઠાણી ઘાટ)",
-        locEn: "Sethani Ghat, Narmadapuram (Hoshangabad), Madhya Pradesh – 461001", locGu: "સેઠાણી ઘાટ, નર્મદાપુરમ (હોશંગાબાદ), મધ્ય પ્રદેશ – ૪૬૧૦૦૧",
-        impEn: "On the sacred Narmada banks at Sethani Ghat, Mahaprabhuji held a 7-day Bhagavatam Parayan before proceeding toward Malwa and Gujarat.",
-        impGu: "સેઠાણી ઘાટ ખાતે મા નર્મદાના કિનારે બિરાજી મહાપ્રભુજીએ ભાગવત પારાયણ કરી માળવા-ગુજરાત તરફ પ્રયાણ કર્યું.",
-        specEn: "Located directly on the picturesque Sethani Ghat steps.",
-        specGu: "નર્મદાપુરમના મુખ્ય સેઠાણી ઘાટ પર બિરાજમાન.",
-        contactEn: "Narmadapuram Sethani Ghat Baithakji Mukhiyaji (MP)", contactGu: "નર્મદાપુરમ સેઠાણી ઘાટ બેઠકજી મુખિયાજી (મ.પ્ર.)"
-      },
+ id:52, displayNo:45, lat:null, lng:null, region:"CENTRAL_SOUTH", regionEn:"Central / East / South (23–52)", regionGu:"મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
+ status:"Gupt", photoType:"GUPT", placeholderOnly:true, scene:"river",
+ nameEn:"Shri Krishna River", nameGu:"શ્રી કૃષ્ણા નદી",
+ locEn:"Supplementary reference wording: Krishna Dham, Vadi Junction, near Raipur station, “Krishana Goa (Andhra Pradesh)”. Ambiguous; not corrected or geocoded.", locGu:"પૂરક સંદર્ભમાં લખ્યું છે: Krishna Dham, Vadi Junction, near Raipur station, “Krishana Goa (Andhra Pradesh)”. લખાણ અસ્પષ્ટ હોવાથી સ્થાન નક્કી કરાયું નથી.",
+ impEn:"Nathdwara list identifies this Baithak with the Krishna River. The old Hoshangabad entry has not been carried over.", impGu:"નાથદ્વારા યાદી મુજબ આ બેઠકજી કૃષ્ણા નદી સાથે સંકળાયેલી છે. જૂની હોશંગાબાદ નોંધ અહીં લેવામાં આવી નથી.",
+ specEn:"Exact address and Baithak location require verification; no map pin is shown.", specGu:"ચોક્કસ સરનામું અને સ્થાન ચકાસવાનું બાકી છે; નકશાનો પિન દર્શાવાતો નથી.", contactEn:"", contactGu:""
+},
       {
-        id: 53, lat: 21.2145, lng: 72.8385, region: "GUJARAT", regionEn: "Gujarat Mandal (53–72)", regionGu: "ગુજરાત મંડળ (૫૩–૭૨)",
+        id: 53, displayNo: 53, lat: 21.2145, lng: 72.8385, region: "GUJARAT", regionEn: "Gujarat Mandal (53–72)", regionGu: "ગુજરાત મંડળ (૫૩–૭૨)",
         status: "Pragat", photoType: "TIRTHA", photoUrl: PHOTOS.somnath, scene: "river",
         nameEn: "Shri Surat — Banks of Tapi River", nameGu: "શ્રી સુરત — તાપી કિનારે બેઠકજી",
         locEn: "Ashwini Kumar Road, Banks of Tapi River, Surat, Gujarat – 395008", locGu: "અશ્વિનીકુમાર રોડ, તાપી નદી કિનારે, સુરત, ગુજરાત – ૩૯૫૦૦૮",
@@ -1771,7 +1756,7 @@
         contactEn: "Surat Ashwini Kumar Baithakji Office (Ashwini Kumar Marg, Surat)", contactGu: "સુરત અશ્વિનીકુમાર બેઠકજી કાર્યાલય (અશ્વિનીકુમાર માર્ગ, સુરત)"
       },
       {
-        id: 54, lat: 21.6945, lng: 72.9885, region: "GUJARAT", regionEn: "Gujarat Mandal (53–72)", regionGu: "ગુજરાત મંડળ (૫૩–૭૨)",
+        id: 54, displayNo: 54, lat: 21.6945, lng: 72.9885, region: "GUJARAT", regionEn: "Gujarat Mandal (53–72)", regionGu: "ગુજરાત મંડળ (૫૩–૭૨)",
         status: "Pragat", photoType: "TIRTHA", photoUrl: PHOTOS.somnath, scene: "river",
         nameEn: "Shri Bharuch — Banks of Narmada River", nameGu: "શ્રી ભરૂચ — નર્મદા કિનારે બેઠકજી",
         locEn: "Dashashwamedh Ghat / Old Town, Bharuch, Gujarat – 392001", locGu: "દશાશ્વમેધ ઘાટ / જૂના ભરૂચ, જિ. ભરૂચ, ગુજરાત – ૩૯૨૦૦૧",
@@ -1782,7 +1767,7 @@
         contactEn: "Bharuch Baithakji Mukhiyaji (Near Dashashwamedh Ghat, Bharuch)", contactGu: "ભરૂચ બેઠકજી મુખિયાજી (દશાશ્વમેધ ઘાટ પાસે, ભરૂચ)"
       },
       {
-        id: 55, lat: 22.8173, lng: 70.8377, region: "GUJARAT", regionEn: "Gujarat Mandal (53–72)", regionGu: "ગુજરાત મંડળ (૫૩–૭૨)",
+        id: 55, displayNo: 55, lat: 22.8173, lng: 70.8377, region: "GUJARAT", regionEn: "Gujarat Mandal (53–72)", regionGu: "ગુજરાત મંડળ (૫૩–૭૨)",
         status: "Pragat", photoType: "TIRTHA", photoUrl: PHOTOS.dwarka, scene: "river",
         nameEn: "Shri Morbi — Banks of Machchhu River", nameGu: "શ્રી મોરબી — મચ્છુ નદી કિનારે બેઠકજી",
         locEn: "Near Machchhu River / Darbargadh, Morbi, Gujarat – 363641", locGu: "મચ્છુ નદી કિનારે / દરબારગઢ પાસે, મોરબી, ગુજરાત – ૩૬૩૬૪૧",
@@ -1793,7 +1778,7 @@
         contactEn: "Morbi Baithakji Mukhiyaji (Near Green Chowk / Machchhu River, Morbi)", contactGu: "મોરબી બેઠકજી મુખિયાજી (ગ્રીન ચોક / મચ્છુ નદી પાસે, મોરબી)"
       },
       {
-        id: 56, lat: 22.4707, lng: 70.0577, region: "GUJARAT", regionEn: "Gujarat Mandal (53–72)", regionGu: "ગુજરાત મંડળ (૫૩–૭૨)",
+        id: 56, displayNo: 56, lat: 22.4707, lng: 70.0577, region: "GUJARAT", regionEn: "Gujarat Mandal (53–72)", regionGu: "ગુજરાત મંડળ (૫૩–૭૨)",
         status: "Pragat", photoType: "TIRTHA", photoUrl: PHOTOS.dwarka, scene: "temple",
         nameEn: "Shri Nawanagar (Jamnagar)", nameGu: "શ્રી નવાનગર — જામનગર",
         locEn: "Near Khambhalia Gate / Bhanushaliwad, Jamnagar, Gujarat – 361001", locGu: "ખંભાળિયા ગેટ / ભાનુશાળીવાડ પાસે, જામનગર, ગુજરાત – ૩૬૧૦૦૧",
@@ -1804,7 +1789,7 @@
         contactEn: "Jamnagar Baithakji Mukhiyaji (Near Khambhalia Gate, Jamnagar)", contactGu: "જામનગર બેઠકજી મુખિયાજી (ખંભાળિયા ગેટ પાસે, જામનગર)"
       },
       {
-        id: 57, lat: 22.2045, lng: 69.6545, region: "GUJARAT", regionEn: "Gujarat Mandal (53–72)", regionGu: "ગુજરાત મંડળ (૫૩–૭૨)",
+        id: 57, displayNo: 57, lat: 22.2045, lng: 69.6545, region: "GUJARAT", regionEn: "Gujarat Mandal (53–72)", regionGu: "ગુજરાત મંડળ (૫૩–૭૨)",
         status: "Pragat", photoType: "TIRTHA", photoUrl: PHOTOS.dwarka, scene: "temple",
         nameEn: "Shri Jamkhambhalia", nameGu: "શ્રી જામ ખંભાળિયા",
         locEn: "Haveli Chowk, Khambhalia, Dist. Devbhumi Dwarka, Gujarat – 361305", locGu: "હવેલી ચોક, ખંભાળિયા, જિ. દેવભૂમિ દ્વારકા, ગુજરાત – ૩૬૧૩૦૫",
@@ -1815,7 +1800,7 @@
         contactEn: "Jamkhambhalia Baithakji Mukhiyaji (Devbhumi Dwarka Dist., Gujarat)", contactGu: "જામ ખંભાળિયા બેઠકજી મુખિયાજી (જિ. દેવભૂમિ દ્વારકા, ગુજરાત)"
       },
       {
-        id: 58, lat: 22.2545, lng: 69.2512, region: "GUJARAT", regionEn: "Gujarat Mandal (53–72)", regionGu: "ગુજરાત મંડળ (૫૩–૭૨)",
+        id: 58, displayNo: 58, lat: 22.2545, lng: 69.2512, region: "GUJARAT", regionEn: "Gujarat Mandal (53–72)", regionGu: "ગુજરાત મંડળ (૫૩–૭૨)",
         status: "Pragat", photoType: "TIRTHA", photoUrl: PHOTOS.dwarka, scene: "sea",
         nameEn: "Shri Pindtarak (Pindara)", nameGu: "શ્રી પિંડતારક — પિંડારા",
         locEn: "Village Pindara, Taluka Kalyanpur, Dist. Devbhumi Dwarka, Gujarat – 361315", locGu: "ગામ પિંડારા, તા. કલ્યાણપુર, જિ. દેવભૂમિ દ્વારકા, ગુજરાત – ૩૬૧૩૧૫",
@@ -1826,7 +1811,7 @@
         contactEn: "Pindara Baithakji Mukhiyaji (Taluka Kalyanpur, Devbhumi Dwarka)", contactGu: "પિંડારા બેઠકજી મુખિયાજી (તા. કલ્યાણપુર, દેવભૂમિ દ્વારકા)"
       },
       {
-        id: 59, lat: 22.2385, lng: 69.0745, region: "GUJARAT", regionEn: "Gujarat Mandal (53–72)", regionGu: "ગુજરાત મંડળ (૫૩–૭૨)",
+        id: 59, displayNo: 59, lat: 22.2385, lng: 69.0745, region: "GUJARAT", regionEn: "Gujarat Mandal (53–72)", regionGu: "ગુજરાત મંડળ (૫૩–૭૨)",
         status: "Pragat", photoType: "TIRTHA", photoUrl: PHOTOS.dwarka, scene: "river",
         nameEn: "Shri Mul Gomati (Dwarka)", nameGu: "શ્રી મૂળ ગોમતી (દ્વારકા)",
         locEn: "Mul Gomati, near Dwarka, Dist. Devbhumi Dwarka, Gujarat – 361335", locGu: "મૂળ ગોમતી, દ્વારકા પાસે, જિ. દેવભૂમિ દ્વારકા, ગુજરાત – ૩૬૧૩૩૫",
@@ -1837,7 +1822,7 @@
         contactEn: "Mul Gomati Baithakji Mukhiyaji (Dwarka, Devbhumi Dwarka)", contactGu: "મૂળ ગોમતી બેઠકજી મુખિયાજી (દ્વારકા, દેવભૂમિ દ્વારકા)"
       },
       {
-        id: 60, lat: 22.2442, lng: 68.9685, region: "GUJARAT", regionEn: "Gujarat Mandal (53–72)", regionGu: "ગુજરાત મંડળ (૫૩–૭૨)",
+        id: 60, displayNo: 60, lat: 22.2442, lng: 68.9685, region: "GUJARAT", regionEn: "Gujarat Mandal (53–72)", regionGu: "ગુજરાત મંડળ (૫૩–૭૨)",
         status: "Pragat", photoType: "SITE", photoUrl: PHOTOS.dwarka, scene: "sea",
         nameEn: "Shri Dwarka — Harikund / Gomati Ghat", nameGu: "શ્રી દ્વારકા — હરિકુંડ / ગોમતીઘાટ બેઠકજી",
         locEn: "Gomati Ghat / Near Jagat Mandir, Dwarka, Gujarat – 361335", locGu: "ગોમતીઘાટ / જગત મંદિર પાસે, દ્વારકા, ગુજરાત – ૩૬૧૩૩૫",
@@ -1848,7 +1833,7 @@
         contactEn: "Dwarka Gomati Ghat Baithakji Office (Near Swargadwar, Dwarka)", contactGu: "દ્વારકા ગોમતીઘાટ બેઠકજી કાર્યાલય (સ્વર્ગદ્વાર પાસે, દ્વારકા)"
       },
       {
-        id: 61, lat: 22.3485, lng: 69.1145, region: "GUJARAT", regionEn: "Gujarat Mandal (53–72)", regionGu: "ગુજરાત મંડળ (૫૩–૭૨)",
+        id: 61, displayNo: 61, lat: 22.3485, lng: 69.1145, region: "GUJARAT", regionEn: "Gujarat Mandal (53–72)", regionGu: "ગુજરાત મંડળ (૫૩–૭૨)",
         status: "Pragat", photoType: "TIRTHA", photoUrl: PHOTOS.dwarka, scene: "river",
         nameEn: "Shri Gopi Talav (Okhamandal)", nameGu: "શ્રી ગોપીતળાવ (ઓખામંડળ)",
         locEn: "Gopi Talav, Bet Dwarka Road, Dist. Devbhumi Dwarka, Gujarat – 361345", locGu: "ગોપીતળાવ, બેટ દ્વારકા માર્ગ, જિ. દેવભૂમિ દ્વારકા, ગુજરાત – ૩૬૧૩૪૫",
@@ -1859,7 +1844,7 @@
         contactEn: "Gopi Talav Baithakji Mukhiyaji (Okhamandal, Devbhumi Dwarka)", contactGu: "ગોપીતળાવ બેઠકજી મુખિયાજી (ઓખામંડળ, દેવભૂમિ દ્વારકા)"
       },
       {
-        id: 62, lat: 22.4545, lng: 69.1012, region: "GUJARAT", regionEn: "Gujarat Mandal (53–72)", regionGu: "ગુજરાત મંડળ (૫૩–૭૨)",
+        id: 62, displayNo: 62, lat: 22.4545, lng: 69.1012, region: "GUJARAT", regionEn: "Gujarat Mandal (53–72)", regionGu: "ગુજરાત મંડળ (૫૩–૭૨)",
         status: "Pragat", photoType: "SITE", photoUrl: PHOTOS.betDwarka, scene: "sea",
         nameEn: "Shri Shankhoddhar — Bet Dwarka", nameGu: "શ્રી શંખોદ્ધાર — બેટ દ્વારકા",
         locEn: "Bet Dwarka Island, Okhamandal, Dist. Devbhumi Dwarka, Gujarat – 361350", locGu: "બેટ દ્વારકા ટાપુ, ઓખામંડળ, જિ. દેવભૂમિ દ્વારકા, ગુજરાત – ૩૬૧૩૫૦",
@@ -1870,7 +1855,7 @@
         contactEn: "Bet Dwarka Baithakji Mukhiyaji (Near Main Dwarkadhish Mandir)", contactGu: "બેટ દ્વારકા બેઠકજી મુખિયાજી (મુખ્ય દ્વારકાધીશ મંદિર પાસે)"
       },
       {
-        id: 63, lat: 23.6785, lng: 68.5385, region: "GUJARAT", regionEn: "Gujarat Mandal (53–72)", regionGu: "ગુજરાત મંડળ (૫૩–૭૨)",
+        id: 63, displayNo: 63, lat: 23.6785, lng: 68.5385, region: "GUJARAT", regionEn: "Gujarat Mandal (53–72)", regionGu: "ગુજરાત મંડળ (૫૩–૭૨)",
         status: "Pragat", photoType: "SITE", photoUrl: PHOTOS.narayanSarovar, scene: "sea",
         nameEn: "Shri Narayan Sarovar (Kutch)", nameGu: "શ્રી નારાયણ સરોવર — કચ્છ",
         locEn: "Narayan Sarovar, Taluka Lakhpat, Dist. Kutch, Gujarat – 370625", locGu: "નારાયણ સરોવર, તા. લખપત, જિ. કચ્છ, ગુજરાત – ૩૭૦૬૨૫",
@@ -1881,7 +1866,7 @@
         contactEn: "Narayan Sarovar Baithakji Mukhiyaji (Taluka Lakhpat, Kutch)", contactGu: "નારાયણ સરોવર બેઠકજી મુખિયાજી (તા. લખપત, કચ્છ)"
       },
       {
-        id: 64, lat: 21.5245, lng: 70.4785, region: "GUJARAT", regionEn: "Gujarat Mandal (53–72)", regionGu: "ગુજરાત મંડળ (૫૩–૭૨)",
+        id: 64, displayNo: 64, lat: 21.5245, lng: 70.4785, region: "GUJARAT", regionEn: "Gujarat Mandal (53–72)", regionGu: "ગુજરાત મંડળ (૫૩–૭૨)",
         status: "Pragat", photoType: "SITE", photoUrl: PHOTOS.junagadh, scene: "mountain",
         nameEn: "Shri Junagadh — Damodar Kund", nameGu: "શ્રી જૂનાગઢ — દામોદર કુંડ બેઠકજી",
         locEn: "Near Damodar Kund, Girnar Taleti Road, Junagadh, Gujarat – 362001", locGu: "દામોદર કુંડ પાસે, ગિરનાર તળેટી રોડ, જૂનાગઢ, ગુજરાત – ૩૬૨૦૦૧",
@@ -1892,7 +1877,7 @@
         contactEn: "Junagadh Damodar Kund Baithakji Mukhiyaji (Girnar Road, Junagadh)", contactGu: "જૂનાગઢ દામોદર કુંડ બેઠકજી મુખિયાજી (ગિરનાર રોડ, જૂનાગઢ)"
       },
       {
-        id: 65, lat: 20.8880, lng: 70.4012, region: "GUJARAT", regionEn: "Gujarat Mandal (53–72)", regionGu: "ગુજરાત મંડળ (૫૩–૭૨)",
+        id: 65, displayNo: 65, lat: 20.8880, lng: 70.4012, region: "GUJARAT", regionEn: "Gujarat Mandal (53–72)", regionGu: "ગુજરાત મંડળ (૫૩–૭૨)",
         status: "Pragat", photoType: "SITE", photoUrl: PHOTOS.somnath, scene: "sea",
         nameEn: "Shri Prabhas Kshetra — Somnath / Triveni", nameGu: "શ્રી પ્રભાસ ક્ષેત્ર — સોમનાથ / ત્રિવેણી સંગમ",
         locEn: "Near Triveni Sangam / Somnath, Prabhas Patan, Dist. Gir Somnath, Gujarat – 362268", locGu: "ત્રિવેણી સંગમ / સોમનાથ પાસે, પ્રભાસ પાટણ, જિ. ગીર સોમનાથ, ગુજરાત – ૩૬૨૨૬૮",
@@ -1903,7 +1888,7 @@
         contactEn: "Prabhas Patan Baithakji Mukhiyaji (Near Triveni Ghat, Somnath)", contactGu: "પ્રભાસ પાટણ બેઠકજી મુખિયાજી (ત્રિવેણી ઘાટ પાસે, સોમનાથ)"
       },
       {
-        id: 66, lat: 21.2585, lng: 69.9545, region: "GUJARAT", regionEn: "Gujarat Mandal (53–72)", regionGu: "ગુજરાત મંડળ (૫૩–૭૨)",
+        id: 66, displayNo: 66, lat: 21.2585, lng: 69.9545, region: "GUJARAT", regionEn: "Gujarat Mandal (53–72)", regionGu: "ગુજરાત મંડળ (૫૩–૭૨)",
         status: "Pragat", photoType: "TIRTHA", photoUrl: PHOTOS.somnath, scene: "sea",
         nameEn: "Shri Madhavpur (Ghed)", nameGu: "શ્રી માધવપુર (ઘેડ)",
         locEn: "Madhavpur (Ghed), Taluka Mangrol, Dist. Porbandar, Gujarat – 362230", locGu: "માધવપુર (ઘેડ), તા. માંગરોળ, જિ. પોરબંદર, ગુજરાત – ૩૬૨૨૩૦",
@@ -1914,7 +1899,7 @@
         contactEn: "Madhavpur Baithakji Mukhiyaji (Near Madhavraiji Mandir, Porbandar)", contactGu: "માધવપુર બેઠકજી મુખિયાજી (માધવરાયજી મંદિર પાસે, પોરબંદર)"
       },
       {
-        id: 67, lat: 20.7845, lng: 71.0412, region: "GUJARAT", regionEn: "Gujarat Mandal (53–72)", regionGu: "ગુજરાત મંડળ (૫૩–૭૨)",
+        id: 67, displayNo: 67, lat: 20.7845, lng: 71.0412, region: "GUJARAT", regionEn: "Gujarat Mandal (53–72)", regionGu: "ગુજરાત મંડળ (૫૩–૭૨)",
         status: "Pragat", photoType: "TIRTHA", photoUrl: PHOTOS.somnath, scene: "river",
         nameEn: "Shri Gupta Prayag (Delwada / Una)", nameGu: "શ્રી ગુપ્ત પ્રયાગ — દેલવાડા (ઉના)",
         locEn: "Village Delwada, Taluka Una, Dist. Gir Somnath, Gujarat – 362510", locGu: "ગામ દેલવાડા, તા. ઉના, જિ. ગીર સોમનાથ, ગુજરાત – ૩૬૨૫૧૦",
@@ -1925,7 +1910,7 @@
         contactEn: "Gupta Prayag Baithakji Mukhiyaji (Delwada, Taluka Una, Gir Somnath)", contactGu: "ગુપ્ત પ્રયાગ બેઠકજી મુખિયાજી (દેલવાડા, તા. ઉના, ગીર સોમનાથ)"
       },
       {
-        id: 68, lat: 22.2945, lng: 72.1845, region: "GUJARAT", regionEn: "Gujarat Mandal (53–72)", regionGu: "ગુજરાત મંડળ (૫૩–૭૨)",
+        id: 68, displayNo: 68, lat: 22.2945, lng: 72.1845, region: "GUJARAT", regionEn: "Gujarat Mandal (53–72)", regionGu: "ગુજરાત મંડળ (૫૩–૭૨)",
         status: "Pragat", photoType: "TIRTHA", photoUrl: PHOTOS.sidhpur, scene: "grove",
         nameEn: "Shri Tagadi (Dhandhuka)", nameGu: "શ્રી તગડી — ધંધુકા",
         locEn: "Village Tagadi, Taluka Dhandhuka, Dist. Ahmedabad, Gujarat – 382460", locGu: "ગામ તગડી, તા. ધંધુકા, જિ. અમદાવાદ, ગુજરાત – ૩૮૨૪૬૦",
@@ -1936,7 +1921,7 @@
         contactEn: "Tagadi Baithakji Mukhiyaji (Dhandhuka–Ahmedabad Highway, Gujarat)", contactGu: "તગડી બેઠકજી મુખિયાજી (ધંધુકા-અમદાવાદ હાઈવે, ગુજરાત)"
       },
       {
-        id: 69, lat: 23.0745, lng: 72.6545, region: "GUJARAT", regionEn: "Gujarat Mandal (53–72)", regionGu: "ગુજરાત મંડળ (૫૩–૭૨)",
+        id: 69, displayNo: 69, lat: 23.0745, lng: 72.6545, region: "GUJARAT", regionEn: "Gujarat Mandal (53–72)", regionGu: "ગુજરાત મંડળ (૫૩–૭૨)",
         status: "Pragat", photoType: "TIRTHA", photoUrl: PHOTOS.sidhpur, scene: "temple",
         nameEn: "Shri Naroda (Ahmedabad)", nameGu: "શ્રી નરોડા — અમદાવાદ",
         locEn: "Bethak Road, Naroda, Ahmedabad, Gujarat – 382330", locGu: "બેઠક રોડ, નરોડા, અમદાવાદ, ગુજરાત – ૩૮૨૩૩૦",
@@ -1947,7 +1932,7 @@
         contactEn: "Naroda Baithakji Trust Office: +91 79 2281 1549 (Naroda, Ahmedabad)", contactGu: "નરોડા બેઠકજી ટ્રસ્ટ કાર્યાલય: +91 79 2281 1549 (નરોડા, અમદાવાદ)"
       },
       {
-        id: 70, lat: 22.7788, lng: 73.6143, region: "GUJARAT", regionEn: "Gujarat Mandal (53–72)", regionGu: "ગુજરાત મંડળ (૫૩–૭૨)",
+        id: 70, displayNo: 70, lat: 22.7788, lng: 73.6143, region: "GUJARAT", regionEn: "Gujarat Mandal (53–72)", regionGu: "ગુજરાત મંડળ (૫૩–૭૨)",
         status: "Pragat", photoType: "TIRTHA", photoUrl: PHOTOS.sidhpur, scene: "temple",
         nameEn: "Shri Godhra — Ranavyas Haveli", nameGu: "શ્રી ગોધરા — રાણાવ્યાસ હવેલી બેઠકજી",
         locEn: "Near Rana Vyas Haveli / Old Town, Godhra, Dist. Panchmahal, Gujarat – 389001", locGu: "રાણાવ્યાસ હવેલી પાસે, ગોધરા, જિ. પંચમહાલ, ગુજરાત – ૩૮૯૦૦૧",
@@ -1958,7 +1943,7 @@
         contactEn: "Godhra Baithakji Mukhiyaji (Panchmahal Dist., Gujarat)", contactGu: "ગોધરા બેઠકજી મુખિયાજી (જિ. પંચમહાલ, ગુજરાત)"
       },
       {
-        id: 71, lat: 23.8845, lng: 72.6212, region: "GUJARAT", regionEn: "Gujarat Mandal (53–72)", regionGu: "ગુજરાત મંડળ (૫૩–૭૨)",
+        id: 71, displayNo: 71, lat: 23.8845, lng: 72.6212, region: "GUJARAT", regionEn: "Gujarat Mandal (53–72)", regionGu: "ગુજરાત મંડળ (૫૩–૭૨)",
         status: "Pragat", photoType: "TIRTHA", photoUrl: PHOTOS.sidhpur, scene: "river",
         nameEn: "Shri Kheralu (North Gujarat)", nameGu: "શ્રી ખેરાલુ — ઉત્તર ગુજરાત બેઠકજી",
         locEn: "Kheralu, Dist. Mehsana, North Gujarat – 384325", locGu: "ખેરાલુ, જિ. મહેસાણા, ઉત્તર ગુજરાત – ૩૮૪૩૨૫",
@@ -1969,7 +1954,7 @@
         contactEn: "Kheralu Baithakji Mukhiyaji (Dist. Mehsana, Gujarat)", contactGu: "ખેરાલુ બેઠકજી મુખિયાજી (જિ. મહેસાણા, ગુજરાત)"
       },
       {
-        id: 72, lat: 23.9185, lng: 72.3712, region: "GUJARAT", regionEn: "Gujarat Mandal (53–72)", regionGu: "ગુજરાત મંડળ (૫૩–૭૨)",
+        id: 72, displayNo: 72, lat: 23.9185, lng: 72.3712, region: "GUJARAT", regionEn: "Gujarat Mandal (53–72)", regionGu: "ગુજરાત મંડળ (૫૩–૭૨)",
         status: "Pragat", photoType: "SITE", photoUrl: PHOTOS.sidhpur, scene: "river",
         nameEn: "Shri Siddhpur — Bindu Sarovar", nameGu: "શ્રી સિદ્ધપુર — બિંદુ સરોવર બેઠકજી",
         locEn: "Bindu Sarovar Road, Siddhpur, Dist. Patan, Gujarat – 384151", locGu: "બિંદુ સરોવર રોડ, સિદ્ધપુર, જિ. પાટણ, ગુજરાત – ૩૮૪૧૫૧",
@@ -1980,7 +1965,7 @@
         contactEn: "Siddhpur Baithakji Mukhiyaji (Near Bindu Sarovar, Siddhpur, Patan)", contactGu: "સિદ્ધપુર બેઠકજી મુખિયાજી (બિંદુ સરોવર પાસે, સિદ્ધપુર, પાટણ)"
       },
       {
-        id: 73, lat: 23.2185, lng: 75.7685, region: "NORTH_PRAYAG", regionEn: "North & Adel (73–84)", regionGu: "ઉત્તર ભારત અને અડેલ (૭૩–૮૪)",
+        id: 73, displayNo: 73, lat: 23.2185, lng: 75.7685, region: "NORTH_PRAYAG", regionEn: "North & Adel (73–84)", regionGu: "ઉત્તર ભારત અને અડેલ (૭૩–૮૪)",
         status: "Pragat", photoType: "SITE", photoUrl: PHOTOS.ujjain, scene: "temple",
         nameEn: "Shri Avantikapuri — Ujjain (Gomati Kund)", nameGu: "શ્રી અવંતિકાપુરી — ઉજ્જૈન (ગોમતી કુંડ)",
         locEn: "Sandipani Ashram, Mangalnath Road, Ujjain, Madhya Pradesh – 456006", locGu: "સાંદીપનિ આશ્રમ, મંગલનાથ રોડ, ઉજ્જૈન, મધ્ય પ્રદેશ – ૪૫૬૦૦૬",
@@ -1991,7 +1976,7 @@
         contactEn: "Ujjain Sandipani Ashram Baithakji Mukhiyaji (Mangalnath Marg, Ujjain)", contactGu: "ઉજ્જૈન સાંદીપનિ આશ્રમ બેઠકજી મુખિયાજી (મંગલનાથ માર્ગ, ઉજ્જૈન)"
       },
       {
-        id: 74, lat: 26.4875, lng: 74.5545, region: "NORTH_PRAYAG", regionEn: "North & Adel (73–84)", regionGu: "ઉત્તર ભારત અને અડેલ (૭૩–૮૪)",
+        id: 74, displayNo: 74, lat: 26.4875, lng: 74.5545, region: "NORTH_PRAYAG", regionEn: "North & Adel (73–84)", regionGu: "ઉત્તર ભારત અને અડેલ (૭૩–૮૪)",
         status: "Pragat", photoType: "SITE", photoUrl: PHOTOS.pushkar, scene: "river",
         nameEn: "Shri Pushkar (Ajmer)", nameGu: "શ્રી પુષ્કર — અજમેર",
         locEn: "Vallabh Ghat, Pushkar Sarovar, Pushkar, Dist. Ajmer, Rajasthan – 305022", locGu: "વલ્લભ ઘાટ, પુષ્કર સરોવર, પુષ્કર, જિ. અજમેર, રાજસ્થાન – ૩૦૫૦૨૨",
@@ -2002,7 +1987,7 @@
         contactEn: "Pushkar Vallabh Ghat Baithakji Mukhiyaji (Near Brahma Temple, Pushkar)", contactGu: "પુષ્કર વલ્લભ ઘાટ બેઠકજી મુખિયાજી (બ્રહ્મા મંદિર પાસે, પુષ્કર)"
       },
       {
-        id: 75, lat: 29.9695, lng: 76.8245, region: "NORTH_PRAYAG", regionEn: "North & Adel (73–84)", regionGu: "ઉત્તર ભારત અને અડેલ (૭૩–૮૪)",
+        id: 75, displayNo: 75, lat: 29.9695, lng: 76.8245, region: "NORTH_PRAYAG", regionEn: "North & Adel (73–84)", regionGu: "ઉત્તર ભારત અને અડેલ (૭૩–૮૪)",
         status: "Pragat", photoType: "SITE", photoUrl: PHOTOS.kurukshetra, scene: "river",
         nameEn: "Shri Kurukshetra", nameGu: "શ્રી કુરુક્ષેત્ર",
         locEn: "Near Brahma Sarovar / Sannihit Sarovar, Kurukshetra, Haryana – 136118", locGu: "બ્રહ્મ સરોવર / સન્નિહિત સરોવર પાસે, કુરુક્ષેત્ર, હરિયાણા – ૧૩૬૧૧૮",
@@ -2013,7 +1998,7 @@
         contactEn: "Kurukshetra Baithakji Mukhiyaji (Near Brahma Sarovar, Kurukshetra)", contactGu: "કુરુક્ષેત્ર બેઠકજી મુખિયાજી (બ્રહ્મ સરોવર પાસે, કુરુક્ષેત્ર)"
       },
       {
-        id: 76, lat: 29.9567, lng: 78.1710, region: "NORTH_PRAYAG", regionEn: "North & Adel (73–84)", regionGu: "ઉત્તર ભારત અને અડેલ (૭૩–૮૪)",
+        id: 76, displayNo: 76, lat: 29.9567, lng: 78.1710, region: "NORTH_PRAYAG", regionEn: "North & Adel (73–84)", regionGu: "ઉત્તર ભારત અને અડેલ (૭૩–૮૪)",
         status: "Pragat", photoType: "SITE", photoUrl: PHOTOS.haridwar, scene: "ghat",
         nameEn: "Shri Haridwar — Ram Rishi Ghat", nameGu: "શ્રી હરિદ્વાર — રામઋષિ ઘાટ બેઠકજી",
         locEn: "Ram Ghat (near Har Ki Pauri), Haridwar, Uttarakhand – 249401", locGu: "રામઘાટ (હર કી પૌડી પાસે), હરિદ્વાર, ઉત્તરાખંડ – ૨૪૯૪૦૧",
@@ -2024,7 +2009,7 @@
         contactEn: "Haridwar Ram Ghat Baithakji Mukhiyaji (Near Har Ki Pauri, Haridwar)", contactGu: "હરિદ્વાર રામઘાટ બેઠકજી મુખિયાજી (હર કી પૌડી પાસે, હરિદ્વાર)"
       },
       {
-        id: 77, lat: 30.7433, lng: 79.4938, region: "NORTH_PRAYAG", regionEn: "North & Adel (73–84)", regionGu: "ઉત્તર ભારત અને અડેલ (૭૩–૮૪)",
+        id: 77, displayNo: 77, lat: 30.7433, lng: 79.4938, region: "NORTH_PRAYAG", regionEn: "North & Adel (73–84)", regionGu: "ઉત્તર ભારત અને અડેલ (૭૩–૮૪)",
         status: "Pragat", photoType: "SITE", photoUrl: PHOTOS.badrinath, scene: "mountain",
         nameEn: "Shri Badrikashram (Badrinath)", nameGu: "શ્રી બદ્રિકાશ્રમ — બદ્રીનાથ",
         locEn: "Near Tapt Kund / Badrinath Temple, Chamoli, Uttarakhand – 246422", locGu: "તપ્તકુંડ / બદ્રીનાથ મંદિર પાસે, ચમોલી, ઉત્તરાખંડ – ૨૪૬૪૨૨",
@@ -2035,7 +2020,7 @@
         contactEn: "Badrinath Baithakji Mukhiyaji (Near Badrinath Temple, Chamoli)", contactGu: "બદ્રીનાથ બેઠકજી મુખિયાજી (બદ્રીનાથ મંદિર પાસે, ચમોલી)"
       },
       {
-        id: 78, lat: 30.7346, lng: 79.0669, region: "NORTH_PRAYAG", regionEn: "North & Adel (73–84)", regionGu: "ઉત્તર ભારત અને અડેલ (૭૩–૮૪)",
+        id: 78, displayNo: 78, lat: 30.7346, lng: 79.0669, region: "NORTH_PRAYAG", regionEn: "North & Adel (73–84)", regionGu: "ઉત્તર ભારત અને અડેલ (૭૩–૮૪)",
         status: "Gupt", photoType: "SITE", photoUrl: PHOTOS.kedarnath, scene: "mountain",
         nameEn: "Shri Kedarnath (Gupt)", nameGu: "શ્રી કેદારનાથ (ગુપ્ત બેઠકજી)",
         locEn: "Kedarnath Valley, Dist. Rudraprayag, Uttarakhand – 246445", locGu: "કેદારનાથ ખીણ, જિ. રુદ્રપ્રયાગ, ઉત્તરાખંડ – ૨૪૬૪૪૫",
@@ -2046,7 +2031,7 @@
         contactEn: "Gupt Baithak — Offer pranams at Shri Kedarnath Temple", contactGu: "ગુપ્ત બેઠકજી — શ્રી કેદારનાથ મંદિર ખાતે વંદન કરવું"
       },
       {
-        id: 79, lat: 30.7745, lng: 79.4955, region: "NORTH_PRAYAG", regionEn: "North & Adel (73–84)", regionGu: "ઉત્તર ભારત અને અડેલ (૭૩–૮૪)",
+        id: 79, displayNo: 79, lat: 30.7745, lng: 79.4955, region: "NORTH_PRAYAG", regionEn: "North & Adel (73–84)", regionGu: "ઉત્તર ભારત અને અડેલ (૭૩–૮૪)",
         status: "Gupt", photoType: "GUPT", photoUrl: PHOTOS.badrinath, scene: "mountain",
         nameEn: "Shri Vyas Ashram — Mana Village (Gupt)", nameGu: "શ્રી વ્યાસાશ્રમ — માણા ગામ (ગુપ્ત બેઠકજી)",
         locEn: "Mana Village (Vyas Gufa, 3 km north of Badrinath), Dist. Chamoli, Uttarakhand", locGu: "માણા ગામ (વ્યાસ ગુફા, બદ્રીનાથથી ૩ કિ.મી. ઉત્તરે), જિ. ચમોલી, ઉત્તરાખંડ",
@@ -2057,10 +2042,10 @@
         contactEn: "Gupt Baithak — Offer pranams at Vyas Gufa, Mana Village", contactGu: "ગુપ્ત બેઠકજી — વ્યાસ ગુફા, માણા ગામ ખાતે વંદન કરવું"
       },
       {
-        id: 80, lat: 31.0140, lng: 78.4600, region: "NORTH_PRAYAG", regionEn: "North & Adel (73–84)", regionGu: "ઉત્તર ભારત અને અડેલ (૭૩–૮૪)",
+        id: 80, displayNo: 80, lat: 31.0140, lng: 78.4600, region: "NORTH_PRAYAG", regionEn: "North & Adel (73–84)", regionGu: "ઉત્તર ભારત અને અડેલ (૭૩–૮૪)",
         status: "Gupt", photoType: "GUPT", photoUrl: PHOTOS.badrinath, scene: "mountain",
-        nameEn: "Shri Himachal Parvat / Yamunotri (Gupt)", nameGu: "શ્રી હિમાચલ પર્વત / યમુનોત્રી (ગુપ્ત બેઠકજી)",
-        locEn: "High Himalayan Ranges / Yamunotri, Uttarakhand", locGu: "હિમાચલ પર્વત શ્રેણી / યમુનોત્રી, ઉત્તરાખંડ",
+        nameEn: "Shri Himalaya Parvat (Gupt)", nameGu: "શ્રી હિમાલય પર્વત (ગુપ્ત બેઠકજી)",
+        locEn: "High Himalayan Ranges; the earlier app associated this record with Yamunotri. Exact Baithak location needs confirmation.", locGu: "હિમાલયની ઊંચી પર્વતમાળા; અગાઉની એપમાં આ નોંધ યમુનોત્રી સાથે જોડાયેલી હતી. બેઠકજીનું ચોક્કસ સ્થાન પુષ્ટિ કરવાનું બાકી.",
         impEn: "In the pure, snow-clad Himalayan peaks, Mahaprabhuji meditated on the transcendental form of Shri Krishna and recited Shrimad Bhagavatam. The Yamunotri tradition adds reverential remembrance of Shri Yamunaji at her Himalayan source.",
         impGu: "હિમાચ્છાદિત હિમાચલ પર્વતની પવિત્ર કંદરાઓમાં મહાપ્રભુજીએ પરબ્રહ્મ શ્રીકૃષ્ણનું ધ્યાન ધર્યું. યમુનોત્રીની પરંપરામાં હિમાલયસ્થિત શ્રી યમુનાજીના ઉદ્ગમસ્થાને તેમના ભાવપૂર્વક વંદનનું સ્મરણ પણ જોડાય છે.",
         specEn: "Gupt (Apragat) Baithak — Unmanifested Himalayan meditation seat.",
@@ -2068,7 +2053,7 @@
         contactEn: "Gupt Baithak — No permanent physical shrine", contactGu: "ગુપ્ત બેઠકજી — કાયમી મંદિર નિર્માણ નથી"
       },
       {
-        id: 81, lat: 29.9612, lng: 78.1745, region: "NORTH_PRAYAG", regionEn: "North & Adel (73–84)", regionGu: "ઉત્તર ભારત અને અડેલ (૭૩–૮૪)",
+        id: 81, displayNo: 81, lat: 29.9612, lng: 78.1745, region: "NORTH_PRAYAG", regionEn: "North & Adel (73–84)", regionGu: "ઉત્તર ભારત અને અડેલ (૭૩–૮૪)",
         status: "Gupt", photoType: "GUPT", photoUrl: PHOTOS.haridwar, scene: "river",
         nameEn: "Shri Vyas Ghat / Vyas Ganga (Gupt)", nameGu: "શ્રી વ્યાસ ઘાટ / વ્યાસ ગંગા (ગુપ્ત બેઠકજી)",
         locEn: "Vyas Ghat / Banks of Ganga, Himalayan Yatra Route, Uttarakhand", locGu: "વ્યાસ ઘાટ / ગંગા તટે, હિમાલય યાત્રા માર્ગ, ઉત્તરાખંડ",
@@ -2079,7 +2064,7 @@
         contactEn: "Gupt Baithak — No permanent physical shrine", contactGu: "ગુપ્ત બેઠકજી — કાયમી મંદિર નિર્માણ નથી"
       },
       {
-        id: 82, lat: 24.8345, lng: 87.0245, region: "NORTH_PRAYAG", regionEn: "North & Adel (73–84)", regionGu: "ઉત્તર ભારત અને અડેલ (૭૩–૮૪)",
+        id: 82, displayNo: 82, lat: 24.8345, lng: 87.0245, region: "NORTH_PRAYAG", regionEn: "North & Adel (73–84)", regionGu: "ઉત્તર ભારત અને અડેલ (૭૩–૮૪)",
         status: "Gupt", photoType: "GUPT", photoUrl: PHOTOS.kashiGhat, scene: "mountain",
         nameEn: "Shri Mandarachal Parvat (Gupt)", nameGu: "શ્રી મંદરાચલ પર્વત (ગુપ્ત બેઠકજી)",
         locEn: "Mandar Hill (Mandarachal), Dist. Banka, Bihar – 813104", locGu: "મંદાર પર્વત (મંદરાચલ), જિ. બાંકા, બિહાર – ૮૧૩૧૦૪",
@@ -2090,7 +2075,7 @@
         contactEn: "Gupt Baithak — Offer pranams at Mandar Parvat, Banka", contactGu: "ગુપ્ત બેઠકજી — મંદાર પર્વત, બાંકા ખાતે વંદન કરવું"
       },
       {
-        id: 83, lat: 25.3985, lng: 81.8845, region: "NORTH_PRAYAG", regionEn: "North & Adel (73–84)", regionGu: "ઉત્તર ભારત અને અડેલ (૭૩–૮૪)",
+        id: 83, displayNo: 83, lat: 25.3985, lng: 81.8845, region: "NORTH_PRAYAG", regionEn: "North & Adel (73–84)", regionGu: "ઉત્તર ભારત અને અડેલ (૭૩–૮૪)",
         status: "Pragat", photoType: "SITE", photoUrl: PHOTOS.prayagraj, scene: "ghat",
         nameEn: "Shri Adel — Prayagraj (Triveni Sangam)", nameGu: "શ્રી અડેલ — પ્રયાગરાજ (ત્રિવેણી સંગમ)",
         locEn: "Adel (Arail), across Yamuna near Triveni Sangam, Prayagraj, UP – 211008", locGu: "અડેલ (અરૈલ), ત્રિવેણી સંગમ સામે યમુના પાર, પ્રયાગરાજ, ઉ.પ્ર. – ૨૧૧૦૦૮",
@@ -2101,9 +2086,9 @@
         contactEn: "Adel Baithakji Trust / Mukhiyaji Office, Arail, Prayagraj", contactGu: "અડેલ બેઠકજી ટ્રસ્ટ / મુખિયાજી કાર્યાલય, અરૈલ, પ્રયાગરાજ"
       },
       {
-        id: 84, lat: 25.1345, lng: 82.8745, region: "NORTH_PRAYAG", regionEn: "North & Adel (73–84)", regionGu: "ઉત્તર ભારત અને અડેલ (૭૩–૮૪)",
+        id: 84, displayNo: 84, lat: 25.1345, lng: 82.8745, region: "NORTH_PRAYAG", regionEn: "North & Adel (73–84)", regionGu: "ઉત્તર ભારત અને અડેલ (૭૩–૮૪)",
         status: "Pragat", photoType: "TIRTHA", photoUrl: PHOTOS.prayagraj, scene: "temple",
-        nameEn: "Shri Adel / Charnat — Mirzapur (84th Seat)", nameGu: "શ્રી અડેલ / ચરણાટ — મિર્ઝાપુર (૮૪મી પૂર્ણતા બેઠક)",
+        nameEn: "Shri Charnat (Chunar) / Charanadri — Mirzapur (84th Seat)", nameGu: "શ્રી ચરણાટ (ચુનાર) / ચરણાદ્રિ — મિર્ઝાપુર (૮૪મી પૂર્ણતા બેઠક)",
         locEn: "Charnat / Adel Region, Mirzapur – Prayagraj, Uttar Pradesh – 231304", locGu: "ચરણાટ / અડેલ ક્ષેત્ર, મિર્ઝાપુર – પ્રયાગરાજ, ઉત્તર પ્રદેશ – ૨૩૧૩૦૪",
         impEn: "The 84th crowning Baithakji completing Mahaprabhuji's sacred Bharat Parikrama, sealing the eternal grace of Pushtimarg for all Vaishnavas.",
         impGu: "શ્રી મહાપ્રભુજીની ભારત પરિક્રમાની ૮૪મી પૂર્ણતા બેઠકજી, જ્યાંથી સર્વ વૈષ્ણવોને અખંડ ભક્તિ અને કૃપાનું દાન પ્રાપ્ત થયું.",
@@ -2112,12 +2097,13 @@
         contactEn: "Charnat / Adel Baithakji Office, Mirzapur–Prayagraj", contactGu: "ચરણાટ / અડેલ બેઠકજી કાર્યાલય, મિર્ઝાપુર-પ્રયાગરાજ"
       }
     ];
+    const BAITHAKS_DISPLAY_ORDER = [...BAITHAKS_DATA].sort((a, b) => a.displayNo - b.displayNo);
 
     // ==================== CLEAN SINGLE STATE INITIALIZATION ====================
     let currentPage = -1; // -1 = Cover, 0 = Intro, 1–84 = Baithaks
     let activeRegion = "ALL";
     let langMode = "BOTH"; // 'BOTH' | 'GU' | 'EN'
-    let filteredList = [...BAITHAKS_DATA];
+    let filteredList = [...BAITHAKS_DISPLAY_ORDER];
     let customPhotos = {};
     let pendingUploadId = null;
     const LOCATION_PHOTO_COUNTS = {"1":4,"2":3,"3":3,"4":2,"5":2,"6":2,"10":3,"12":1,"20":1,"47":2,"53":2,"54":3,"55":3,"56":3,"57":3,"67":2,"68":4,"69":3,"70":1,"71":1,"72":3,"78":3,"79":3,"83":2};
@@ -2128,8 +2114,8 @@
     function getBaithakPhotoSlides(baithak) {
       const id = Number(baithak.id);
       const numStr = String(id).padStart(2, "0");
-      const slides = [{ src: `images/incidents/${id}.webp`, kind: "illustration" }];
-      const count = LOCATION_PHOTO_COUNTS[id] || 0;
+      const slides = baithak.placeholderOnly ? [] : [{ src: `images/incidents/${id}.webp`, kind: "illustration" }];
+      const count = baithak.placeholderOnly ? 0 : (LOCATION_PHOTO_COUNTS[id] || 0);
       for (let serial = 2; serial < count + 2; serial++) {
         slides.push({ src: `images/location-photos/bethak-${numStr}-${serial}.jpg`, kind: "location" });
       }
@@ -2410,14 +2396,14 @@
     }
 
     function renderBaithakCard(b, isPrint = false) {
-      const numStr = String(b.id).padStart(2, "0");
+      const numStr = String(b.displayNo).padStart(2, "0");
       const isPragat = b.status === "Pragat";
       const hasCustom = Boolean(customPhotos[b.id]);
       const hasIncidentIllustration = b.id >= 1 && b.id <= 84;
       const photoSlides = getBaithakPhotoSlides(b);
       const activePhotoIndex = isPrint ? 0 : Math.min(activeBaithakPhotoIndexes[b.id] || 0, photoSlides.length - 1);
-      const activePhoto = photoSlides[activePhotoIndex];
-      const activeImgSrc = activePhoto ? activePhoto.src : (b.photoUrl || `images/incidents/${b.id}.webp`);
+      const activePhoto = photoSlides[activePhotoIndex] || { src: "", kind: "placeholder" };
+      const activeImgSrc = activePhoto.src || (b.placeholderOnly ? "" : (b.photoUrl || `images/incidents/${b.id}.webp`));
 
       const badgeClass = isPragat
         ? "bg-emerald-100 text-emerald-950 border-emerald-500"
@@ -2482,9 +2468,10 @@
           ? b.contactEn
           : `${b.contactGu} | ${b.contactEn}`;
 
-      const coordsLabel = formatCoords(b.lat, b.lng);
-      const miniMapEmbedUrl = `https://maps.google.com/maps?q=${b.lat},${b.lng}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
-      const miniMapBoxHTML = isPrint ? `
+      const hasMapCoordinates = Number.isFinite(b.lat) && Number.isFinite(b.lng);;
+      const coordsLabel = hasMapCoordinates ? formatCoords(b.lat, b.lng) : "Location coordinates not verified";
+      const miniMapEmbedUrl = hasMapCoordinates ? `https://maps.google.com/maps?q=${b.lat},${b.lng}&t=&z=15&ie=UTF8&iwloc=&output=embed` : "";
+      const miniMapBoxHTML = !hasMapCoordinates ? `<div class="rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-xs text-stone-700">🗺️ Exact map location is pending verification.</div>` : isPrint ? `
         <div class="rounded-xl border border-amber-400/90 bg-[#FFF4D9] px-3 py-2 text-left">
           <p class="text-[10px] font-bold uppercase tracking-wide text-[#6B1018]">🗺️ MAP / LOCATION</p>
           <p class="text-[11px] text-stone-900 mt-1">${coordsLabel}</p>
@@ -2549,7 +2536,7 @@
                   src="${activeImgSrc}"
                   alt="${b.nameEn}"
                   loading="lazy"
-                  onclick="${!isPrint ? `openBaithakPhotoViewer(${b.id}, ${activePhotoIndex})` : ""}"
+                  onclick="${!isPrint && photoSlides.length > 0 ? `openBaithakPhotoViewer(${b.id}, ${activePhotoIndex})` : ""}"
                   onerror="handlePhotoError(this, '${b.scene}', ${b.id})"
                   class="w-full h-full object-cover object-center ${!isPrint ? "cursor-zoom-in" : ""}"
                 />
@@ -2573,7 +2560,7 @@
                 ` : ""}
               ` : ""}
             </div>
-            ${(INCIDENT_HI[b.id] || (window.INCIDENT_HI_EXTRA && window.INCIDENT_HI_EXTRA[b.id])) ? `
+            ${(INCIDENT_HI[b.displayNo] || (window.INCIDENT_HI_EXTRA && window.INCIDENT_HI_EXTRA[b.displayNo])) ? `
               <section class="mt-2 rounded-xl border border-amber-300/80 bg-[#FFF9E9] px-3 py-2.5 text-left" lang="hi" dir="ltr">
                 <h4 class="mb-1 text-[11px] font-bold text-[#6B1018] text-left">मूल लीला-वर्णन</h4>
                 <p class="font-hindi text-[13px] leading-7 text-stone-800">${INCIDENT_HI[b.id] || window.INCIDENT_HI_EXTRA[b.id]}</p>
@@ -2656,7 +2643,7 @@
         pdf.addImage(canvas.toDataURL("image/jpeg", 0.94), "JPEG", x, y, drawW, drawH, undefined, "FAST");
         pdf.link(x, y + drawH - 12, drawW, 10, { url: `https://www.google.com/maps?q=${b.lat},${b.lng}` });
         preparedBaithakPdf = pdf.output("blob");
-        preparedBaithakPdfName = `84-Baithak-${String(b.id).padStart(2, "0")}.pdf`;
+        preparedBaithakPdfName = `84-Baithak-${String(b.displayNo).padStart(2, "0")}.pdf`;
         if (button) button.textContent = "Share PDF";
         showToast("PDF ready. Tap Share PDF once more to send it to WhatsApp or save it.");
       } catch (error) {
@@ -2677,7 +2664,7 @@
         '<section class="print-page-card">' + renderCoverCard() + '</section>',
         '<section class="print-page-card">' + renderIntroCard() + '</section>'
       ];
-      BAITHAKS_DATA.forEach((baithak) => {
+      BAITHAKS_DISPLAY_ORDER.forEach((baithak) => {
         pages.push('<section class="print-page-card">' + renderBaithakCard(baithak, true) + '</section>');
       });
       container.innerHTML = pages.join("");
@@ -2691,7 +2678,7 @@
     }
 
     function renderHandbookBaithakPage(b) {
-      const slides = getBaithakPhotoSlides(b).slice(0, 4);
+      const slides = getBaithakPhotoSlides(b).slice(0, 1);
       const photos = slides.map((slide, index) =>
         '<img src="' + slide.src + '" alt="' + (index === 0 ? 'Leela illustration' : 'Baithak location photo') + '" onerror="this.style.display=\'none\'">'
       ).join("");
@@ -2700,19 +2687,21 @@
       const importance = handbookText(b.impGu || "", b.impEn || "");
       const highlights = handbookText(b.specGu || "", b.specEn || "");
       const contact = handbookText(b.contactGu || "", b.contactEn || "");
-      const mapUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(b.lat + ',' + b.lng);
+      const mapQuery = Number.isFinite(b.lat) && Number.isFinite(b.lng) ? (b.lat + ',' + b.lng) : (b.locEn || b.locGu || b.nameEn);
+      const mapUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(mapQuery);
+      const qrUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=4&data=' + encodeURIComponent(mapUrl);
       const coords = formatCoords(b.lat, b.lng);
-      const leela = INCIDENT_HI[b.id] || (window.INCIDENT_HI_EXTRA && window.INCIDENT_HI_EXTRA[b.id]);
+      const leela = INCIDENT_HI[b.displayNo] || (window.INCIDENT_HI_EXTRA && window.INCIDENT_HI_EXTRA[b.displayNo]);
       return '<section class="handbook-print-page font-serif-body">' +
         '<header style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #d5ad58;padding-bottom:2mm">' +
-          '<strong style="font-family:serif;color:#741b2b">॥ શ્રી વલ્લભાધીશો વિજયતે ॥</strong><span style="font-size:10pt;color:#165b6d">' + String(b.id).padStart(2,"0") + ' / 84</span></header>' +
+          '<strong style="font-family:serif;color:#741b2b">॥ શ્રી વલ્લભાધીશો વિજયતે ॥</strong><span style="font-size:10pt;color:#165b6d">' + String(b.displayNo).padStart(2,"0") + ' / 84</span></header>' +
         '<h1 class="font-guj-serif" style="font-size:17pt;font-weight:700;margin:2mm 0 0">' + b.nameGu + '</h1>' +
         '<h2 style="font-size:11pt;margin:0">' + b.nameEn + '</h2>' +
         '<p style="font-size:9pt;color:#165b6d;font-weight:700">' + status + ' • ' + (langMode === "GU" ? b.regionGu : langMode === "EN" ? b.regionEn : b.regionGu + " / " + b.regionEn) + '</p>' +
         '<div class="handbook-photo-grid">' + photos + '</div>' +
         '<div class="handbook-section"><strong style="color:#741b2b">📍 ' + (langMode === "GU" ? "પવિત્ર સ્થળ / સરનામું" : langMode === "EN" ? "Location" : "સ્થળ / Location") + '</strong><div>' + location + '</div></div>' +
         '<div class="handbook-map"><strong style="color:#741b2b">🗺️ ' + (langMode === "GU" ? "નકશો અને સ્થાન" : langMode === "EN" ? "Map & Location" : "નકશો / Map & Location") + '</strong>' +
-          '<p>' + coords + '</p><p>' + (b.locEn || "") + '</p><p style="font-size:9pt;word-break:break-all">Google Maps: ' + mapUrl + '</p></div>' +
+          '<p>' + coords + '</p><div class="handbook-qr-row"><img class="handbook-address-qr" src="' + qrUrl + '" alt="QR code to open Baithak location in Google Maps" onerror="this.style.display=\'none\'"><span>Scan to open this Baithak location in Google Maps<br><a href="' + mapUrl + '" style="color:#165b6d;text-decoration:underline">Open map</a></span></div></div>' +
         (leela ? '<div class="handbook-section" lang="hi"><strong style="color:#741b2b">મૂળ લીલા-વર્ણન</strong><p style="font-family:serif;line-height:1.55">' + leela + '</p></div>' : '') +
         '<div class="handbook-section"><strong style="color:#741b2b">🪔 ' + (langMode === "GU" ? "મહિમા અને દિવ્ય લીલા" : langMode === "EN" ? "Spiritual Importance & Lila" : "મહિમા / Spiritual Importance") + '</strong><div>' + importance + '</div></div>' +
         '<div class="handbook-section"><strong style="color:#741b2b">✨ ' + (langMode === "GU" ? "વિશેષતા" : langMode === "EN" ? "Special Highlights" : "વિશેષતા / Highlights") + '</strong><div>' + highlights + '</div></div>' +
@@ -2738,17 +2727,27 @@
         '<p style="text-align:left;line-height:1.8">This handbook is a humble effort to bring together information, leela descriptions, location references, maps, and available contact details for the convenience of Vaishnavs. It does not claim to replace authoritative scriptures or traditional guidance. With humility and an apology for any inadvertent errors, this effort is offered at the lotus feet of Shri Mahaprabhuji.</p>' +
         '<footer style="margin-top:10mm;color:#741b2b;font-weight:bold">॥ જય શ્રી કૃષ્ણ • Jai Shri Krishna ॥</footer></section>';
       const pages = [
-        '<section class="handbook-print-page">' + renderCoverCard() + '</section>',
+        '<section class="handbook-print-page handbook-cover-print">' + renderCoverCard() + '</section>',
         preface,
         '<section class="handbook-print-page font-serif-body"><h1 style="font-size:19pt;text-align:center;color:#741b2b">નમ્ર નોંધ અને સ્પષ્ટતા • Note & Disclosure</h1>' + disclosureHTML + '</section>'
       ];
-      BAITHAKS_DATA.forEach(b => pages.push(renderHandbookBaithakPage(b)));
+      BAITHAKS_DISPLAY_ORDER.forEach(b => pages.push(renderHandbookBaithakPage(b)));
       container.innerHTML = pages.join("");
     }
 
-    window.printCompleteHandbook = function () {
+    window.printCompleteHandbook = async function () {
       prepareCompleteHandbookForPrint();
       document.body.classList.add("handbook-printing");
+      const container = document.getElementById("print-handbook-container");
+      const images = Array.from(container.querySelectorAll("img"));
+      await Promise.all(images.map(img => {
+        if (img.complete && img.naturalWidth > 0) return Promise.resolve();
+        return new Promise(resolve => {
+          img.addEventListener("load", resolve, { once:true });
+          img.addEventListener("error", resolve, { once:true });
+          setTimeout(resolve, 7000);
+        });
+      }));
       window.print();
     };
     window.addEventListener("afterprint", () => {
@@ -2786,7 +2785,7 @@
       const b = BAITHAKS_DATA.find(item => item.id === id);
       if (!b) return;
       const text = [
-        `BAITHAK #${String(b.id).padStart(2, "0")} — ${b.nameGu} | ${b.nameEn}`,
+        `BAITHAK #${String(b.displayNo).padStart(2, "0")} — ${b.nameGu} | ${b.nameEn}`,
         `Status: ${b.status}`,
         `સ્થળ / Location: ${b.locGu} | ${b.locEn}`,
         `મહિમા / Importance: ${b.impGu} | ${b.impEn}`,
@@ -2799,7 +2798,7 @@
       ta.select();
       document.execCommand("copy");
       document.body.removeChild(ta);
-      showToast(`Copied Baithak #${String(b.id).padStart(2, "0")}!`);
+      showToast(`Copied Baithak #${String(b.displayNo).padStart(2, "0")}!`);
     };
 
     window.openMapModal = function (id) {
@@ -2807,7 +2806,7 @@
       if (!b) return;
       activeMapBaithak = b;
       modalZoomLevel = 16;
-      const numStr = String(b.id).padStart(2, "0");
+      const numStr = String(b.displayNo).padStart(2, "0");
       document.getElementById("map-modal-num").textContent = `#${numStr}`;
       document.getElementById("map-modal-title-gu").textContent = b.nameGu;
       document.getElementById("map-modal-title-en").textContent = b.nameEn;
@@ -2881,7 +2880,7 @@
 
       const b = BAITHAKS_DATA.find(item => item.id === currentPage) || BAITHAKS_DATA[0];
       cardDisplay.innerHTML = renderBaithakCard(b, false);
-      pageIndicator.textContent = `${String(b.id).padStart(2, "0")} / 84`;
+      pageIndicator.textContent = `${String(b.displayNo).padStart(2, "0")} / 84`;
       pageIndicator.classList.remove("intro-page-indicator");
       regionIndicator.classList.remove("hidden");
       regionIndicator.textContent = langMode === "EN" ? b.regionEn : b.regionGu;
@@ -2932,19 +2931,19 @@
       try {
         const jumpSelect = document.getElementById("jump-select");
         jumpSelect.innerHTML = `<option value="-1">📖 Book Cover / મુખપૃષ્ઠ</option><option value="0">દર્શન મહિમા / Intro</option>`;
-        BAITHAKS_DATA.forEach(b => {
+        BAITHAKS_DISPLAY_ORDER.forEach(b => {
           const opt = document.createElement("option");
           opt.value = String(b.id);
-          opt.textContent = `#${String(b.id).padStart(2, "0")} — ${b.nameGu} (${b.nameEn.split("—")[0].trim()})`;
+          opt.textContent = `#${String(b.displayNo).padStart(2, "0")} — ${b.nameGu} (${b.nameEn.split("—")[0].trim()})`;
           jumpSelect.appendChild(opt);
         });
 
         const indexGrid = document.getElementById("index-grid");
-        indexGrid.innerHTML = BAITHAKS_DATA.map(b => `
+        indexGrid.innerHTML = BAITHAKS_DISPLAY_ORDER.map(b => `
           <button type="button" onclick="selectFromModal(${b.id})"
             class="text-left p-2.5 rounded-xl bg-white hover:bg-amber-100 border border-amber-300 transition flex items-start gap-2.5 shadow-sm cursor-pointer">
             <span class="px-2 py-0.5 rounded-md bg-[#6B1018] text-amber-200 font-display font-bold text-xs flex-shrink-0">
-              #${String(b.id).padStart(2, "0")}
+              #${String(b.displayNo).padStart(2, "0")}
             </span>
             <div class="min-w-0">
               <p class="font-guj-serif font-bold text-xs text-[#6B1018] truncate">${b.nameGu}</p>
@@ -2978,8 +2977,8 @@
 
             activeRegion = btn.dataset.region;
             filteredList = activeRegion === "ALL"
-              ? [...BAITHAKS_DATA]
-              : BAITHAKS_DATA.filter(b => b.region === activeRegion);
+              ? [...BAITHAKS_DISPLAY_ORDER]
+              : BAITHAKS_DISPLAY_ORDER.filter(b => b.region === activeRegion);
 
             if (filteredList.length > 0) {
               goToPage(filteredList[0].id, "next");
@@ -2997,7 +2996,7 @@
           if (!q) return;
           const numMatch = parseInt(q.replace("#", ""), 10);
           if (!isNaN(numMatch) && numMatch >= 1 && numMatch <= 84) {
-            goToPage(numMatch);
+            goToPage(BAITHAKS_DISPLAY_ORDER.find(b => b.displayNo === numMatch)?.id || numMatch);
             return;
           }
           const found = BAITHAKS_DATA.find(b =>
