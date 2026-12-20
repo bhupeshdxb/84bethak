@@ -811,6 +811,13 @@
 
   <!-- Hidden file input for custom yatra photo upload -->
   <input type="file" id="custom-photo-input" accept="image/*" class="hidden" />
+  <div id="photo-viewer-modal" class="hidden fixed inset-0 z-[120] bg-black/95 items-center justify-center p-3" role="dialog" aria-modal="true" aria-label="Baithak photo viewer" onclick="if(event.target===this) closeBaithakPhotoViewer()">
+    <button type="button" onclick="closeBaithakPhotoViewer()" class="absolute top-4 right-4 z-10 w-11 h-11 rounded-full bg-white/15 border border-white/30 text-white text-2xl" aria-label="Close photo viewer">×</button>
+    <button type="button" id="photo-viewer-prev" onclick="changeBaithakViewerPhoto(-1)" class="absolute left-2 sm:left-6 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white/15 border border-white/30 text-white text-2xl" aria-label="Previous photo">‹</button>
+    <img id="photo-viewer-image" src="" alt="Baithak location photograph" class="max-w-full max-h-[82vh] object-contain rounded-lg shadow-2xl" />
+    <button type="button" id="photo-viewer-next" onclick="changeBaithakViewerPhoto(1)" class="absolute right-2 sm:right-6 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white/15 border border-white/30 text-white text-2xl" aria-label="Next photo">›</button>
+    <div id="photo-viewer-caption" class="absolute bottom-5 left-0 right-0 text-center text-white text-sm font-semibold"></div>
+  </div>
 
   <!-- ===================================================================
        INTERACTIVE FLIP-BOOK WEB APPLICATION
@@ -2082,6 +2089,85 @@
     let filteredList = [...BAITHAKS_DATA];
     let customPhotos = {};
     let pendingUploadId = null;
+    const LOCATION_PHOTO_COUNTS = {"1":4,"2":3,"3":3,"4":2,"5":2,"6":2,"10":3,"12":1,"20":1,"53":2,"54":3,"55":3,"56":3,"57":3,"67":2,"68":4,"69":3,"70":1,"71":1,"72":3,"78":3,"79":3,"83":2};
+    const activeBaithakPhotoIndexes = {};
+    let photoViewerState = null;
+    let photoSwipeStartX = null;
+
+    function getBaithakPhotoSlides(baithak) {
+      const id = Number(baithak.id);
+      const numStr = String(id).padStart(2, "0");
+      const slides = [{ src: `images/incidents/${id}.webp`, kind: "illustration" }];
+      const count = LOCATION_PHOTO_COUNTS[id] || 0;
+      for (let serial = 2; serial < count + 2; serial++) {
+        slides.push({ src: `images/location-photos/bethak-${numStr}-${serial}.jpg`, kind: "location" });
+      }
+      if (customPhotos[id]) slides.push({ src: customPhotos[id], kind: "custom" });
+      return slides;
+    }
+
+    window.setBaithakPhoto = function (id, index) {
+      const baithak = BAITHAKS_DATA.find(item => Number(item.id) === Number(id));
+      if (!baithak) return;
+      const slides = getBaithakPhotoSlides(baithak);
+      activeBaithakPhotoIndexes[id] = Math.max(0, Math.min(slides.length - 1, Number(index) || 0));
+      renderCurrentView();
+    };
+
+    window.beginBaithakSwipe = function (event) {
+      photoSwipeStartX = event.clientX;
+    };
+
+    window.finishBaithakSwipe = function (event, id) {
+      if (photoSwipeStartX === null) return;
+      const delta = event.clientX - photoSwipeStartX;
+      photoSwipeStartX = null;
+      if (Math.abs(delta) < 45) return;
+      const baithak = BAITHAKS_DATA.find(item => Number(item.id) === Number(id));
+      if (!baithak) return;
+      const slides = getBaithakPhotoSlides(baithak);
+      const current = activeBaithakPhotoIndexes[id] || 0;
+      setBaithakPhoto(id, current + (delta < 0 ? 1 : -1));
+    };
+
+    window.openBaithakPhotoViewer = function (id, index) {
+      const baithak = BAITHAKS_DATA.find(item => Number(item.id) === Number(id));
+      if (!baithak) return;
+      photoViewerState = { id, slides: getBaithakPhotoSlides(baithak), index: Number(index) || 0, name: baithak.nameEn };
+      updateBaithakPhotoViewer();
+      const modal = document.getElementById("photo-viewer-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    };
+
+    function updateBaithakPhotoViewer() {
+      if (!photoViewerState) return;
+      const { id, slides, index, name } = photoViewerState;
+      const slide = slides[index];
+      document.getElementById("photo-viewer-image").src = slide.src;
+      document.getElementById("photo-viewer-image").alt = `Baithak ${String(id).padStart(2,"0")} — ${name}`;
+      document.getElementById("photo-viewer-caption").textContent =
+        `Baithak ${String(id).padStart(2,"0")} • ${index + 1} / ${slides.length}` +
+        (slide.kind === "illustration" ? " • Illustration" : slide.kind === "location" ? " • Location photo" : " • Your photo");
+      document.getElementById("photo-viewer-prev").classList.toggle("hidden", slides.length < 2);
+      document.getElementById("photo-viewer-next").classList.toggle("hidden", slides.length < 2);
+    }
+
+    window.changeBaithakViewerPhoto = function (delta) {
+      if (!photoViewerState || photoViewerState.slides.length < 2) return;
+      photoViewerState.index = (photoViewerState.index + delta + photoViewerState.slides.length) % photoViewerState.slides.length;
+      updateBaithakPhotoViewer();
+    };
+
+    window.closeBaithakPhotoViewer = function () {
+      const modal = document.getElementById("photo-viewer-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.getElementById("photo-viewer-image").src = "";
+      document.body.style.overflow = "";
+      photoViewerState = null;
+    };
     let activeMapBaithak = null;
     let modalZoomLevel = 16;
 
@@ -2297,8 +2383,10 @@
       const isPragat = b.status === "Pragat";
       const hasCustom = Boolean(customPhotos[b.id]);
       const hasIncidentIllustration = b.id >= 1 && b.id <= 84;
-      const incidentIllustrationSrc = hasIncidentIllustration ? `images/incidents/${b.id}.webp` : null;
-      const activeImgSrc = hasCustom ? customPhotos[b.id] : (incidentIllustrationSrc || b.photoUrl);
+      const photoSlides = getBaithakPhotoSlides(b);
+      const activePhotoIndex = isPrint ? 0 : Math.min(activeBaithakPhotoIndexes[b.id] || 0, photoSlides.length - 1);
+      const activePhoto = photoSlides[activePhotoIndex];
+      const activeImgSrc = activePhoto ? activePhoto.src : (b.photoUrl || `images/incidents/${b.id}.webp`);
 
       const badgeClass = isPragat
         ? "bg-emerald-100 text-emerald-950 border-emerald-500"
@@ -2311,10 +2399,13 @@
 
       let photoBadgeText = "";
       let photoBadgeColor = "bg-[#165B6D]/95 text-amber-100 border-amber-300/50";
-      if (hasCustom) {
+      if (activePhoto.kind === "custom") {
         photoBadgeText = langMode === "GU" ? "📸 આપનો યાત્રા ફોટો" : "📸 Your Yatra Photo";
         photoBadgeColor = "bg-emerald-800/95 text-amber-100 border-emerald-300/60";
-      } else if (!hasCustom && hasIncidentIllustration) {
+      } else if (activePhoto.kind === "location") {
+        photoBadgeText = langMode === "GU" ? "📷 બેઠકજી સ્થળનો ફોટો" : (langMode === "EN" ? "📷 Baithak Location Photo" : "📷 Location Photo / સ્થળ ફોટો");
+        photoBadgeColor = "bg-[#165B6D]/95 text-amber-100 border-amber-300/50";
+      } else if (activePhoto.kind === "illustration" && hasIncidentIllustration) {
         photoBadgeText = langMode === "GU" ? "🎨 લીલા-ચિત્ર" : (langMode === "EN" ? "🎨 Incident Illustration" : "🎨 Incident Illustration / લીલા-ચિત્ર");
       } else if (b.photoType === "SITE") {
         photoBadgeText = langMode === "GU" ? "📷 પ્રત્યક્ષ સ્થળ ફોટો" : (langMode === "EN" ? "📷 Actual Site Photo" : "📷 Actual Site / પ્રત્યક્ષ સ્થળ");
@@ -2421,13 +2512,15 @@
             ${titleHTML}
 
             <div class="mt-2 rounded-xl overflow-hidden border-2 border-amber-500/80 shadow-md bg-amber-100 relative">
-              <div class="h-32 sm:h-36 w-full relative overflow-hidden bg-[#FDF6E7]">
+              <div class="h-32 sm:h-36 w-full relative overflow-hidden bg-[#FDF6E7]"
+                ${!isPrint && photoSlides.length > 1 ? `onpointerdown="beginBaithakSwipe(event)" onpointerup="finishBaithakSwipe(event, ${b.id})" onpointercancel="photoSwipeStartX=null" style="touch-action:pan-y;cursor:grab;"` : ""}>
                 <img
                   src="${activeImgSrc}"
                   alt="${b.nameEn}"
                   loading="lazy"
+                  onclick="${!isPrint ? `openBaithakPhotoViewer(${b.id}, ${activePhotoIndex})` : ""}"
                   onerror="handlePhotoError(this, '${b.scene}', ${b.id})"
-                  class="w-full h-full object-cover object-center"
+                  class="w-full h-full object-cover object-center ${!isPrint ? "cursor-zoom-in" : ""}"
                 />
               </div>
 
@@ -2440,6 +2533,13 @@
                   class="no-print absolute top-2 right-2 px-2 py-0.5 rounded-md bg-black/75 hover:bg-[#6B1018] text-amber-100 border border-amber-300/60 text-[9px] font-semibold shadow transition font-guj cursor-pointer">
                   📷 Photo
                 </button>
+                ${photoSlides.length > 1 ? `
+                  <button type="button" onclick="setBaithakPhoto(${b.id}, ${Math.max(0, activePhotoIndex - 1)})" class="no-print absolute left-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-black/65 text-white text-lg leading-none" aria-label="Previous photo">‹</button>
+                  <button type="button" onclick="setBaithakPhoto(${b.id}, ${Math.min(photoSlides.length - 1, activePhotoIndex + 1)})" class="no-print absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-black/65 text-white text-lg leading-none" aria-label="Next photo">›</button>
+                  <div class="no-print absolute bottom-2 left-0 right-0 flex items-center justify-center gap-1.5">
+                    ${photoSlides.map((slide, index) => `<button type="button" onclick="setBaithakPhoto(${b.id}, ${index})" class="w-2 h-2 rounded-full border border-white shadow ${index === activePhotoIndex ? "bg-amber-300 scale-125" : "bg-black/40"}" aria-label="Show photo ${index + 1}" aria-pressed="${index === activePhotoIndex}"></button>`).join("")}
+                  </div>
+                ` : ""}
               ` : ""}
             </div>
             ${(INCIDENT_HI[b.id] || (window.INCIDENT_HI_EXTRA && window.INCIDENT_HI_EXTRA[b.id])) ? `
@@ -2814,7 +2914,13 @@
         document.getElementById("intro-disclosure-link").addEventListener("click", () => { renderCurrentView(); disclosureModal.classList.remove("hidden"); disclosureModal.classList.add("flex"); });
         document.getElementById("btn-close-disclosure").addEventListener("click", closeDisclosure);
         disclosureModal.addEventListener("click", event => { if (event.target === disclosureModal) closeDisclosure(); });
-        document.addEventListener("keydown", event => { if (event.key === "Escape" && !disclosureModal.classList.contains("hidden")) closeDisclosure(); });
+        document.addEventListener("keydown", event => {
+          if (event.key === "Escape") {
+            if (!document.getElementById("photo-viewer-modal").classList.contains("hidden")) closeBaithakPhotoViewer();
+            else if (!disclosureModal.classList.contains("hidden")) closeDisclosure();
+          }
+          if (photoViewerState && (event.key === "ArrowLeft" || event.key === "ArrowRight")) changeBaithakViewerPhoto(event.key === "ArrowLeft" ? -1 : 1);
+        });
 
         // Modals
         const indexModal = document.getElementById("index-modal");
