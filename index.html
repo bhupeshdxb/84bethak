@@ -2927,7 +2927,60 @@
       }
     }
 
-    function initApp() {
+    // Supabase provides editable address, map and contact details only.
+    // Names, bilingual descriptions, sequence and media remain bundled.
+    const BETHAK_SUPABASE_URL = "https://rjgektkqfeymklvkhdmp.supabase.co";
+    const BETHAK_SUPABASE_PUBLISHABLE_KEY = "sb_publishable__1WT2V4a0Ie9WAmCTARZvQ_9NZUdn96";
+
+    async function loadEditableBaithakDetails() {
+      const endpoint = BETHAK_SUPABASE_URL +
+        "/rest/v1/bethak_details?select=bethak_no,address,latitude,longitude,contact_person,phone&order=bethak_no.asc";
+      try {
+        const response = await fetch(endpoint, {
+          method: "GET",
+          headers: {
+            apikey: BETHAK_SUPABASE_PUBLISHABLE_KEY,
+            Authorization: "Bearer " + BETHAK_SUPABASE_PUBLISHABLE_KEY
+          },
+          cache: "no-store"
+        });
+        if (!response.ok) throw new Error("Supabase returned HTTP " + response.status);
+        const rows = await response.json();
+        if (!Array.isArray(rows)) throw new Error("Unexpected Supabase response");
+
+        rows.forEach(row => {
+          const number = Number(row.bethak_no);
+          const baithak = BAITHAKS_DATA.find(item => Number(item.displayNo) === number);
+          if (!baithak) return;
+
+          if (typeof row.address === "string" && row.address.trim()) {
+            baithak.locEn = row.address.trim();
+          }
+          if (row.latitude !== null && row.latitude !== undefined &&
+              row.longitude !== null && row.longitude !== undefined &&
+              Number.isFinite(Number(row.latitude)) && Number.isFinite(Number(row.longitude))) {
+            baithak.lat = Number(row.latitude);
+            baithak.lng = Number(row.longitude);
+          }
+          if ((typeof row.contact_person === "string" && row.contact_person.trim()) ||
+              (typeof row.phone === "string" && row.phone.trim())) {
+            const contact = [row.contact_person, row.phone]
+              .filter(value => typeof value === "string" && value.trim())
+              .map(value => value.trim()).join(": ");
+            if (contact) {
+              baithak.contactEn = contact;
+              baithak.contactGu = contact;
+            }
+          }
+        });
+        console.info("84Bethak: loaded editable details for", rows.length, "records.");
+      } catch (error) {
+        console.warn("84Bethak: Supabase details unavailable; using bundled details.", error);
+      }
+    }
+
+    async function initApp() {
+      await loadEditableBaithakDetails();
       try {
         const jumpSelect = document.getElementById("jump-select");
         jumpSelect.innerHTML = `<option value="-1">📖 Book Cover / મુખપૃષ્ઠ</option><option value="0">દર્શન મહિમા / Intro</option>`;
