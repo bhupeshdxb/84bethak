@@ -3407,17 +3407,42 @@
   </script>
 
   <script>
-    // Keep the private admin entry route independent of the editor initialisation.
-    // This runs after the admin markup exists and opens it for direct /admin visits.
+    // Expose the private editor only on its dedicated URL.
     (function () {
-      const path = window.location.pathname.replace(/\\/+$/, "") || "/";
-      if (path !== "/admin") return;
-      const modal = document.getElementById("bethak-admin-modal");
-      if (!modal) return;
-      modal.classList.remove("hidden");
-      modal.style.display = "flex";
+      // filter(Boolean) removes the leading slash, so the normalized route is "admin".
+      const path = window.location.pathname.split("/").filter(Boolean).join("/");
+      const isAdminRoute = path === "admin";
+      document.documentElement.classList.toggle("admin-route", isAdminRoute);
     })();
   </script>
+  <style>
+    /* /admin is a dedicated page, not the public flip-book with a modal over it. */
+    html.admin-route,
+    html.admin-route body {
+      min-height: 100%;
+      background: #fffaf0 !important;
+    }
+    html.admin-route body > :not(#bethak-admin-modal) {
+      display: none !important;
+    }
+    html.admin-route #bethak-admin-modal {
+      position: relative !important;
+      inset: auto !important;
+      box-sizing: border-box;
+      min-height: 100vh;
+      display: flex !important;
+      align-items: flex-start !important;
+      justify-content: center !important;
+      padding: 24px !important;
+      overflow: visible !important;
+      background: #fffaf0 !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+    }
+    html.admin-route #bethak-admin-modal > section {
+      margin: 24px auto !important;
+    }
+  </style>
 
 </body>
 </html>
