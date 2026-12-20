@@ -1508,7 +1508,7 @@
         contactEn: "Hajipur / Sonpur Baithakji Mukhiyaji (Near Hariharnath Mandir, Bihar)", contactGu: "હાજીપુર / સોનપુર બેઠકજી મુખિયાજી (હરિહરનાથ મંદિર પાસે, બિહાર)"
       },
       {
-        id: 30, displayNo: 30, lat: 26.7304, lng: 85.9256, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
+        id: 30, displayNo: 30, lat: null, lng: null, region: "CENTRAL_SOUTH", regionEn: "Central / East / South (23–52)", regionGu: "મધ્ય / પૂર્વ / દક્ષિણ ભારત (૨૩–૫૨)",
         status: "Gupt", photoType: "GUPT", photoUrl: PHOTOS.ayodhya, scene: "temple",
         nameEn: "Shri Janakpur (Gupt)", nameGu: "શ્રી જનકપુર (ગુપ્ત બેઠકજી)",
         locEn: "Vaishali, Bihar, India (Nathdwara list); precise Baithak address to be verified", locGu: "વૈશાલી, બિહાર, ભારત (નાથદ્વારા યાદી); બેઠકજીનું ચોક્કસ સરનામું ચકાસવાનું બાકી",
@@ -2687,9 +2687,9 @@
       const importance = handbookText(b.impGu || "", b.impEn || "");
       const highlights = handbookText(b.specGu || "", b.specEn || "");
       const contact = handbookText(b.contactGu || "", b.contactEn || "");
-      const mapUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(b.lat + ',' + b.lng);
+      const mapUrl = Number.isFinite(b.lat) && Number.isFinite(b.lng) ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(b.lat + ',' + b.lng) : '';
       const coords = formatCoords(b.lat, b.lng);
-      const leela = INCIDENT_HI[b.id] || (window.INCIDENT_HI_EXTRA && window.INCIDENT_HI_EXTRA[b.id]);
+      const leela = INCIDENT_HI[b.displayNo] || (window.INCIDENT_HI_EXTRA && window.INCIDENT_HI_EXTRA[b.displayNo]);
       return '<section class="handbook-print-page font-serif-body">' +
         '<header style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #d5ad58;padding-bottom:2mm">' +
           '<strong style="font-family:serif;color:#741b2b">॥ શ્રી વલ્લભાધીશો વિજયતે ॥</strong><span style="font-size:10pt;color:#165b6d">' + String(b.id).padStart(2,"0") + ' / 84</span></header>' +
