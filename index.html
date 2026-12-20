@@ -137,8 +137,34 @@
     /* =====================================================================
        PRINT / PDF STYLES — Formats ALL 84 Baithaks as 1 Pocket Page per Sheet
        ===================================================================== */
-    #print-all-container {
-      display: none;
+    #print-all-container, #print-handbook-container { display: none; }
+
+    @media print {
+      body.handbook-printing #interactive-app,
+      body.handbook-printing #print-all-container { display: none !important; }
+      body.handbook-printing #print-handbook-container { display: block !important; }
+      body.handbook-printing .handbook-print-page {
+        box-sizing: border-box; width: 100%; min-height: 190mm; padding: 5mm;
+        background: #fff !important; color: #29231f !important;
+        border: 1px solid #d5ad58; page-break-after: always; break-after: page;
+        page-break-inside: avoid; break-inside: avoid;
+        -webkit-print-color-adjust: exact; print-color-adjust: exact;
+      }
+      body.handbook-printing .handbook-print-page:last-child { page-break-after: auto; break-after: auto; }
+      body.handbook-printing .handbook-print-page h1,
+      body.handbook-printing .handbook-print-page h2 { color: #741b2b !important; }
+      body.handbook-printing .handbook-photo-grid {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; margin: 3mm 0;
+      }
+      body.handbook-printing .handbook-photo-grid img {
+        width: 100%; height: 43mm; object-fit: cover; border: 1px solid #d5ad58; border-radius: 2mm;
+      }
+      body.handbook-printing .handbook-photo-grid img:first-child { grid-column: 1 / -1; height: 58mm; }
+      body.handbook-printing .handbook-section { border: 1px solid #e6d5ae; border-radius: 2mm; padding: 2.5mm; margin-top: 2.5mm; }
+      body.handbook-printing .handbook-contact { margin-top: 3mm; padding: 3mm; border: 1px solid #d5ad58; background: #fffaf0 !important; }
+      body.handbook-printing .handbook-write-line { border-bottom: 1px solid #777; height: 8mm; margin-top: 2mm; }
+      body.handbook-printing .handbook-map { border: 1px solid #d5ad58; padding: 2.5mm; margin-top: 2.5mm; }
+      body.handbook-printing .handbook-print-page p { margin-top: 1mm; }
     }
 
     @media print {
@@ -897,6 +923,10 @@
             class="px-2.5 py-1.5 rounded-xl bg-[#165B6D] hover:bg-[#1C7187] text-amber-50 border border-amber-400/50 text-xs font-semibold transition flex items-center gap-1 shadow cursor-pointer">
             <span>🗂️</span> All 84
           </button>
+          <button id="btn-print-handbook" type="button" onclick="printCompleteHandbook()"
+            class="px-3 py-1.5 rounded-xl bg-white hover:bg-amber-50 text-[#741B2B] border border-amber-400 text-xs font-bold transition flex items-center gap-1 shadow cursor-pointer">
+            <span>🖨️</span> Print Yatra Handbook
+          </button>
           <button id="btn-share-baithak" type="button" onclick="shareSelectedBaithak()"
             class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-red-950 font-bold text-xs transition flex items-center gap-1 shadow-lg cursor-pointer">
             <span>↗</span> Share PDF
@@ -1089,6 +1119,7 @@
        PRINT / SAVE AS PDF CONTAINER (ALL 84 POCKET CARDS, 1 PER PAGE)
        =================================================================== -->
   <div id="print-all-container" aria-hidden="true"></div>
+  <div id="print-handbook-container" aria-hidden="true"></div>
 
   <script>
     /**
@@ -2651,6 +2682,81 @@
       });
       container.innerHTML = pages.join("");
     }
+    // Dedicated complete Yatra Handbook print flow. The existing individual
+    // Baithak PDF/share action remains independent and unchanged.
+    function handbookText(guText, enText) {
+      if (langMode === "GU") return guText;
+      if (langMode === "EN") return enText;
+      return guText + '<hr style="border:0;border-top:1px solid #eadfc8;margin:2mm 0">' + enText;
+    }
+
+    function renderHandbookBaithakPage(b) {
+      const slides = getBaithakPhotoSlides(b).slice(0, 4);
+      const photos = slides.map((slide, index) =>
+        '<img src="' + slide.src + '" alt="' + (index === 0 ? 'Leela illustration' : 'Baithak location photo') + '" onerror="this.style.display=\'none\'">'
+      ).join("");
+      const status = b.status === "Pragat" ? "પ્રગટ બેઠકજી • Pragat Baithakji" : "ગુપ્ત બેઠકજી • Gupt Baithakji";
+      const location = handbookText(b.locGu || "", b.locEn || "");
+      const importance = handbookText(b.impGu || "", b.impEn || "");
+      const highlights = handbookText(b.specGu || "", b.specEn || "");
+      const contact = handbookText(b.contactGu || "", b.contactEn || "");
+      const mapUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(b.lat + ',' + b.lng);
+      const coords = formatCoords(b.lat, b.lng);
+      const leela = INCIDENT_HI[b.id] || (window.INCIDENT_HI_EXTRA && window.INCIDENT_HI_EXTRA[b.id]);
+      return '<section class="handbook-print-page font-serif-body">' +
+        '<header style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #d5ad58;padding-bottom:2mm">' +
+          '<strong style="font-family:serif;color:#741b2b">॥ શ્રી વલ્લભાધીશો વિજયતે ॥</strong><span style="font-size:10pt;color:#165b6d">' + String(b.id).padStart(2,"0") + ' / 84</span></header>' +
+        '<h1 class="font-guj-serif" style="font-size:17pt;font-weight:700;margin:2mm 0 0">' + b.nameGu + '</h1>' +
+        '<h2 style="font-size:11pt;margin:0">' + b.nameEn + '</h2>' +
+        '<p style="font-size:9pt;color:#165b6d;font-weight:700">' + status + ' • ' + (langMode === "GU" ? b.regionGu : langMode === "EN" ? b.regionEn : b.regionGu + " / " + b.regionEn) + '</p>' +
+        '<div class="handbook-photo-grid">' + photos + '</div>' +
+        '<div class="handbook-section"><strong style="color:#741b2b">📍 ' + (langMode === "GU" ? "પવિત્ર સ્થળ / સરનામું" : langMode === "EN" ? "Location" : "સ્થળ / Location") + '</strong><div>' + location + '</div></div>' +
+        '<div class="handbook-map"><strong style="color:#741b2b">🗺️ ' + (langMode === "GU" ? "નકશો અને સ્થાન" : langMode === "EN" ? "Map & Location" : "નકશો / Map & Location") + '</strong>' +
+          '<p>' + coords + '</p><p>' + (b.locEn || "") + '</p><p style="font-size:9pt;word-break:break-all">Google Maps: ' + mapUrl + '</p></div>' +
+        (leela ? '<div class="handbook-section" lang="hi"><strong style="color:#741b2b">મૂળ લીલા-વર્ણન</strong><p style="font-family:serif;line-height:1.55">' + leela + '</p></div>' : '') +
+        '<div class="handbook-section"><strong style="color:#741b2b">🪔 ' + (langMode === "GU" ? "મહિમા અને દિવ્ય લીલા" : langMode === "EN" ? "Spiritual Importance & Lila" : "મહિમા / Spiritual Importance") + '</strong><div>' + importance + '</div></div>' +
+        '<div class="handbook-section"><strong style="color:#741b2b">✨ ' + (langMode === "GU" ? "વિશેષતા" : langMode === "EN" ? "Special Highlights" : "વિશેષતા / Highlights") + '</strong><div>' + highlights + '</div></div>' +
+        '<div class="handbook-contact"><strong style="color:#741b2b">📞 ' + (langMode === "GU" ? "સંપર્ક" : langMode === "EN" ? "Contact" : "સંપર્ક / Contact") + '</strong><div>' + contact + '</div>' +
+          '<div class="handbook-write-line"></div><small>' + (langMode === "GU" ? "યાત્રા દરમિયાન સુધારેલ સંપર્ક નંબર લખવા" : langMode === "EN" ? "Space to note updated contact details during your yatra" : "સુધારેલ સંપર્ક નોંધ / Space for updated contact details") + '</small></div>' +
+        '<footer style="text-align:center;border-top:1px solid #e6d5ae;margin-top:3mm;padding-top:2mm;font-size:8pt;color:#741b2b">॥ જય શ્રી કૃષ્ણ ॥</footer></section>';
+    }
+
+    function prepareCompleteHandbookForPrint() {
+      const container = document.getElementById("print-handbook-container");
+      if (!container) return;
+      const disclosure = document.querySelector("#disclosure-modal .p-3.sm\\:p-5");
+      const disclosureHTML = disclosure ? disclosure.innerHTML : "";
+      const preface = '<section class="handbook-print-page font-serif-body" style="display:flex;flex-direction:column;justify-content:center;text-align:center">' +
+        '<h1 class="font-guj-serif" style="font-size:22pt;font-weight:700">પ્રસ્તાવના • Preface</h1>' +
+        '<h2 style="font-size:15pt">જગદ્ગુરુ શ્રીમદ્ વલ્લભાચાર્ય મહાપ્રભુજી અને ૮૪ બેઠકજી</h2>' +
+        '<p style="text-align:left;margin-top:8mm;line-height:1.8">જગદ્ગુરુ શ્રીમદ્ વલ્લભાચાર્ય મહાપ્રભુજીએ ભારતભરમાં પદયાત્રા કરીને અનેક પવિત્ર સ્થળોને પોતાની દિવ્ય ઉપસ્થિતિ, શ્રીમદ્ ભાગવતના પાઠ અને જીવના ઉદ્ધારની લીલાથી પાવન કર્યા. પુષ્ટિમાર્ગીય પરંપરામાં આ પવિત્ર સ્થાનો ૮૪ બેઠકજી તરીકે શ્રદ્ધાપૂર્વક સ્મરાય અને પૂજાય છે. દરેક બેઠકજી શ્રી મહાપ્રભુજીની યાત્રા, ઉપદેશ અને કૃપાનું સ્મરણ કરાવે છે.</p>' +
+        '<p style="text-align:left;line-height:1.8">વૈષ્ણવ માટે બેઠકજીનું દર્શન માત્ર સ્થળદર્શન નથી; તે શ્રી મહાપ્રભુજીના ચરણકમળનું સ્મરણ, પુષ્ટિભક્તિનો ભાવ અને પોતાના આધ્યાત્મિક સંબંધને ફરીથી અનુભવવાનો અવસર છે.</p>' +
+        '<p style="text-align:left;line-height:1.8">આ પુસ્તિકા એક નમ્ર પ્રયાસ છે—વૈષ્ણવજનોને ૮૪ બેઠકજીની માહિતી, લીલા-વર્ણન, સ્થળ-સંકેતો, નકશા અને ઉપલબ્ધ સંપર્ક વિગતો એક જ હેન્ડબુકમાં સરળતાથી ઉપલબ્ધ કરાવવાનો. તેમાં કોઈ અધિકૃત ગ્રંથ કે પરંપરાગત માર્ગદર્શિકાનું સ્થાન લેવાનો દાવો નથી. ભૂલ-ક્ષતિ માટે ક્ષમાયાચના સાથે, આ સેવા શ્રી મહાપ્રભુજીના ચરણોમાં સમર્પિત છે.</p>' +
+        '<hr style="border:0;border-top:1px solid #d5ad58;width:55%;margin:8mm auto">' +
+        '<p style="text-align:left;line-height:1.8">Jagadguru Shrimad Vallabhacharya Mahaprabhuji travelled across India, sanctifying sacred places through His presence, recitation of the Shrimad Bhagavatam, and divine acts of grace. In the Pushtimarg tradition, these places are lovingly remembered and revered as the 84 Baithakjis. Each Baithakji recalls a part of Mahaprabhuji’s journey, teachings, and compassion.</p>' +
+        '<p style="text-align:left;line-height:1.8">For a Vaishnav, visiting a Baithakji is more than seeing a place. It is an opportunity to remember Mahaprabhuji’s lotus feet, deepen the spirit of Pushti Bhakti, and renew one’s devotional connection.</p>' +
+        '<p style="text-align:left;line-height:1.8">This handbook is a humble effort to bring together information, leela descriptions, location references, maps, and available contact details for the convenience of Vaishnavs. It does not claim to replace authoritative scriptures or traditional guidance. With humility and an apology for any inadvertent errors, this effort is offered at the lotus feet of Shri Mahaprabhuji.</p>' +
+        '<footer style="margin-top:10mm;color:#741b2b;font-weight:bold">॥ જય શ્રી કૃષ્ણ • Jai Shri Krishna ॥</footer></section>';
+      const pages = [
+        '<section class="handbook-print-page">' + renderCoverCard() + '</section>',
+        preface,
+        '<section class="handbook-print-page font-serif-body"><h1 style="font-size:19pt;text-align:center;color:#741b2b">નમ્ર નોંધ અને સ્પષ્ટતા • Note & Disclosure</h1>' + disclosureHTML + '</section>'
+      ];
+      BAITHAKS_DATA.forEach(b => pages.push(renderHandbookBaithakPage(b)));
+      container.innerHTML = pages.join("");
+    }
+
+    window.printCompleteHandbook = function () {
+      prepareCompleteHandbookForPrint();
+      document.body.classList.add("handbook-printing");
+      window.print();
+    };
+    window.addEventListener("afterprint", () => {
+      document.body.classList.remove("handbook-printing");
+      const handbook = document.getElementById("print-handbook-container");
+      if (handbook) handbook.innerHTML = "";
+    });
+
     window.addEventListener("beforeprint", prepareAllPagesForPrint);
     window.addEventListener("afterprint", () => {
       const container = document.getElementById("print-all-container");
