@@ -2952,7 +2952,7 @@
 
     async function loadEditableBaithakDetails() {
       const endpoint = BETHAK_SUPABASE_URL +
-        "/rest/v1/bethak_details?select=bethak_no,address,latitude,longitude,contact_person,phone&order=bethak_no.asc";
+        "/rest/v1/bethak_details?select=bethak_no,address,latitude,longitude,contact_person,phone,contact_gu,contact_en&order=bethak_no.asc";
       try {
         const response = await fetch(endpoint, {
           method: "GET",
@@ -2980,16 +2980,19 @@
             baithak.lat = Number(row.latitude);
             baithak.lng = Number(row.longitude);
           }
-          if ((typeof row.contact_person === "string" && row.contact_person.trim()) ||
-              (typeof row.phone === "string" && row.phone.trim())) {
+          const contactGu = typeof row.contact_gu === "string" ? row.contact_gu.trim() : "";
+          const contactEn = typeof row.contact_en === "string" ? row.contact_en.trim() : "";
+          if (contactGu) baithak.contactGu = contactGu;
+          if (contactEn) baithak.contactEn = contactEn;
+          // Backward compatibility for records created with the older single-language fields.
+          if (!contactGu && !contactEn) {
             const person = typeof row.contact_person === "string" ? row.contact_person.trim() : "";
             const phone = typeof row.phone === "string" ? row.phone.trim() : "";
-            const contact = phone && person && phone.toLowerCase().includes(person.toLowerCase())
-              ? phone
-              : [person, phone].filter(Boolean).join(": ");
-            if (contact) {
-              baithak.contactEn = contact;
-              baithak.contactGu = contact;
+            const legacyContact = phone && person && phone.toLowerCase().includes(person.toLowerCase())
+              ? phone : [person, phone].filter(Boolean).join(": ");
+            if (legacyContact) {
+              baithak.contactEn = legacyContact;
+              baithak.contactGu = legacyContact;
             }
           }
         });
@@ -3295,18 +3298,11 @@
           <div><label style="display:block;font-weight:700;margin:10px 0 5px" for="bethak-admin-lat">Latitude</label><input id="bethak-admin-lat" type="number" step="any" style="box-sizing:border-box;width:100%;padding:10px;border:1px solid #c9b98e;border-radius:9px;background:white"></div>
           <div><label style="display:block;font-weight:700;margin:10px 0 5px" for="bethak-admin-lng">Longitude</label><input id="bethak-admin-lng" type="number" step="any" style="box-sizing:border-box;width:100%;padding:10px;border:1px solid #c9b98e;border-radius:9px;background:white"></div>
         </div>
-        <div style="margin:14px 0;padding:12px;border:1px solid #e3c878;border-radius:10px;background:#fff6df">
-          <strong style="display:block;margin-bottom:8px">Existing public contact details</strong>
-          <div style="font-size:12px;color:#66514b;margin-bottom:5px">Gujarati</div>
-          <div id="bethak-admin-public-contact-gu" style="font-size:14px;line-height:1.5;white-space:pre-wrap"></div>
-          <div style="font-size:12px;color:#66514b;margin:10px 0 5px">English</div>
-          <div id="bethak-admin-public-contact-en" style="font-size:14px;line-height:1.5;white-space:pre-wrap"></div>
-          <p style="font-size:11px;color:#66514b;margin-top:8px">These are the contact details currently shown on the public Baithak card. They are part of the website content; the editable Contact person and Phone fields below are separate database fields.</p>
-        </div>
-        <label style="display:block;font-weight:700;margin:10px 0 5px" for="bethak-admin-contact">Contact person</label>
-        <input id="bethak-admin-contact" type="text" style="box-sizing:border-box;width:100%;padding:10px;border:1px solid #c9b98e;border-radius:9px;background:white">
-        <label style="display:block;font-weight:700;margin:10px 0 5px" for="bethak-admin-phone">Phone</label>
-        <input id="bethak-admin-phone" type="text" style="box-sizing:border-box;width:100%;padding:10px;border:1px solid #c9b98e;border-radius:9px;background:white">
+        <label style="display:block;font-weight:700;margin:14px 0 5px" for="bethak-admin-contact-gu">Contact details (Gujarati)</label>
+        <textarea id="bethak-admin-contact-gu" rows="3" style="box-sizing:border-box;width:100%;padding:10px;border:1px solid #c9b98e;border-radius:9px;background:white"></textarea>
+        <label style="display:block;font-weight:700;margin:12px 0 5px" for="bethak-admin-contact-en">Contact details (English)</label>
+        <textarea id="bethak-admin-contact-en" rows="3" style="box-sizing:border-box;width:100%;padding:10px;border:1px solid #c9b98e;border-radius:9px;background:white"></textarea>
+        <p style="font-size:11px;color:#66514b;margin-top:7px">These bilingual details appear on the public Baithak card after saving. Leave a language blank to use its existing bundled website text.</p>
         <button id="bethak-admin-save" type="button" style="margin-top:16px;background:#6b1018;color:white;padding:11px 20px;border-radius:9px;font-weight:800">Save Baithak details</button>
       </div>
       <p id="bethak-admin-message" role="status" aria-live="polite" style="font-size:13px;margin:14px 0 0;color:#66514b"></p>
@@ -3353,7 +3349,7 @@
       }
       async function loadRow() {
         const number = el("number").value;
-        const response = await fetch(SUPABASE_URL + "/rest/v1/bethak_details?select=bethak_no,address,latitude,longitude,contact_person,phone&bethak_no=eq." + encodeURIComponent(number), { headers: headers(), cache: "no-store" });
+        const response = await fetch(SUPABASE_URL + "/rest/v1/bethak_details?select=bethak_no,address,latitude,longitude,contact_person,phone,contact_gu,contact_en&bethak_no=eq." + encodeURIComponent(number), { headers: headers(), cache: "no-store" });
         if (!response.ok) throw new Error("Could not load record (HTTP " + response.status + "). Check the admin RLS SELECT policy.");
         const rows = await response.json();
         const row = rows[0] || {};
@@ -3363,12 +3359,8 @@
         el("address").value = row.address ?? bundled.locEn ?? "";
         el("lat").value = row.latitude ?? bundled.lat ?? "";
         el("lng").value = row.longitude ?? bundled.lng ?? "";
-        el("contact").value = row.contact_person ?? "";
-        el("phone").value = row.phone ?? "";
-        const publicContactGu = document.getElementById("bethak-admin-public-contact-gu");
-        const publicContactEn = document.getElementById("bethak-admin-public-contact-en");
-        if (publicContactGu) publicContactGu.textContent = bundled.contactGu || "No Gujarati contact details are listed on the public card.";
-        if (publicContactEn) publicContactEn.textContent = bundled.contactEn || "No English contact details are listed on the public card.";
+        el("contact-gu").value = row.contact_gu ?? bundled.contactGu ?? "";
+        el("contact-en").value = row.contact_en ?? bundled.contactEn ?? "";
         message(rows.length ? "Record loaded. Existing site address and map details are prefilled where the database is blank." : "No database row exists for this number yet.");
       }
       // The editor is available only at /admin; no public-page launcher is shown.
@@ -3404,7 +3396,7 @@
         const longitude = lngText === "" ? null : Number(lngText);
         if ((latitude === null) !== (longitude === null)) { message("Enter both latitude and longitude, or leave both blank."); return; }
         if (latitude !== null && (!Number.isFinite(latitude) || latitude < -90 || latitude > 90 || !Number.isFinite(longitude) || longitude < -180 || longitude > 180)) { message("Please enter valid coordinates."); return; }
-        const payload = { address: el("address").value.trim(), latitude, longitude, contact_person: el("contact").value.trim(), phone: el("phone").value.trim() };
+        const payload = { address: el("address").value.trim(), latitude, longitude, contact_gu: el("contact-gu").value.trim(), contact_en: el("contact-en").value.trim() };
         el("save").disabled = true;
         try {
           const response = await fetch(SUPABASE_URL + "/rest/v1/bethak_details?bethak_no=eq." + number, {
