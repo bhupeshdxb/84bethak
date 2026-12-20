@@ -3406,5 +3406,18 @@
     })();
   </script>
 
+  <script>
+    // Keep the private admin entry route independent of the editor initialisation.
+    // This runs after the admin markup exists and opens it for direct /admin visits.
+    (function () {
+      const path = window.location.pathname.replace(/\\/+$/, "") || "/";
+      if (path !== "/admin") return;
+      const modal = document.getElementById("bethak-admin-modal");
+      if (!modal) return;
+      modal.classList.remove("hidden");
+      modal.style.display = "flex";
+    })();
+  </script>
+
 </body>
 </html>
