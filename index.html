@@ -144,22 +144,22 @@
       body.handbook-printing #print-all-container { display: none !important; }
       body.handbook-printing #print-handbook-container { display: block !important; }
       body.handbook-printing .handbook-print-page {
-        box-sizing: border-box; width: 100%; min-height: 0; padding: 2.5mm; margin: 0;
+        box-sizing: border-box; width: 100%; min-height: 0; padding: 2mm; margin: 0;
         background: #fff !important; color: #29231f !important;
         border: 1px solid #d5ad58; page-break-after: always; break-after: page;
-        page-break-inside: auto; break-inside: auto; font-size: 7.5pt; line-height: 1.22;
+        page-break-inside: auto; break-inside: auto; font-size: 7pt; line-height: 1.16;
         -webkit-print-color-adjust: exact; print-color-adjust: exact;
       }
       body.handbook-printing .handbook-print-page:last-child { page-break-after: auto; break-after: auto; }
       body.handbook-printing .handbook-print-page h1,
       body.handbook-printing .handbook-print-page h2 { color: #741b2b !important; }
       body.handbook-printing .handbook-photo-grid { display:block; margin:1.5mm 0; }
-      body.handbook-printing .handbook-photo-grid img { display:block; width:100%; height:27mm; object-fit:contain; border:1px solid #d5ad58; border-radius:1mm; }
+      body.handbook-printing .handbook-photo-grid img { display:block; width:100%; height:20mm; object-fit:contain; border:1px solid #d5ad58; border-radius:1mm; }
       body.handbook-printing .handbook-section, body.handbook-printing .handbook-map { padding:1.2mm; margin-top:1.2mm; border-radius:1mm; }
-      body.handbook-printing .handbook-contact { margin-top:1.5mm; padding:1.5mm; }
-      body.handbook-printing .handbook-write-line { height:4mm; margin-top:1mm; }
-      body.handbook-printing .handbook-print-page h1 { font-size:12pt !important; margin:1mm 0 0 !important; }
-      body.handbook-printing .handbook-print-page h2 { font-size:8.5pt !important; }
+      body.handbook-printing .handbook-contact { margin-top:1mm; padding:1mm; }
+      body.handbook-printing .handbook-write-line { height:3mm; margin-top:0.5mm; }
+      body.handbook-printing .handbook-print-page h1 { font-size:10.5pt !important; margin:0.8mm 0 0 !important; }
+      body.handbook-printing .handbook-print-page h2 { font-size:7.5pt !important; }
       body.handbook-printing .handbook-print-page p { margin:0.7mm 0; line-height:1.2; }
       body.handbook-printing .handbook-print-page hr { margin:1mm 0 !important; }
       body.handbook-printing .handbook-map { border:1px solid #d5ad58; }
@@ -2696,7 +2696,7 @@
         '<div class="handbook-photo-grid">' + photos + '</div>' +
         '<div class="handbook-section"><strong style="color:#741b2b">📍 ' + (langMode === "GU" ? "પવિત્ર સ્થળ / સરનામું" : langMode === "EN" ? "Location" : "સ્થળ / Location") + '</strong><div>' + location + '</div></div>' +
         '<div class="handbook-map"><strong style="color:#741b2b">🗺️ ' + (langMode === "GU" ? "નકશો અને સ્થાન" : langMode === "EN" ? "Map & Location" : "નકશો / Map & Location") + '</strong>' +
-          '<p>' + coords + '</p><p>' + (b.locEn || "") + '</p><p style="font-size:9pt;word-break:break-all">Google Maps: ' + mapUrl + '</p></div>' +
+          '<p>' + coords + '</p>' + (mapUrl ? '<p><a href="' + mapUrl + '" style="color:#165b6d;text-decoration:underline">Open location in Google Maps</a></p>' : '') + '</div>' +
         (leela ? '<div class="handbook-section" lang="hi"><strong style="color:#741b2b">મૂળ લીલા-વર્ણન</strong><p style="font-family:serif;line-height:1.55">' + leela + '</p></div>' : '') +
         '<div class="handbook-section"><strong style="color:#741b2b">🪔 ' + (langMode === "GU" ? "મહિમા અને દિવ્ય લીલા" : langMode === "EN" ? "Spiritual Importance & Lila" : "મહિમા / Spiritual Importance") + '</strong><div>' + importance + '</div></div>' +
         '<div class="handbook-section"><strong style="color:#741b2b">✨ ' + (langMode === "GU" ? "વિશેષતા" : langMode === "EN" ? "Special Highlights" : "વિશેષતા / Highlights") + '</strong><div>' + highlights + '</div></div>' +
