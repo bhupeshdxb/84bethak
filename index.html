@@ -3269,7 +3269,7 @@
   <div id="bethak-admin-modal" class="hidden" role="dialog" aria-modal="true" aria-labelledby="bethak-admin-title"
     style="position:fixed;inset:0;z-index:200;background:#160b0bd9;overflow:auto;padding:18px;align-items:center;justify-content:center">
     <section style="width:min(100%,620px);margin:auto;background:#fffaf0;color:#43131b;border:2px solid #c49a3a;border-radius:18px;padding:20px;box-shadow:0 18px 60px #0008">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+      <div style="position:sticky;top:-20px;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fffaf0;padding:6px 0;border-bottom:1px solid #ead9ae">
         <h2 id="bethak-admin-title" style="font-size:21px;font-weight:800">84 Baithak — Admin</h2>
         <button id="bethak-admin-close" type="button" style="font-size:26px;padding:0 8px" aria-label="Close">×</button>
       </div>
@@ -3339,12 +3339,15 @@
         if (!response.ok) throw new Error("Could not load record (HTTP " + response.status + "). Check the admin RLS SELECT policy.");
         const rows = await response.json();
         const row = rows[0] || {};
-        el("address").value = row.address || "";
-        el("lat").value = row.latitude ?? "";
-        el("lng").value = row.longitude ?? "";
-        el("contact").value = row.contact_person || "";
-        el("phone").value = row.phone || "";
-        message(rows.length ? "Record loaded." : "No database row exists for this number yet.");
+        // Seed address/map fields from the bundled public data when the database
+        // columns are NULL. Existing non-NULL database values always take priority.
+        const bundled = BAITHAKS_DATA.find(item => Number(item.displayNo) === Number(number)) || {};
+        el("address").value = row.address ?? bundled.locEn ?? "";
+        el("lat").value = row.latitude ?? bundled.lat ?? "";
+        el("lng").value = row.longitude ?? bundled.lng ?? "";
+        el("contact").value = row.contact_person ?? "";
+        el("phone").value = row.phone ?? "";
+        message(rows.length ? "Record loaded. Existing site address and map details are prefilled where the database is blank." : "No database row exists for this number yet.");
       }
       el("open").addEventListener("click", open);
       el("close").addEventListener("click", close);
