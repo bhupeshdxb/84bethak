@@ -2469,7 +2469,8 @@
           ? b.contactEn
           : `${b.contactGu} | ${b.contactEn}`;
 
-      const hasMapCoordinates = Number.isFinite(b.lat) && Number.isFinite(b.lng);\n      const coordsLabel = hasMapCoordinates ? formatCoords(b.lat, b.lng) : "Location coordinates not verified";
+      const hasMapCoordinates = Number.isFinite(b.lat) && Number.isFinite(b.lng);;
+      const coordsLabel = hasMapCoordinates ? formatCoords(b.lat, b.lng) : "Location coordinates not verified";
       const miniMapEmbedUrl = hasMapCoordinates ? `https://maps.google.com/maps?q=${b.lat},${b.lng}&t=&z=15&ie=UTF8&iwloc=&output=embed` : "";
       const miniMapBoxHTML = !hasMapCoordinates ? `<div class="rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-xs text-stone-700">🗺️ Exact map location is pending verification.</div>` : isPrint ? `
         <div class="rounded-xl border border-amber-400/90 bg-[#FFF4D9] px-3 py-2 text-left">
