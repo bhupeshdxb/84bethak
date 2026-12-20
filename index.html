@@ -3316,7 +3316,18 @@
       const message = text => { el("message").textContent = text; };
       const headers = () => ({ apikey: PUBLIC_KEY, Authorization: "Bearer " + accessToken, "Content-Type": "application/json" });
       function open() { modal.classList.remove("hidden"); modal.style.display = "flex"; }
-      function close() { modal.classList.add("hidden"); modal.style.display = "none"; }
+      function close() {
+        // On the dedicated /admin page, closing the editor should return to the
+        // public flip-book. Hiding the modal would leave the intentionally hidden
+        // public shell blank. Keep logout as a separate session action.
+        const path = window.location.pathname.split("/").filter(Boolean).join("/");
+        if (path === "admin") {
+          window.location.assign("/");
+          return;
+        }
+        modal.classList.add("hidden");
+        modal.style.display = "none";
+      }
       function showEditor(email) {
         el("login").classList.add("hidden");
         el("editor").classList.remove("hidden");
