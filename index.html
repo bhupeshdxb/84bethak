@@ -153,7 +153,7 @@
       body.handbook-printing .handbook-print-page:last-child { page-break-after: auto; break-after: auto; }
       body.handbook-printing .handbook-print-page h1,
       body.handbook-printing .handbook-print-page h2 { color: #741b2b !important; }
-      body.handbook-printing .handbook-photo-grid { display:block; margin:1.5mm 0; }
+      body.handbook-printing .handbook-photo-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(0,1fr)); gap:1.5mm; margin:1.5mm 0; }
       body.handbook-printing .handbook-photo-grid img { display:block; width:100%; height:27mm; object-fit:contain; border:1px solid #d5ad58; border-radius:1mm; }
       body.handbook-printing .handbook-cover-print .mt-4 { display:none !important; }
       body.handbook-printing .handbook-qr-row { display:flex; align-items:center; gap:3mm; margin-top:1mm; font-size:6.5pt; }
@@ -2687,13 +2687,18 @@
     function handbookText(guText, enText) {
       if (langMode === "GU") return guText;
       if (langMode === "EN") return enText;
+      if (guText && enText && guText.trim() === enText.trim()) return guText;
+      if (!guText) return enText;
+      if (!enText) return guText;
       return guText + '<hr style="border:0;border-top:1px solid #eadfc8;margin:2mm 0">' + enText;
     }
 
     function renderHandbookBaithakPage(b) {
-      const slides = getBaithakPhotoSlides(b).slice(0, 1);
+      // Include the main illustration and up to two location/custom photos,
+      // matching the individual Baithak PDF gallery without overcrowding A5.
+      const slides = getBaithakPhotoSlides(b).slice(0, 3);
       const photos = slides.map((slide, index) =>
-        '<img src="' + slide.src + '" alt="' + (index === 0 ? 'Leela illustration' : 'Baithak location photo') + '" onerror="this.style.display=\'none\'">'
+        '<img src="' + slide.src + '" alt="' + (slide.kind === "illustration" ? "Leela illustration" : "Baithak location photo") + '" onerror="this.style.display=\'none\'">'
       ).join("");
       const status = b.status === "Pragat" ? "પ્રગટ બેઠકજી • Pragat Baithakji" : "ગુપ્ત બેઠકજી • Gupt Baithakji";
       const location = handbookText(b.locGu || "", b.locEn || "");
