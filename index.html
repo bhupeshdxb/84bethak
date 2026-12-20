@@ -3264,8 +3264,7 @@
   </script>
 
   <!-- Private editor: database RLS remains the actual security boundary. -->
-  <button id="bethak-admin-open" type="button" aria-label="Open private Baithak admin"
-    style="position:fixed;right:12px;bottom:105px;z-index:80;border:1px solid #b88a2a;background:#6b1018;color:#fff4cf;border-radius:999px;padding:8px 12px;font:600 12px sans-serif;box-shadow:0 3px 12px #0002">Admin</button>
+  <button id="bethak-admin-open" type="button" aria-label="Open private Baithak admin" style="display:none" hidden>Admin</button>
   <div id="bethak-admin-modal" class="hidden" role="dialog" aria-modal="true" aria-labelledby="bethak-admin-title"
     style="position:fixed;inset:0;z-index:200;background:#160b0bd9;overflow:auto;padding:18px;align-items:center;justify-content:center">
     <section style="width:min(100%,620px);margin:auto;background:#fffaf0;color:#43131b;border:2px solid #c49a3a;border-radius:18px;padding:20px;box-shadow:0 18px 60px #0008">
@@ -3349,7 +3348,8 @@
         el("phone").value = row.phone ?? "";
         message(rows.length ? "Record loaded. Existing site address and map details are prefilled where the database is blank." : "No database row exists for this number yet.");
       }
-      el("open").addEventListener("click", open);
+      // The editor is available only at /admin; no public-page launcher is shown.
+      if (window.location.pathname.replace(/\\/+$/, "") === "/admin") open();
       el("close").addEventListener("click", close);
       el("login-btn").addEventListener("click", async () => {
         const email = el("email").value.trim().toLowerCase();
