@@ -154,7 +154,10 @@
       body.handbook-printing .handbook-print-page h1,
       body.handbook-printing .handbook-print-page h2 { color: #741b2b !important; }
       body.handbook-printing .handbook-photo-grid { display:block; margin:1.5mm 0; }
-      body.handbook-printing .handbook-photo-grid img { display:block; width:100%; height:20mm; object-fit:contain; border:1px solid #d5ad58; border-radius:1mm; }
+      body.handbook-printing .handbook-photo-grid img { display:block; width:100%; height:27mm; object-fit:contain; border:1px solid #d5ad58; border-radius:1mm; }
+      body.handbook-printing .handbook-cover-print .mt-4 { display:none !important; }
+      body.handbook-printing .handbook-qr-row { display:flex; align-items:center; gap:3mm; margin-top:1mm; font-size:6.5pt; }
+      body.handbook-printing .handbook-address-qr { width:20mm; height:20mm; object-fit:contain; border:0; }
       body.handbook-printing .handbook-section, body.handbook-printing .handbook-map { padding:1.2mm; margin-top:1.2mm; border-radius:1mm; }
       body.handbook-printing .handbook-contact { margin-top:1mm; padding:1mm; }
       body.handbook-printing .handbook-write-line { height:3mm; margin-top:0.5mm; }
@@ -2684,7 +2687,9 @@
       const importance = handbookText(b.impGu || "", b.impEn || "");
       const highlights = handbookText(b.specGu || "", b.specEn || "");
       const contact = handbookText(b.contactGu || "", b.contactEn || "");
-      const mapUrl = Number.isFinite(b.lat) && Number.isFinite(b.lng) ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(b.lat + ',' + b.lng) : '';
+      const mapQuery = Number.isFinite(b.lat) && Number.isFinite(b.lng) ? (b.lat + ',' + b.lng) : (b.locEn || b.locGu || b.nameEn);
+      const mapUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(mapQuery);
+      const qrUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=4&data=' + encodeURIComponent(mapUrl);
       const coords = formatCoords(b.lat, b.lng);
       const leela = INCIDENT_HI[b.displayNo] || (window.INCIDENT_HI_EXTRA && window.INCIDENT_HI_EXTRA[b.displayNo]);
       return '<section class="handbook-print-page font-serif-body">' +
@@ -2696,7 +2701,7 @@
         '<div class="handbook-photo-grid">' + photos + '</div>' +
         '<div class="handbook-section"><strong style="color:#741b2b">📍 ' + (langMode === "GU" ? "પવિત્ર સ્થળ / સરનામું" : langMode === "EN" ? "Location" : "સ્થળ / Location") + '</strong><div>' + location + '</div></div>' +
         '<div class="handbook-map"><strong style="color:#741b2b">🗺️ ' + (langMode === "GU" ? "નકશો અને સ્થાન" : langMode === "EN" ? "Map & Location" : "નકશો / Map & Location") + '</strong>' +
-          '<p>' + coords + '</p>' + (mapUrl ? '<p><a href="' + mapUrl + '" style="color:#165b6d;text-decoration:underline">Open location in Google Maps</a></p>' : '') + '</div>' +
+          '<p>' + coords + '</p><div class="handbook-qr-row"><img class="handbook-address-qr" src="' + qrUrl + '" alt="QR code to open Baithak location in Google Maps" onerror="this.style.display=\'none\'"><span>Scan to open this Baithak location in Google Maps<br><a href="' + mapUrl + '" style="color:#165b6d;text-decoration:underline">Open map</a></span></div></div>' +
         (leela ? '<div class="handbook-section" lang="hi"><strong style="color:#741b2b">મૂળ લીલા-વર્ણન</strong><p style="font-family:serif;line-height:1.55">' + leela + '</p></div>' : '') +
         '<div class="handbook-section"><strong style="color:#741b2b">🪔 ' + (langMode === "GU" ? "મહિમા અને દિવ્ય લીલા" : langMode === "EN" ? "Spiritual Importance & Lila" : "મહિમા / Spiritual Importance") + '</strong><div>' + importance + '</div></div>' +
         '<div class="handbook-section"><strong style="color:#741b2b">✨ ' + (langMode === "GU" ? "વિશેષતા" : langMode === "EN" ? "Special Highlights" : "વિશેષતા / Highlights") + '</strong><div>' + highlights + '</div></div>' +
@@ -2722,7 +2727,7 @@
         '<p style="text-align:left;line-height:1.8">This handbook is a humble effort to bring together information, leela descriptions, location references, maps, and available contact details for the convenience of Vaishnavs. It does not claim to replace authoritative scriptures or traditional guidance. With humility and an apology for any inadvertent errors, this effort is offered at the lotus feet of Shri Mahaprabhuji.</p>' +
         '<footer style="margin-top:10mm;color:#741b2b;font-weight:bold">॥ જય શ્રી કૃષ્ણ • Jai Shri Krishna ॥</footer></section>';
       const pages = [
-        '<section class="handbook-print-page">' + renderCoverCard() + '</section>',
+        '<section class="handbook-print-page handbook-cover-print">' + renderCoverCard() + '</section>',
         preface,
         '<section class="handbook-print-page font-serif-body"><h1 style="font-size:19pt;text-align:center;color:#741b2b">નમ્ર નોંધ અને સ્પષ્ટતા • Note & Disclosure</h1>' + disclosureHTML + '</section>'
       ];
@@ -2730,9 +2735,19 @@
       container.innerHTML = pages.join("");
     }
 
-    window.printCompleteHandbook = function () {
+    window.printCompleteHandbook = async function () {
       prepareCompleteHandbookForPrint();
       document.body.classList.add("handbook-printing");
+      const container = document.getElementById("print-handbook-container");
+      const images = Array.from(container.querySelectorAll("img"));
+      await Promise.all(images.map(img => {
+        if (img.complete && img.naturalWidth > 0) return Promise.resolve();
+        return new Promise(resolve => {
+          img.addEventListener("load", resolve, { once:true });
+          img.addEventListener("error", resolve, { once:true });
+          setTimeout(resolve, 7000);
+        });
+      }));
       window.print();
     };
     window.addEventListener("afterprint", () => {
