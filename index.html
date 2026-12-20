@@ -2116,7 +2116,7 @@
       const id = Number(baithak.id);
       const numStr = String(id).padStart(2, "0");
       const slides = baithak.placeholderOnly ? [] : [{ src: `images/incidents/${id}.webp`, kind: "illustration" }];
-      const count = LOCATION_PHOTO_COUNTS[id] || 0;
+      const count = baithak.placeholderOnly ? 0 : (LOCATION_PHOTO_COUNTS[id] || 0);
       for (let serial = 2; serial < count + 2; serial++) {
         slides.push({ src: `images/location-photos/bethak-${numStr}-${serial}.jpg`, kind: "location" });
       }
@@ -2536,7 +2536,7 @@
                   src="${activeImgSrc}"
                   alt="${b.nameEn}"
                   loading="lazy"
-                  onclick="${!isPrint ? `openBaithakPhotoViewer(${b.id}, ${activePhotoIndex})` : ""}"
+                  onclick="${!isPrint && photoSlides.length > 0 ? `openBaithakPhotoViewer(${b.id}, ${activePhotoIndex})` : ""}"
                   onerror="handlePhotoError(this, '${b.scene}', ${b.id})"
                   class="w-full h-full object-cover object-center ${!isPrint ? "cursor-zoom-in" : ""}"
                 />
