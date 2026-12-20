@@ -2729,7 +2729,7 @@
         preface,
         '<section class="handbook-print-page font-serif-body"><h1 style="font-size:19pt;text-align:center;color:#741b2b">નમ્ર નોંધ અને સ્પષ્ટતા • Note & Disclosure</h1>' + disclosureHTML + '</section>'
       ];
-      BAITHAKS_DATA.forEach(b => pages.push(renderHandbookBaithakPage(b)));
+      BAITHAKS_DISPLAY_ORDER.forEach(b => pages.push(renderHandbookBaithakPage(b)));
       container.innerHTML = pages.join("");
     }
 
