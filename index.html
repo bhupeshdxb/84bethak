@@ -3396,7 +3396,7 @@
         const longitude = lngText === "" ? null : Number(lngText);
         if ((latitude === null) !== (longitude === null)) { message("Enter both latitude and longitude, or leave both blank."); return; }
         if (latitude !== null && (!Number.isFinite(latitude) || latitude < -90 || latitude > 90 || !Number.isFinite(longitude) || longitude < -180 || longitude > 180)) { message("Please enter valid coordinates."); return; }
-        const payload = { address: el("address").value.trim(), latitude, longitude, contact_person: el("contact").value.trim(), phone: el("phone").value.trim() };
+        const payload = { address: el("address").value.trim(), latitude, longitude, additional_info_en: el("additional-en").value.trim(), additional_info_gu: el("additional-gu").value.trim() };
         el("save").disabled = true;
         try {
           const response = await fetch(SUPABASE_URL + "/rest/v1/bethak_details?bethak_no=eq." + number, {
