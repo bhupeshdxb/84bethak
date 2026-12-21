@@ -2469,13 +2469,16 @@
         `;
       };
 
-      const contactText = langMode === "GU"
-        ? b.contactGu
-        : langMode === "EN"
-          ? b.contactEn
-          : (b.contactGu && b.contactEn && b.contactGu.trim() === b.contactEn.trim()
-              ? b.contactEn
-              : [b.contactGu, b.contactEn].filter(Boolean).join(" | "));
+      const additionalInfoEn = b.additionalInfoEn || b.contactEn || "";
+      const additionalInfoGu = b.additionalInfoGu || b.contactGu || "";
+      const contactRows = Array.isArray(b.contacts) ? b.contacts : [];
+      const contactLabel = langMode === "GU" ? "સંપર્ક" : langMode === "EN" ? "Contacts" : "Contacts • સંપર્ક";
+      const contactHTML = contactRows.length ? contactRows.map(contact => {
+        const name = langMode === "GU" ? (contact.nameGu || contact.name) : contact.name;
+        const safeName = String(name || "").replace(/[&<>"]/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[ch]));
+        const safePhone = String(contact.phone || "").replace(/[&<>"]/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[ch]));
+        return '<div class="flex flex-wrap items-center justify-between gap-1"><span class="font-semibold">' + safeName + '</span><a href="tel:' + String(contact.phone || "").replace(/[^+0-9]/g, "") + '" class="font-bold text-[#165B6D] underline">' + safePhone + '</a></div>';
+      }).join("") : (langMode === "GU" ? "સંપર્ક વિગતો ઉપલબ્ધ નથી." : "No structured contact details listed.");
 
       const hasMapCoordinates = Number.isFinite(b.lat) && Number.isFinite(b.lng);;
       const coordsLabel = hasMapCoordinates ? formatCoords(b.lat, b.lng) : "Location coordinates not verified";
@@ -2586,12 +2589,13 @@
             ${miniMapBoxHTML}
             ${renderField("🪔", "Spiritual Importance & Lila", "મહિમા અને દિવ્ય લીલા", b.impEn, b.impGu, "bg-white/95 border border-amber-200")}
             ${renderField("✨", "Special Highlights", "વિશેષતા", b.specEn, b.specGu, "bg-orange-50/85 border border-orange-200")}
+            ${(additionalInfoEn || additionalInfoGu) ? renderField("ℹ️", "Additional Information", "વધારાની માહિતી", additionalInfoEn, additionalInfoGu, "bg-orange-50/85 border border-amber-200") : ""}
           </div>
 
-          <div class="mt-2.5 pt-1.5 flex items-center justify-between gap-2 bg-[#FFF4D9] px-2.5 py-2 rounded-xl border border-amber-400/80">
+          <div class="mt-2.5 pt-1.5 bg-[#FFF4D9] px-2.5 py-2 rounded-xl border border-amber-400/80">
             <div class="text-[10.5px] text-stone-900 leading-snug font-guj">
-              <span class="font-bold text-[#6B1018]">📞 સંપર્ક / Contact:</span>
-              <span>${contactText}</span>
+              <div class="font-bold text-[#6B1018] mb-1">📞 ${contactLabel}</div>
+              <div class="space-y-1">${contactHTML}</div>
             </div>
             ${!isPrint ? `
               <button type="button" onclick="copyBaithakDetails(${b.id})" title="Copy Card Text"
@@ -2951,55 +2955,33 @@
     const BETHAK_SUPABASE_PUBLISHABLE_KEY = "sb_publishable__1WT2V4a0Ie9WAmCTARZvQ_9NZUdn96";
 
     async function loadEditableBaithakDetails() {
-      const endpoint = BETHAK_SUPABASE_URL +
-        "/rest/v1/bethak_details?select=bethak_no,address,latitude,longitude,contact_person,phone&order=bethak_no.asc";
+      const headers = { apikey: BETHAK_SUPABASE_PUBLISHABLE_KEY, Authorization: "Bearer " + BETHAK_SUPABASE_PUBLISHABLE_KEY };
       try {
-        const response = await fetch(endpoint, {
-          method: "GET",
-          headers: {
-            apikey: BETHAK_SUPABASE_PUBLISHABLE_KEY,
-            Authorization: "Bearer " + BETHAK_SUPABASE_PUBLISHABLE_KEY
-          },
-          cache: "no-store"
-        });
-        if (!response.ok) throw new Error("Supabase returned HTTP " + response.status);
-        const rows = await response.json();
-        if (!Array.isArray(rows)) throw new Error("Unexpected Supabase response");
-
+        const responses = await Promise.all([
+          fetch(BETHAK_SUPABASE_URL + "/rest/v1/bethak_details?select=bethak_no,address,latitude,longitude,additional_info_en,additional_info_gu&order=bethak_no.asc", { headers, cache: "no-store" }),
+          fetch(BETHAK_SUPABASE_URL + "/rest/v1/bethak_contacts?select=id,bethak_no,name,phone&order=bethak_no.asc,id.asc", { headers, cache: "no-store" })
+        ]);
+        if (!responses[0].ok) throw new Error("Baithak details returned HTTP " + responses[0].status);
+        if (!responses[1].ok) throw new Error("Contacts returned HTTP " + responses[1].status);
+        const rows = await responses[0].json(), contacts = await responses[1].json();
+        if (!Array.isArray(rows) || !Array.isArray(contacts)) throw new Error("Unexpected Supabase response");
         rows.forEach(row => {
-          const number = Number(row.bethak_no);
-          const baithak = BAITHAKS_DATA.find(item => Number(item.displayNo) === number);
+          const baithak = BAITHAKS_DATA.find(item => Number(item.displayNo) === Number(row.bethak_no));
           if (!baithak) return;
-
-          if (typeof row.address === "string" && row.address.trim()) {
-            baithak.locEn = row.address.trim();
-          }
-          if (row.latitude !== null && row.latitude !== undefined &&
-              row.longitude !== null && row.longitude !== undefined &&
-              Number.isFinite(Number(row.latitude)) && Number.isFinite(Number(row.longitude))) {
-            baithak.lat = Number(row.latitude);
-            baithak.lng = Number(row.longitude);
-          }
-          if ((typeof row.contact_person === "string" && row.contact_person.trim()) ||
-              (typeof row.phone === "string" && row.phone.trim())) {
-            const person = typeof row.contact_person === "string" ? row.contact_person.trim() : "";
-            const phone = typeof row.phone === "string" ? row.phone.trim() : "";
-            const contact = phone && person && phone.toLowerCase().includes(person.toLowerCase())
-              ? phone
-              : [person, phone].filter(Boolean).join(": ");
-            if (contact) {
-              baithak.contactEn = contact;
-              baithak.contactGu = contact;
-            }
-          }
+          if (typeof row.address === "string" && row.address.trim()) baithak.locEn = row.address.trim();
+          if (row.latitude != null && row.longitude != null && Number.isFinite(Number(row.latitude)) && Number.isFinite(Number(row.longitude))) { baithak.lat = Number(row.latitude); baithak.lng = Number(row.longitude); }
+          baithak.additionalInfoEn = row.additional_info_en || "";
+          baithak.additionalInfoGu = row.additional_info_gu || "";
         });
-        console.info("84Bethak: loaded editable details for", rows.length, "records.");
-      } catch (error) {
-        console.warn("84Bethak: Supabase details unavailable; using bundled details.", error);
-      }
+        contacts.forEach(contact => {
+          const baithak = BAITHAKS_DATA.find(item => Number(item.displayNo) === Number(contact.bethak_no));
+          if (baithak) { if (!Array.isArray(baithak.contacts)) baithak.contacts = []; baithak.contacts.push({ id: contact.id, name: contact.name, phone: contact.phone }); }
+        });
+        console.info("84Bethak: loaded editable details and " + contacts.length + " structured contacts.");
+      } catch (error) { console.warn("84Bethak: Supabase details unavailable; using bundled details.", error); }
     }
 
-    async function initApp() {
+        async function initApp() {
       await loadEditableBaithakDetails();
       try {
         const jumpSelect = document.getElementById("jump-select");
