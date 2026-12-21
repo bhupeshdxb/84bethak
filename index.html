@@ -3285,10 +3285,20 @@
           <div id="bethak-admin-public-contact-en" style="font-size:14px;line-height:1.5;white-space:pre-wrap"></div>
           <p style="font-size:11px;color:#66514b;margin-top:8px">These are the contact details currently shown on the public Baithak card. They are part of the website content; the editable Contact person and Phone fields below are separate database fields.</p>
         </div>
-        <label style="display:block;font-weight:700;margin:10px 0 5px" for="bethak-admin-contact">Contact person</label>
-        <input id="bethak-admin-contact" type="text" style="box-sizing:border-box;width:100%;padding:10px;border:1px solid #c9b98e;border-radius:9px;background:white">
-        <label style="display:block;font-weight:700;margin:10px 0 5px" for="bethak-admin-phone">Phone</label>
-        <input id="bethak-admin-phone" type="text" style="box-sizing:border-box;width:100%;padding:10px;border:1px solid #c9b98e;border-radius:9px;background:white">
+        <label style="display:block;font-weight:700;margin:10px 0 5px" for="bethak-admin-additional-en">Additional Information (English)</label>
+        <textarea id="bethak-admin-additional-en" rows="3" style="box-sizing:border-box;width:100%;padding:10px;border:1px solid #c9b98e;border-radius:9px;background:white"></textarea>
+        <label style="display:block;font-weight:700;margin:10px 0 5px" for="bethak-admin-additional-gu">Additional Information (Gujarati)</label>
+        <textarea id="bethak-admin-additional-gu" rows="3" style="box-sizing:border-box;width:100%;padding:10px;border:1px solid #c9b98e;border-radius:9px;background:white"></textarea>
+        <div style="margin-top:16px;padding:12px;border:1px solid #e3c878;border-radius:10px;background:#fff6df">
+          <strong>Structured Contacts</strong>
+          <div id="bethak-admin-contacts-list" style="margin:10px 0;display:grid;gap:8px"></div>
+          <label for="bethak-admin-new-name" style="display:block;font-weight:700;margin:8px 0 4px">Contact name (English)</label>
+          <input id="bethak-admin-new-name" type="text" style="box-sizing:border-box;width:100%;padding:9px;border:1px solid #c9b98e;border-radius:9px;background:white">
+          <label for="bethak-admin-new-phone" style="display:block;font-weight:700;margin:8px 0 4px">Phone</label>
+          <input id="bethak-admin-new-phone" type="text" style="box-sizing:border-box;width:100%;padding:9px;border:1px solid #c9b98e;border-radius:9px;background:white">
+          <button id="bethak-admin-contact-add" type="button" style="margin-top:9px;background:#165b6d;color:white;padding:8px 14px;border-radius:8px;font-weight:700">Add contact</button>
+        </div>
+        <p style="font-size:11px;color:#66514b;margin-top:8px">Legacy contact_person and phone database columns are retained and are no longer edited here.</p>
         <button id="bethak-admin-save" type="button" style="margin-top:16px;background:#6b1018;color:white;padding:11px 20px;border-radius:9px;font-weight:800">Save Baithak details</button>
       </div>
       <p id="bethak-admin-message" role="status" aria-live="polite" style="font-size:13px;margin:14px 0 0;color:#66514b"></p>
