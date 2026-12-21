@@ -2806,14 +2806,24 @@
     window.copyBaithakDetails = function (id) {
       const b = BAITHAKS_DATA.find(item => item.id === id);
       if (!b) return;
-      const text = [
+      const additionalInfoGu = b.additionalInfoGu || "";
+      const additionalInfoEn = b.additionalInfoEn || "";
+      const contactRows = Array.isArray(b.contacts) ? b.contacts : [];
+      const textLines = [
         `BAITHAK #${String(b.displayNo).padStart(2, "0")} — ${b.nameGu} | ${b.nameEn}`,
         `Status: ${b.status}`,
         `સ્થળ / Location: ${b.locGu} | ${b.locEn}`,
         `મહિમા / Importance: ${b.impGu} | ${b.impEn}`,
-        `વિશેષતા / Special: ${b.specGu} | ${b.specEn}`,
-        `સંપર્ક / Contact: ${b.contactGu}`
-      ].join("\n");
+        `વિશેષતા / Special: ${b.specGu} | ${b.specEn}`
+      ];
+      if (additionalInfoGu || additionalInfoEn) {
+        textLines.push(`વધારાની માહિતી / Additional Information: ${[additionalInfoGu, additionalInfoEn].filter(Boolean).join(" | ")}`);
+      }
+      if (contactRows.length) {
+        textLines.push("સંપર્ક / Contacts:");
+        contactRows.forEach(contact => textLines.push(`${contact.name}: ${contact.phone}`));
+      }
+      const text = textLines.join("\n");
       const ta = document.createElement("textarea");
       ta.value = text;
       document.body.appendChild(ta);
