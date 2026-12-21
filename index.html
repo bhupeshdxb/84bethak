@@ -2954,6 +2954,31 @@
     const BETHAK_SUPABASE_URL = "https://rjgektkqfeymklvkhdmp.supabase.co";
     const BETHAK_SUPABASE_PUBLISHABLE_KEY = "sb_publishable__1WT2V4a0Ie9WAmCTARZvQ_9NZUdn96";
 
+    function transliterateContactName(value) {
+      const vowels = {a:"ા",aa:"ા",i:"િ",ee:"ી",ii:"ી",u:"ુ",oo:"ૂ",uu:"ૂ",e:"ે",ai:"ૈ",o:"ો",au:"ૌ"};
+      const consonants = {kh:"ખ",gh:"ઘ",chh:"છ",ch:"ચ",jh:"ઝ",th:"થ",dh:"ધ",ph:"ફ",bh:"ભ",sh:"શ",ng:"ઙ",ny:"ઞ",k:"ક",g:"ગ",j:"જ",t:"ત",d:"દ",n:"ન",p:"પ",b:"બ",m:"મ",y:"ય",r:"ર",l:"લ",v:"વ",w:"વ",s:"સ",h:"હ",f:"ફ",z:"ઝ",c:"ક"};
+      return String(value || "").split(/(\\s+)/).map(word => {
+        if (!word.trim()) return word;
+        let out = "", i = 0;
+        while (i < word.length) {
+          if (!/[a-z]/i.test(word[i])) { out += word[i++]; continue; }
+          const rest = word.slice(i).toLowerCase();
+          let cons = Object.keys(consonants).sort((a,b) => b.length-a.length).find(key => rest.startsWith(key));
+          if (!cons) {
+            const vowel = Object.keys(vowels).sort((a,b) => b.length-a.length).find(key => rest.startsWith(key));
+            if (vowel) { out += ({a:"અ",aa:"આ",i:"ઇ",ee:"ઈ",ii:"ઈ",u:"ઉ",oo:"ઊ",uu:"ઊ",e:"એ",ai:"ઐ",o:"ઓ",au:"ઔ"})[vowel]; i += vowel.length; continue; }
+            out += word[i++]; continue;
+          }
+          i += cons.length; out += consonants[cons];
+          const vowel = Object.keys(vowels).sort((a,b) => b.length-a.length).find(key => word.slice(i).toLowerCase().startsWith(key));
+          if (vowel) { out += vowels[vowel]; i += vowel.length; }
+          else if (i < word.length && /[a-z]/i.test(word[i])) out += "્";
+          else out += "અ";
+        }
+        return out;
+      }).join("");
+    }
+
     async function loadEditableBaithakDetails() {
       const headers = { apikey: BETHAK_SUPABASE_PUBLISHABLE_KEY, Authorization: "Bearer " + BETHAK_SUPABASE_PUBLISHABLE_KEY };
       try {
@@ -2975,7 +3000,7 @@
         });
         contacts.forEach(contact => {
           const baithak = BAITHAKS_DATA.find(item => Number(item.displayNo) === Number(contact.bethak_no));
-          if (baithak) { if (!Array.isArray(baithak.contacts)) baithak.contacts = []; baithak.contacts.push({ id: contact.id, name: contact.name, phone: contact.phone }); }
+          if (baithak) { if (!Array.isArray(baithak.contacts)) baithak.contacts = []; baithak.contacts.push({ id: contact.id, name: contact.name, nameGu: transliterateContactName(contact.name), phone: contact.phone }); }
         });
         console.info("84Bethak: loaded editable details and " + contacts.length + " structured contacts.");
       } catch (error) { console.warn("84Bethak: Supabase details unavailable; using bundled details.", error); }
