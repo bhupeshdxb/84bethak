@@ -2469,13 +2469,16 @@
         `;
       };
 
-      const contactText = langMode === "GU"
-        ? b.contactGu
-        : langMode === "EN"
-          ? b.contactEn
-          : (b.contactGu && b.contactEn && b.contactGu.trim() === b.contactEn.trim()
-              ? b.contactEn
-              : [b.contactGu, b.contactEn].filter(Boolean).join(" | "));
+      const additionalInfoEn = b.additionalInfoEn || b.contactEn || "";
+      const additionalInfoGu = b.additionalInfoGu || b.contactGu || "";
+      const contactRows = Array.isArray(b.contacts) ? b.contacts : [];
+      const contactLabel = langMode === "GU" ? "સંપર્ક" : langMode === "EN" ? "Contacts" : "Contacts • સંપર્ક";
+      const contactHTML = contactRows.length ? contactRows.map(contact => {
+        const name = langMode === "GU" ? (contact.nameGu || contact.name) : contact.name;
+        const safeName = String(name || "").replace(/[&<>"]/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[ch]));
+        const safePhone = String(contact.phone || "").replace(/[&<>"]/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[ch]));
+        return '<div class="flex flex-wrap items-center justify-between gap-1"><span class="font-semibold">' + safeName + '</span><a href="tel:' + String(contact.phone || "").replace(/[^+0-9]/g, "") + '" class="font-bold text-[#165B6D] underline">' + safePhone + '</a></div>';
+      }).join("") : (langMode === "GU" ? "સંપર્ક વિગતો ઉપલબ્ધ નથી." : "No structured contact details listed.");
 
       const hasMapCoordinates = Number.isFinite(b.lat) && Number.isFinite(b.lng);;
       const coordsLabel = hasMapCoordinates ? formatCoords(b.lat, b.lng) : "Location coordinates not verified";
@@ -2586,12 +2589,13 @@
             ${miniMapBoxHTML}
             ${renderField("🪔", "Spiritual Importance & Lila", "મહિમા અને દિવ્ય લીલા", b.impEn, b.impGu, "bg-white/95 border border-amber-200")}
             ${renderField("✨", "Special Highlights", "વિશેષતા", b.specEn, b.specGu, "bg-orange-50/85 border border-orange-200")}
+            ${(additionalInfoEn || additionalInfoGu) ? renderField("ℹ️", "Additional Information", "વધારાની માહિતી", additionalInfoEn, additionalInfoGu, "bg-orange-50/85 border border-amber-200") : ""}
           </div>
 
-          <div class="mt-2.5 pt-1.5 flex items-center justify-between gap-2 bg-[#FFF4D9] px-2.5 py-2 rounded-xl border border-amber-400/80">
+          <div class="mt-2.5 pt-1.5 bg-[#FFF4D9] px-2.5 py-2 rounded-xl border border-amber-400/80">
             <div class="text-[10.5px] text-stone-900 leading-snug font-guj">
-              <span class="font-bold text-[#6B1018]">📞 સંપર્ક / Contact:</span>
-              <span>${contactText}</span>
+              <div class="font-bold text-[#6B1018] mb-1">📞 ${contactLabel}</div>
+              <div class="space-y-1">${contactHTML}</div>
             </div>
             ${!isPrint ? `
               <button type="button" onclick="copyBaithakDetails(${b.id})" title="Copy Card Text"
@@ -2950,53 +2954,55 @@
     const BETHAK_SUPABASE_URL = "https://rjgektkqfeymklvkhdmp.supabase.co";
     const BETHAK_SUPABASE_PUBLISHABLE_KEY = "sb_publishable__1WT2V4a0Ie9WAmCTARZvQ_9NZUdn96";
 
+    function transliterateContactName(value) {
+      const vowels = {a:"ા",aa:"ા",i:"િ",ee:"ી",ii:"ી",u:"ુ",oo:"ૂ",uu:"ૂ",e:"ે",ai:"ૈ",o:"ો",au:"ૌ"};
+      const consonants = {kh:"ખ",gh:"ઘ",chh:"છ",ch:"ચ",jh:"ઝ",th:"થ",dh:"ધ",ph:"ફ",bh:"ભ",sh:"શ",ng:"ઙ",ny:"ઞ",k:"ક",g:"ગ",j:"જ",t:"ત",d:"દ",n:"ન",p:"પ",b:"બ",m:"મ",y:"ય",r:"ર",l:"લ",v:"વ",w:"વ",s:"સ",h:"હ",f:"ફ",z:"ઝ",c:"ક"};
+      return String(value || "").replace(/bhai/gi, "ભાઈ").replace(/ji/gi, "જી").split(/(\s+)/).map(word => {
+        if (!word.trim()) return word;
+        let out = "", i = 0;
+        while (i < word.length) {
+          if (!/[a-z]/i.test(word[i])) { out += word[i++]; continue; }
+          const rest = word.slice(i).toLowerCase();
+          let cons = Object.keys(consonants).sort((a,b) => b.length-a.length).find(key => rest.startsWith(key));
+          if (!cons) {
+            const vowel = Object.keys(vowels).sort((a,b) => b.length-a.length).find(key => rest.startsWith(key));
+            if (vowel) { out += ({a:"અ",aa:"આ",i:"ઇ",ee:"ઈ",ii:"ઈ",u:"ઉ",oo:"ઊ",uu:"ઊ",e:"એ",ai:"ઐ",o:"ઓ",au:"ઔ"})[vowel]; i += vowel.length; continue; }
+            out += word[i++]; continue;
+          }
+          i += cons.length; out += consonants[cons];
+          const vowel = Object.keys(vowels).sort((a,b) => b.length-a.length).find(key => word.slice(i).toLowerCase().startsWith(key));
+          if (vowel) { out += vowels[vowel]; i += vowel.length; }
+          else if (i < word.length && /[a-z]/i.test(word[i])) out += "્";
+        }
+        return out;
+      }).join("");
+    }
+
     async function loadEditableBaithakDetails() {
-      const endpoint = BETHAK_SUPABASE_URL +
-        "/rest/v1/bethak_details?select=bethak_no,address,latitude,longitude,contact_person,phone&order=bethak_no.asc";
+      const headers = { apikey: BETHAK_SUPABASE_PUBLISHABLE_KEY, Authorization: "Bearer " + BETHAK_SUPABASE_PUBLISHABLE_KEY };
       try {
-        const response = await fetch(endpoint, {
-          method: "GET",
-          headers: {
-            apikey: BETHAK_SUPABASE_PUBLISHABLE_KEY,
-            Authorization: "Bearer " + BETHAK_SUPABASE_PUBLISHABLE_KEY
-          },
-          cache: "no-store"
-        });
-        if (!response.ok) throw new Error("Supabase returned HTTP " + response.status);
-        const rows = await response.json();
-        if (!Array.isArray(rows)) throw new Error("Unexpected Supabase response");
-
+        const responses = await Promise.all([
+          fetch(BETHAK_SUPABASE_URL + "/rest/v1/bethak_details?select=bethak_no,address,latitude,longitude,additional_info_en,additional_info_gu&order=bethak_no.asc", { headers, cache: "no-store" }),
+          fetch(BETHAK_SUPABASE_URL + "/rest/v1/bethak_contacts?select=id,bethak_no,name,phone&order=bethak_no.asc,id.asc", { headers, cache: "no-store" })
+        ]);
+        if (!responses[0].ok) throw new Error("Baithak details returned HTTP " + responses[0].status);
+        if (!responses[1].ok) throw new Error("Contacts returned HTTP " + responses[1].status);
+        const rows = await responses[0].json(), contacts = await responses[1].json();
+        if (!Array.isArray(rows) || !Array.isArray(contacts)) throw new Error("Unexpected Supabase response");
         rows.forEach(row => {
-          const number = Number(row.bethak_no);
-          const baithak = BAITHAKS_DATA.find(item => Number(item.displayNo) === number);
+          const baithak = BAITHAKS_DATA.find(item => Number(item.displayNo) === Number(row.bethak_no));
           if (!baithak) return;
-
-          if (typeof row.address === "string" && row.address.trim()) {
-            baithak.locEn = row.address.trim();
-          }
-          if (row.latitude !== null && row.latitude !== undefined &&
-              row.longitude !== null && row.longitude !== undefined &&
-              Number.isFinite(Number(row.latitude)) && Number.isFinite(Number(row.longitude))) {
-            baithak.lat = Number(row.latitude);
-            baithak.lng = Number(row.longitude);
-          }
-          if ((typeof row.contact_person === "string" && row.contact_person.trim()) ||
-              (typeof row.phone === "string" && row.phone.trim())) {
-            const person = typeof row.contact_person === "string" ? row.contact_person.trim() : "";
-            const phone = typeof row.phone === "string" ? row.phone.trim() : "";
-            const contact = phone && person && phone.toLowerCase().includes(person.toLowerCase())
-              ? phone
-              : [person, phone].filter(Boolean).join(": ");
-            if (contact) {
-              baithak.contactEn = contact;
-              baithak.contactGu = contact;
-            }
-          }
+          if (typeof row.address === "string" && row.address.trim()) baithak.locEn = row.address.trim();
+          if (row.latitude != null && row.longitude != null && Number.isFinite(Number(row.latitude)) && Number.isFinite(Number(row.longitude))) { baithak.lat = Number(row.latitude); baithak.lng = Number(row.longitude); }
+          baithak.additionalInfoEn = row.additional_info_en || "";
+          baithak.additionalInfoGu = row.additional_info_gu || "";
         });
-        console.info("84Bethak: loaded editable details for", rows.length, "records.");
-      } catch (error) {
-        console.warn("84Bethak: Supabase details unavailable; using bundled details.", error);
-      }
+        contacts.forEach(contact => {
+          const baithak = BAITHAKS_DATA.find(item => Number(item.displayNo) === Number(contact.bethak_no));
+          if (baithak) { if (!Array.isArray(baithak.contacts)) baithak.contacts = []; baithak.contacts.push({ id: contact.id, name: contact.name, nameGu: transliterateContactName(contact.name), phone: contact.phone }); }
+        });
+        console.info("84Bethak: loaded editable details and " + contacts.length + " structured contacts.");
+      } catch (error) { console.warn("84Bethak: Supabase details unavailable; using bundled details.", error); }
     }
 
     async function initApp() {
@@ -3296,17 +3302,27 @@
           <div><label style="display:block;font-weight:700;margin:10px 0 5px" for="bethak-admin-lng">Longitude</label><input id="bethak-admin-lng" type="number" step="any" style="box-sizing:border-box;width:100%;padding:10px;border:1px solid #c9b98e;border-radius:9px;background:white"></div>
         </div>
         <div style="margin:14px 0;padding:12px;border:1px solid #e3c878;border-radius:10px;background:#fff6df">
-          <strong style="display:block;margin-bottom:8px">Existing public contact details</strong>
+          <strong style="display:block;margin-bottom:8px">Existing visitor guidance (being retained as Additional Information)</strong>
           <div style="font-size:12px;color:#66514b;margin-bottom:5px">Gujarati</div>
           <div id="bethak-admin-public-contact-gu" style="font-size:14px;line-height:1.5;white-space:pre-wrap"></div>
           <div style="font-size:12px;color:#66514b;margin:10px 0 5px">English</div>
           <div id="bethak-admin-public-contact-en" style="font-size:14px;line-height:1.5;white-space:pre-wrap"></div>
-          <p style="font-size:11px;color:#66514b;margin-top:8px">These are the contact details currently shown on the public Baithak card. They are part of the website content; the editable Contact person and Phone fields below are separate database fields.</p>
+          <p style="font-size:11px;color:#66514b;margin-top:8px">This existing bilingual guidance is being preserved as Additional Information. It is separate from the structured phone contacts managed below.</p>
         </div>
-        <label style="display:block;font-weight:700;margin:10px 0 5px" for="bethak-admin-contact">Contact person</label>
-        <input id="bethak-admin-contact" type="text" style="box-sizing:border-box;width:100%;padding:10px;border:1px solid #c9b98e;border-radius:9px;background:white">
-        <label style="display:block;font-weight:700;margin:10px 0 5px" for="bethak-admin-phone">Phone</label>
-        <input id="bethak-admin-phone" type="text" style="box-sizing:border-box;width:100%;padding:10px;border:1px solid #c9b98e;border-radius:9px;background:white">
+        <label style="display:block;font-weight:700;margin:10px 0 5px" for="bethak-admin-additional-en">Additional Information (English)</label>
+        <textarea id="bethak-admin-additional-en" rows="3" style="box-sizing:border-box;width:100%;padding:10px;border:1px solid #c9b98e;border-radius:9px;background:white"></textarea>
+        <label style="display:block;font-weight:700;margin:10px 0 5px" for="bethak-admin-additional-gu">Additional Information (Gujarati)</label>
+        <textarea id="bethak-admin-additional-gu" rows="3" style="box-sizing:border-box;width:100%;padding:10px;border:1px solid #c9b98e;border-radius:9px;background:white"></textarea>
+        <div style="margin-top:16px;padding:12px;border:1px solid #e3c878;border-radius:10px;background:#fff6df">
+          <strong>Structured Contacts</strong>
+          <div id="bethak-admin-contacts-list" style="margin:10px 0;display:grid;gap:8px"></div>
+          <label for="bethak-admin-new-name" style="display:block;font-weight:700;margin:8px 0 4px">Contact name (English)</label>
+          <input id="bethak-admin-new-name" type="text" style="box-sizing:border-box;width:100%;padding:9px;border:1px solid #c9b98e;border-radius:9px;background:white">
+          <label for="bethak-admin-new-phone" style="display:block;font-weight:700;margin:8px 0 4px">Phone</label>
+          <input id="bethak-admin-new-phone" type="text" style="box-sizing:border-box;width:100%;padding:9px;border:1px solid #c9b98e;border-radius:9px;background:white">
+          <button id="bethak-admin-contact-add" type="button" style="margin-top:9px;background:#165b6d;color:white;padding:8px 14px;border-radius:8px;font-weight:700">Add contact</button>
+        </div>
+        <p style="font-size:11px;color:#66514b;margin-top:8px">Legacy contact_person and phone database columns are retained and are no longer edited here.</p>
         <button id="bethak-admin-save" type="button" style="margin-top:16px;background:#6b1018;color:white;padding:11px 20px;border-radius:9px;font-weight:800">Save Baithak details</button>
       </div>
       <p id="bethak-admin-message" role="status" aria-live="polite" style="font-size:13px;margin:14px 0 0;color:#66514b"></p>
@@ -3351,25 +3367,52 @@
           select.appendChild(option);
         });
       }
+      let loadedContacts = [];
+      function renderContacts() {
+        const list = el("contacts-list"); list.innerHTML = "";
+        if (!loadedContacts.length) { list.textContent = "No contacts for this Baithak."; return; }
+        loadedContacts.forEach(contact => {
+          const row = document.createElement("div"); row.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px;background:white;border:1px solid #e3d2a9;border-radius:8px";
+          const details = document.createElement("div"); details.style.minWidth = "0";
+          const name = document.createElement("strong"); name.textContent = contact.name; name.style.display = "block";
+          const phone = document.createElement("span"); phone.textContent = contact.phone; phone.style.fontSize = "12px"; details.append(name, phone);
+          const actions = document.createElement("div"); actions.style.cssText = "display:flex;gap:6px;flex-shrink:0";
+          const edit = document.createElement("button"); edit.type = "button"; edit.textContent = "Edit"; edit.style.cssText = "padding:5px 8px;background:#165b6d;color:white;border-radius:6px";
+          edit.addEventListener("click", async () => {
+            const newName = prompt("Contact name (English):", contact.name); if (newName === null) return;
+            const newPhone = prompt("Phone:", contact.phone); if (newPhone === null) return;
+            if (!newName.trim() || !newPhone.trim()) { message("Name and phone are required."); return; }
+            const response = await fetch(SUPABASE_URL + "/rest/v1/bethak_contacts?id=eq." + encodeURIComponent(contact.id), {method:"PATCH",headers:{...headers(),Prefer:"return=representation"},body:JSON.stringify({name:newName.trim(),phone:newPhone.trim()})});
+            if (!response.ok) { message("Contact update failed: " + await response.text()); return; }
+            await loadContacts(); message("Contact updated.");
+          });
+          const remove = document.createElement("button"); remove.type = "button"; remove.textContent = "Delete"; remove.style.cssText = "padding:5px 8px;background:#741b2b;color:white;border-radius:6px";
+          remove.addEventListener("click", async () => {
+            if (!confirm("Delete " + contact.name + "?")) return;
+            const response = await fetch(SUPABASE_URL + "/rest/v1/bethak_contacts?id=eq." + encodeURIComponent(contact.id), {method:"DELETE",headers:headers()});
+            if (!response.ok) { message("Contact deletion failed: " + await response.text()); return; }
+            await loadContacts(); message("Contact deleted.");
+          });
+          actions.append(edit, remove); row.append(details, actions); list.appendChild(row);
+        });
+      }
+      async function loadContacts() {
+        const response = await fetch(SUPABASE_URL + "/rest/v1/bethak_contacts?select=id,bethak_no,name,phone&bethak_no=eq." + encodeURIComponent(el("number").value) + "&order=id.asc", {headers:headers(),cache:"no-store"});
+        if (!response.ok) throw new Error("Could not load contacts (HTTP " + response.status + ").");
+        loadedContacts = await response.json(); renderContacts();
+      }
       async function loadRow() {
         const number = el("number").value;
-        const response = await fetch(SUPABASE_URL + "/rest/v1/bethak_details?select=bethak_no,address,latitude,longitude,contact_person,phone&bethak_no=eq." + encodeURIComponent(number), { headers: headers(), cache: "no-store" });
-        if (!response.ok) throw new Error("Could not load record (HTTP " + response.status + "). Check the admin RLS SELECT policy.");
-        const rows = await response.json();
-        const row = rows[0] || {};
-        // Seed address/map fields from the bundled public data when the database
-        // columns are NULL. Existing non-NULL database values always take priority.
+        const response = await fetch(SUPABASE_URL + "/rest/v1/bethak_details?select=bethak_no,address,latitude,longitude,additional_info_en,additional_info_gu&bethak_no=eq." + encodeURIComponent(number), {headers:headers(),cache:"no-store"});
+        if (!response.ok) throw new Error("Could not load record (HTTP " + response.status + ").");
+        const rows = await response.json(), row = rows[0] || {};
         const bundled = BAITHAKS_DATA.find(item => Number(item.displayNo) === Number(number)) || {};
         el("address").value = row.address ?? bundled.locEn ?? "";
-        el("lat").value = row.latitude ?? bundled.lat ?? "";
-        el("lng").value = row.longitude ?? bundled.lng ?? "";
-        el("contact").value = row.contact_person ?? "";
-        el("phone").value = row.phone ?? "";
-        const publicContactGu = document.getElementById("bethak-admin-public-contact-gu");
-        const publicContactEn = document.getElementById("bethak-admin-public-contact-en");
-        if (publicContactGu) publicContactGu.textContent = bundled.contactGu || "No Gujarati contact details are listed on the public card.";
-        if (publicContactEn) publicContactEn.textContent = bundled.contactEn || "No English contact details are listed on the public card.";
-        message(rows.length ? "Record loaded. Existing site address and map details are prefilled where the database is blank." : "No database row exists for this number yet.");
+        el("lat").value = row.latitude ?? bundled.lat ?? ""; el("lng").value = row.longitude ?? bundled.lng ?? "";
+        el("additional-en").value = row.additional_info_en ?? bundled.contactEn ?? "";
+        el("additional-gu").value = row.additional_info_gu ?? bundled.contactGu ?? "";
+        await loadContacts();
+        message(rows.length ? "Record and contacts loaded." : "No database row exists for this number yet.");
       }
       // The editor is available only at /admin; no public-page launcher is shown.
       if (window.location.pathname === "/admin" || window.location.pathname === "/admin/") open();
@@ -3396,6 +3439,13 @@
         finally { el("login-btn").disabled = false; }
       });
       el("number").addEventListener("change", () => loadRow().catch(error => message(error.message)));
+      el("contact-add").addEventListener("click", async () => {
+        const name = el("new-name").value.trim(), phone = el("new-phone").value.trim();
+        if (!name || !phone) { message("Enter both contact name and phone."); return; }
+        const response = await fetch(SUPABASE_URL + "/rest/v1/bethak_contacts", {method:"POST",headers:{...headers(),Prefer:"return=representation"},body:JSON.stringify({bethak_no:Number(el("number").value),name,phone})});
+        if (!response.ok) { message("Could not add contact: " + await response.text()); return; }
+        el("new-name").value = ""; el("new-phone").value = ""; await loadContacts(); message("Contact added.");
+      });
       el("save").addEventListener("click", async () => {
         if (!accessToken) { message("Please sign in again."); return; }
         const number = Number(el("number").value);
@@ -3404,7 +3454,7 @@
         const longitude = lngText === "" ? null : Number(lngText);
         if ((latitude === null) !== (longitude === null)) { message("Enter both latitude and longitude, or leave both blank."); return; }
         if (latitude !== null && (!Number.isFinite(latitude) || latitude < -90 || latitude > 90 || !Number.isFinite(longitude) || longitude < -180 || longitude > 180)) { message("Please enter valid coordinates."); return; }
-        const payload = { address: el("address").value.trim(), latitude, longitude, contact_person: el("contact").value.trim(), phone: el("phone").value.trim() };
+        const payload = { address: el("address").value.trim(), latitude, longitude, additional_info_en: el("additional-en").value.trim(), additional_info_gu: el("additional-gu").value.trim() };
         el("save").disabled = true;
         try {
           const response = await fetch(SUPABASE_URL + "/rest/v1/bethak_details?bethak_no=eq." + number, {
