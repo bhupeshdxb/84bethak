@@ -2469,8 +2469,8 @@
         `;
       };
 
-      const additionalInfoEn = b.additionalInfoEn || b.contactEn || "";
-      const additionalInfoGu = b.additionalInfoGu || b.contactGu || "";
+      const additionalInfoEn = b.additionalInfoEn != null ? b.additionalInfoEn : (b.contactEn || "");
+      const additionalInfoGu = b.additionalInfoGu != null ? b.additionalInfoGu : (b.contactGu || "");
       const contactRows = Array.isArray(b.contacts) ? b.contacts : [];
       const contactLabel = langMode === "GU" ? "સંપર્ક" : langMode === "EN" ? "Contacts" : "Contacts • સંપર્ક";
       const contactHTML = contactRows.length ? contactRows.map(contact => {
