@@ -2973,7 +2973,6 @@
           const vowel = Object.keys(vowels).sort((a,b) => b.length-a.length).find(key => word.slice(i).toLowerCase().startsWith(key));
           if (vowel) { out += vowels[vowel]; i += vowel.length; }
           else if (i < word.length && /[a-z]/i.test(word[i])) out += "્";
-          else out += "અ";
         }
         return out;
       }).join("");
@@ -3006,7 +3005,7 @@
       } catch (error) { console.warn("84Bethak: Supabase details unavailable; using bundled details.", error); }
     }
 
-        async function initApp() {
+    async function initApp() {
       await loadEditableBaithakDetails();
       try {
         const jumpSelect = document.getElementById("jump-select");
