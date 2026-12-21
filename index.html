@@ -2957,7 +2957,7 @@
     function transliterateContactName(value) {
       const vowels = {a:"ા",aa:"ા",i:"િ",ee:"ી",ii:"ી",u:"ુ",oo:"ૂ",uu:"ૂ",e:"ે",ai:"ૈ",o:"ો",au:"ૌ"};
       const consonants = {kh:"ખ",gh:"ઘ",chh:"છ",ch:"ચ",jh:"ઝ",th:"થ",dh:"ધ",ph:"ફ",bh:"ભ",sh:"શ",ng:"ઙ",ny:"ઞ",k:"ક",g:"ગ",j:"જ",t:"ત",d:"દ",n:"ન",p:"પ",b:"બ",m:"મ",y:"ય",r:"ર",l:"લ",v:"વ",w:"વ",s:"સ",h:"હ",f:"ફ",z:"ઝ",c:"ક"};
-      return String(value || "").split(/(\\s+)/).map(word => {
+      return String(value || "").replace(/bhai/gi, "ભાઈ").replace(/ji/gi, "જી").split(/(\s+)/).map(word => {
         if (!word.trim()) return word;
         let out = "", i = 0;
         while (i < word.length) {
